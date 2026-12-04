@@ -1,0 +1,71 @@
+{
+ "cluster_id": "cain-mr-01",
+ "record": "/root/cain-studio-platform/platform-gateway/../deploy/multi-region/cain_mr_deploy_record.json",
+ "runs": [
+  {
+   "decision_id": "sovereign42-probe-31eedd083f6a",
+   "committed": true,
+   "sequence": 78738,
+   "wall_ms": 3046.1,
+   "gateway_verified": true,
+   "signers": [
+    "cain-mr-node-2",
+    "cain-mr-node-3",
+    "cain-mr-node-4"
+   ],
+   "reason": null
+  },
+  {
+   "decision_id": "sovereign42-probe-130e8d0bb1e5",
+   "committed": true,
+   "sequence": 78739,
+   "wall_ms": 916.4,
+   "gateway_verified": true,
+   "signers": [
+    "cain-mr-node-2",
+    "cain-mr-node-3",
+    "cain-mr-node-4"
+   ],
+   "reason": null
+  },
+  {
+   "decision_id": "sovereign42-probe-5c95255d5bb1",
+   "committed": true,
+   "sequence": 78740,
+   "wall_ms": 729.7,
+   "gateway_verified": true,
+   "signers": [
+    "cain-mr-node-2",
+    "cain-mr-node-3",
+    "cain-mr-node-4"
+   ],
+   "reason": null
+  },
+  {
+   "decision_id": "sovereign42-probe-c182880456b2",
+   "committed": true,
+   "sequence": 78741,
+   "wall_ms": 604.3,
+   "gateway_verified": true,
+   "signers": [
+    "cain-mr-node-2",
+    "cain-mr-node-3",
+    "cain-mr-node-4"
+   ],
+   "reason": null
+  },
+  {
+   "decision_id": "sovereign42-probe-c7020fdaca1f",
+   "committed": true,
+   "sequence": 78742,
+   "wall_ms": 914.1,
+   "gateway_verified": true,
+   "signers": [
+    "cain-mr-node-2",
+    "cain-mr-node-3",
+    "cain-mr-node-4"
+   ],
+   "reason": null
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "cain42.sovereign.evo06.manifest.v1",
+  "evolution": 6,
+  "mission": "OPERATION ABSOLUTE SOVEREIGN",
+  "generated_at": "2026-10-12T06:54:30Z",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "files": {
+    "cross_site_status.json": {
+      "sha256": "e5c4b339284982d78aa9a2d391b164b636f606f8b0b8940826f3818717d18e67",
+      "bytes": 1542
+    },
+    "ADVERSARIAL_FINDINGS.md": {
+      "sha256": "70e35a8fd139b68773bcb93d6ae569c7fba60ce9400ec2d6bba1ebac963ce28d",
+      "bytes": 4411
+    },
+    "THREAT_MODEL.md": {
+      "sha256": "dfe9ea1d6187343a16c154a5a14873474d4a007a2536f4c2031b8933507b8128",
+      "bytes": 18563
+    },
+    "ENFORCEMENT_COVERAGE.md": {
+      "sha256": "954b193a4b7ec680a2309a9a997f3aba7b52b6cb61f549c7db0d2a2976c86237",
+      "bytes": 5242
+    },
+    "FORMAL_VERIFICATION.md": {
+      "sha256": "39658a89b0e649e0e1039b6239439b645f2e54ef44435a4860629ef46f301713",
+      "bytes": 4516
+    },
+    "FINAL_REPORT.md": {
+      "sha256": "f6cd4433fb91f7514a564ab731052e7f87250a29c236f9b0b484356396def1af",
+      "bytes": 16144
+    },
+    "BENCHMARKS.md": {
+      "sha256": "b0c87891059eae67c6ba648d0b7116b60857fb4ef04ec35d3ff2bcd7687f5eb0",
+      "bytes": 2208
+    },
+    "public_evidence_index.json": {
+      "sha256": "9ce9a5e86f49b803ef70919fd2131f4aefbd28260141410ced705ae5d4e39cdd",
+      "bytes": 8239
+    },
+    "test_results.json": {
+      "sha256": "9205d03ea10d86a57d01908a7e510975f07f4b6ec15157dd64c034e94a519cd2",
+      "bytes": 426
+    },
+    "BASELINE_RECONCILIATION.md": {
+      "sha256": "90e0a992385b1422b5a038e88832c334fd16fe910b3f00cc6dfaa2fffff424ac",
+      "bytes": 3184
+    },
+    "evidence_index.json": {
+      "sha256": "559d63b0496309f7dbe07b81953301a604e140624a8c0d49b28ddf378b8000db",
+      "bytes": 8292
+    },
+    "baseline.json": {
+      "sha256": "b16ba48661d1ad5389cf35b944dcb5d36f8fea7c8fc56dcbd9821c7c55304ee1",
+      "bytes": 1887
+    },
+    "release_gate.json": {
+      "sha256": "4b3e955fb2cb6c31267c8931c78ba16acff815efe28c370074664cefae9264f0",
+      "bytes": 3256
+    },
+    "RESIDUAL_RISKS.md": {
+      "sha256": "3d7d07df19cd41c7205a02c32297908075a2eef13a872c805bb866d81ab5bfef",
+      "bytes": 3680
+    }
+  }
+}

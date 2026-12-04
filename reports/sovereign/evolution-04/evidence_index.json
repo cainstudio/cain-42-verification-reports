@@ -1,0 +1,325 @@
+{
+  "schema": "cain42.sovereign.evo04.evidence_index.v1",
+  "run_id": "run-evo04-1791783464-d190f159",
+  "generated_at": "2026-10-12T05:37:44Z",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "records": [
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo04-evi-01landlock",
+      "evolution": 4,
+      "invariant_id": "I13_KERNEL_SANDBOXING",
+      "claim": "Untrusted tool processes are confined by Landlock ABI 8, PR_SET_NO_NEW_PRIVS, and RLIMIT ceilings.",
+      "scope": "Linux x86_64 disposable child process",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "hypothesis": "6.169.0",
+          "cargo": "1.86.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/cain_mediated_launcher.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "9 passed in test_evolution_3_mediated_launcher.py"
+        },
+        "formal_model_verified": {
+          "status": "NOT_RUN",
+          "evidence": "Measured directly on Linux kernel"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "UNKNOWN",
+          "evidence": "Local build unsigned"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Kernel sandbox is local to launcher"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Hosted gateway tools unconfined"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/cain_mediated_launcher.py",
+        "bytes": 9920,
+        "sha256": "02cbc531211d9aeabc31bb47a03e082e92e19d78a4718a4403510a9fe1df4673",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Only stdio and mediated launcher covered; hosted gateway runs in-process tools without Landlock",
+        "Does not restrict UDP or existing open file descriptors"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo04-evi-02allowlist",
+      "evolution": 4,
+      "invariant_id": "I11_OPERATOR_ALLOWLIST_PRECEDENCE",
+      "claim": "Capability tokens cannot override operator allowlists or required human approvals (closes D-S46-11).",
+      "scope": "Authorization decision gate",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "hypothesis": "6.169.0",
+          "cargo": "1.86.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/cain_mediated_launcher.py + cain/mcp_proxy.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "test_operator_allowlist_cannot_be_overridden_by_token passed"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 UNSAT in E2 formal model"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Ed25519 signature verified on ActionEnvelope"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "MCPGate proxy not exposed publicly"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "MCPGate has no production routing"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "No live customer traffic"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Internal test only"
+        }
+      },
+      "artifact": {
+        "path": "tests/test_evolution_3_mediated_launcher.py",
+        "bytes": 9648,
+        "sha256": "cad0c5600518a7ae2ecf2aae0e7b0e8c322fde87da4574198a76fc982114792f",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Precedence holds in code, but MCPGate is not deployed on production gateway"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo04-evi-03pipeline",
+      "evolution": 4,
+      "invariant_id": "I05_EVIDENCE_IMMUTABILITY",
+      "claim": "Every verification result is captured through a deterministic, auditable pipeline into manifests and standalone verifiers.",
+      "scope": "Continuous verification & release gating",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "hypothesis": "6.169.0",
+          "cargo": "1.86.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "scripts/sovereign/evidence_pipeline.py + scripts/sovereign/evidence_verifier.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "20 passed in test_evolution_4_evidence_pipeline.py"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 and IHVRK standalone verifier PASS"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 manifest and mirror parity verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Ed25519 signature check verified in test suite"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "PASS",
+          "evidence": "Kit 8.3.1 SHA-256 matches live mirror"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Local checkout only"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production release gate remains BLOCKED"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-run evidence suite"
+        }
+      },
+      "artifact": {
+        "path": "scripts/sovereign/evidence_verifier.py",
+        "bytes": 15617,
+        "sha256": "6c46a24ebb2c53a2133f07fb46839200df9d1693bffce33c596b3562db12f33c",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Local pipeline and standalone verifiers pass, but no remote hosted CI has executed the pipeline"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo04-evi-04homepage",
+      "evolution": 4,
+      "invariant_id": "I20_DISCOVERABILITY_AND_PARITY",
+      "claim": "Verification Center is prominently discoverable directly from the cainstudio.online homepage without URL guessing.",
+      "scope": "Public user interface and navigation",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "hypothesis": "6.169.0",
+          "cargo": "1.86.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "platform-gateway/frontend/index.html"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "test_scenario_11_homepage_verification_center_link_discoverability passed"
+        },
+        "formal_model_verified": {
+          "status": "NOT_RUN",
+          "evidence": "HTML DOM verification"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "Index file hash tracked"
+        },
+        "signature_verified": {
+          "status": "NOT_RUN",
+          "evidence": "Static frontend markup"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "PASS",
+          "evidence": "https://cainstudio.online/verification-center/ returns 200"
+        },
+        "deployed_revision_verified": {
+          "status": "PARTIAL",
+          "evidence": "Live site serves Verification Center; new homepage button staged locally"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Gateway tool path unconfined"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Visual inspection by developer"
+        }
+      },
+      "artifact": {
+        "path": "platform-gateway/frontend/index.html",
+        "bytes": 643464,
+        "sha256": "ccf59f821c848a0f6ad83a99c17f4f438589c233d6c3565b61d7ccb1cb620d33",
+        "content_type": "text/html"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Homepage link is implemented in repository code; production server requires authorized sync to serve new index.html"
+      ]
+    }
+  ]
+}

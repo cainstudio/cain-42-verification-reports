@@ -1,0 +1,75 @@
+{
+  "checked_at": 1791816697,
+  "deployed_revision": {
+    "all_governed_files_committed_unchanged": true,
+    "container_image": "sha256:2b3a4ef6a5e716714487d4331d0a956aee4412f8bb2c1d74f1613d492ff35772",
+    "container_runs_committed_bytes": true,
+    "files": {
+      "cain/landlock_sandbox.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "379577427d3052493ea234c929b445524c6a5a328e42dee54152eb9bc3d88efd"
+      },
+      "cain/talos/cain_jit_engine.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "f92be7fd61bbacc9f9d2fdee70eae9079f6b106e966ebb000e6233bfc6332781"
+      },
+      "cain/talos/cain_talos_protocol.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "21ce992911b093576526fcf124191b652cad28f8336291a0f331f92db70847ac"
+      },
+      "cain/talos/talos_gate_service.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "c6bc26d3b3de314287fe6cf4e08975a994ac35fb63d109d35eb5308f3948163d"
+      },
+      "cain/talos/talos_kernel.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "1c0457091e9267b11bd719077e6892782517d68cd0264853e31403fd139f1947"
+      },
+      "cain/talos/talos_ledger.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "ee0d4b0fd26c3e100c3673d93621b8dc250845b1dfa0436b951d091274a6bf5a"
+      },
+      "cain/talos/talos_sandbox_launcher.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "313f40a0f802a9a6cd02e5e3bf2fe97f40961e47d305319211d8d17b6c244386"
+      },
+      "cain/talos/talos_worker.py": {
+        "committed_unchanged_at_head": true,
+        "sha256": "95a58fdb9557d7316aeeba5505d823c18afd78f989923a4e5a3acd1a020d1ce8"
+      },
+      "talos-coder/daemon/loop.py": {
+        "committed_unchanged_at_head": true,
+        "running_container_sha256": "69c90281cd6d8df037611fd49bddff0a8d7c387bdc3798952187cf8c0e91672a",
+        "sha256": "69c90281cd6d8df037611fd49bddff0a8d7c387bdc3798952187cf8c0e91672a"
+      },
+      "talos-coder/daemon/runner.py": {
+        "committed_unchanged_at_head": true,
+        "running_container_sha256": "6dee8fff5ca942733750c83c5429ca3e604210c153f7b331df2c7e398741ddd0",
+        "sha256": "6dee8fff5ca942733750c83c5429ca3e604210c153f7b331df2c7e398741ddd0"
+      },
+      "talos-coder/daemon/talos_gate_client.py": {
+        "committed_unchanged_at_head": true,
+        "running_container_sha256": "a78457ac761e023c19d78e628cbbf5f13f242131a20c59f98bedc6bb6e7e766b",
+        "sha256": "a78457ac761e023c19d78e628cbbf5f13f242131a20c59f98bedc6bb6e7e766b"
+      },
+      "talos-coder/daemon/tools/run_command.py": {
+        "committed_unchanged_at_head": true,
+        "running_container_sha256": "229579bbf31b2867dba031d7cb20082ae76ceddb63e436d75d7c20484deeaf0a",
+        "sha256": "229579bbf31b2867dba031d7cb20082ae76ceddb63e436d75d7c20484deeaf0a"
+      },
+      "talos-coder/main.py": {
+        "committed_unchanged_at_head": true,
+        "running_container_sha256": "e8f4a5c94948fc6976c234fa22901c20df2ce2b6cfa2c78bd28ae8ffa48967b4",
+        "sha256": "e8f4a5c94948fc6976c234fa22901c20df2ce2b6cfa2c78bd28ae8ffa48967b4"
+      }
+    },
+    "gate_active": true,
+    "gate_started_after_last_source_change": true,
+    "git_head": "310cf9920b6127e1e50977a17fdbb2cdc1c992d9"
+  },
+  "schema": "cain42.sovereign.evo07.production_path.v1",
+  "traffic": {
+    "reason": "no network or no probe key file (TALOS_E7_PROBE_KEY_FILE)",
+    "status": "NOT_RUN"
+  }
+}

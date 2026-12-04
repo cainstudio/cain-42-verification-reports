@@ -1,0 +1,171 @@
+{
+  "schema": "cain42.sovereign.evo01.evidence_manifest.v1",
+  "generated": "2026-10-12",
+  "index_of": "Sovereign Evolution 1 (sessions -46, -17; -98 pending)",
+  "files": [
+    {
+      "path": "FINAL_REPORT.md",
+      "kind": "report",
+      "sha256": "d902765546c190b1e801a97b513fcb7f293f33a953e10d454bf053a76754cf2a",
+      "bytes": 10894,
+      "in_kit": true
+    },
+    {
+      "path": "baseline.md",
+      "kind": "report",
+      "sha256": "77b01dd6a02999d26d4eaa2c5401d3667e4bfd72f2bd0f5727d81953bd1bd2b2",
+      "bytes": 3221,
+      "in_kit": true
+    },
+    {
+      "path": "SECURITY_INVARIANTS.md",
+      "kind": "report",
+      "sha256": "5ee6225f46f96fa7ee329a2f0a919954965529e2d97b2717796c2d09955805e1",
+      "bytes": 5774,
+      "in_kit": true
+    },
+    {
+      "path": "EVOLUTION-02-SPEC.md",
+      "kind": "report",
+      "sha256": "1fc12743e98423dda9b9d71421c948e73cf9f8e87491240925bc293fce48384f",
+      "bytes": 4537,
+      "in_kit": true
+    },
+    {
+      "path": "changed_files.md",
+      "kind": "report",
+      "sha256": "f09a17712a343cdef27fd3630eeceb436e451011f3b45102e8a69b585a41a40e",
+      "bytes": 2481,
+      "in_kit": true
+    },
+    {
+      "path": "threat_register.json",
+      "kind": "data",
+      "sha256": "15bdc063e558c771ec98a4ac48ccd758a6f1ae0ea9b30ae40480dd71c1afc6a3",
+      "bytes": 17424,
+      "in_kit": true
+    },
+    {
+      "path": "traceability_matrix.json",
+      "kind": "data",
+      "sha256": "547c6582f57ce47b2f9a69be7599b7419fa50ad4184517e2d959142302544def",
+      "bytes": 24775,
+      "in_kit": true
+    },
+    {
+      "path": "repository_inventory.json",
+      "kind": "data",
+      "sha256": "dc659ffa0c27db83e615e0a8f02abb53673888ba9cb3b0a40e0f8c91f632276e",
+      "bytes": 4975,
+      "in_kit": true
+    },
+    {
+      "path": "release_gate.json",
+      "kind": "result",
+      "sha256": "b249f5f639e71fe1f73b94b2692c6de0c0c26ee68bc67816d948d5fb739cb354",
+      "bytes": 3843,
+      "in_kit": true
+    },
+    {
+      "path": "schemas/sovereign-action-request.v1.schema.json",
+      "kind": "data",
+      "sha256": "e35895fdcdb4b143e8bef98803a4726e5509430783619463a274d84107f689da",
+      "bytes": 3313,
+      "in_kit": true
+    },
+    {
+      "path": "schemas/sovereign-decision.v1.schema.json",
+      "kind": "data",
+      "sha256": "fcc609e7d3442cc3a540961e02042b0cd39a927c2592a23bdf637d8a5cdbfa1b",
+      "bytes": 4472,
+      "in_kit": true
+    },
+    {
+      "path": "formal/authorization_model.py",
+      "kind": "model-source",
+      "sha256": "1351abf1856da12d5df1945e61aaec67259b384645cfe035f851c3ee812ff1d2",
+      "bytes": 11446,
+      "in_kit": false,
+      "note": "source tree only: implementation description, not published (code-stays-secret directive); sha256 commitment only"
+    },
+    {
+      "path": "formal/z3_results.json",
+      "kind": "result",
+      "sha256": "2eb8dcac4f0edfdc2524f718250d8476a9af91d9827f6756b26d9544afc45264",
+      "bytes": 15440,
+      "in_kit": true
+    },
+    {
+      "path": "s17/findings.json",
+      "kind": "result",
+      "sha256": "65b833e1a9b3eac481351e79ec8410f480d1d3348cc95a7f962c1dd34db763dd",
+      "bytes": 28039,
+      "in_kit": true
+    },
+    {
+      "path": "s17/notes.md",
+      "kind": "report",
+      "sha256": "e505d35bc0f402ac4f92ad06bbab570b9d0eefe39e5a69b2c071251563fc52c9",
+      "bytes": 3641,
+      "in_kit": true
+    },
+    {
+      "path": "repro/repro_hosted_proof_stage.py",
+      "kind": "repro",
+      "sha256": "76a6ab46dcf56c228335a43505f39b0cb49b5bb7302ed8a94f7d141cc8e4bacd",
+      "bytes": 5697,
+      "in_kit": false,
+      "note": "reproduction script (imports CAIN; source tree only)"
+    },
+    {
+      "path": "repro/repro_mcpgate_capability_path.py",
+      "kind": "repro",
+      "sha256": "9c5bd67c86c69d9f19c007cb70682b69fe49aabad8be80b4d18b074caf24c302",
+      "bytes": 4496,
+      "in_kit": false,
+      "note": "reproduction script (imports CAIN; source tree only)"
+    }
+  ],
+  "source_code_referenced_not_published": [
+    {
+      "path": "cain/continuum/hosted_pipeline.py",
+      "commit": "c0b6a64b",
+      "sha256_at_commit": "a32624b648d7bc53c40c625fff0a22a56b1deb2fb6b7ae4329a9f591f0ce5dce"
+    },
+    {
+      "path": "tests/test_sovereign_e1_hosted_proof_stage_fail_closed.py",
+      "commit": "c0b6a64b",
+      "sha256_at_commit": "4abe07f0ba5caa2c4736c7f093981498dd099a0c94b2a81d9d6e0f875750ef8b"
+    },
+    {
+      "path": "cain/mcp_proxy.py",
+      "commit": "3eff02c2",
+      "sha256_at_commit": "55e544162aa9b43c4072687df775d1e3746f38557daeee036803b2021b267df0"
+    },
+    {
+      "path": "tests/test_sovereign_e1_mcpgate_capability_boundary.py",
+      "commit": "3eff02c2",
+      "sha256_at_commit": "c8384196e9b94fc4ea528fa5ff849924db0435af4541c1fd764cce120fc3c7eb"
+    }
+  ],
+  "peer_commits": {
+    "-17": [
+      "3537d76e",
+      "a098fa61",
+      "9672bdc1",
+      "e6978002",
+      "b2d91354",
+      "49b82c1b",
+      "850b89cc",
+      "9fc79332",
+      "656dac9a",
+      "8ffc6ce9"
+    ],
+    "deploy": "bf225092 (tag deploy/20261012T034805Z)"
+  },
+  "ihvrk": {
+    "owner": "cain-studio-platform-98",
+    "state": "pending: uncommitted, no docs at manifest time; not hashed"
+  },
+  "verify": "cd reports/sovereign/evolution-01 && sha256sum -c <(python3 -c \"import json;[print(f['sha256']+'  '+f['path']) for f in json.load(open('evidence_manifest.json'))['files']]\")"
+}

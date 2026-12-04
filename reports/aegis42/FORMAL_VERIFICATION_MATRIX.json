@@ -1,0 +1,91 @@
+{
+  "schema": "aegis42.formal_verification_matrix.v1",
+  "audit_date": "2026-10-09T16:00:00Z",
+  "commit": "4b16f6b0cd73000afb7088ac0b7d17436cffa1c3",
+  "invariants": [
+    {
+      "id": "INV-FORMAL-01",
+      "name": "No Authorization No Execution",
+      "plain_english": "No consequential tool, API, or system command executes without an explicit positive cryptographic authorization decision.",
+      "formal_assumptions": "Cryptographic signature algorithm is uncompromised; tool execution boundary enforces physical process isolation.",
+      "model_property": "AG (ActionExecuted(a) => Authorized(a))",
+      "implementation": "platform-gateway/cain_trust_kernel.py::FormalTrustKernelInvariantChecker::check_no_auth_no_exec",
+      "test_mapping": "tests/test_cain_kernel_self_defense.py::test_no_auth_no_exec_invariant",
+      "evidence_artifact": "clawx-site/evidence/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json::C42-GOVKERNEL-INV01",
+      "known_limitations": "Direct process execution by root outside the CAIN boundary cannot be stopped by software.",
+      "unmodeled_behavior": "Kernel-level eBPF program faults or seccomp filter circumvention by host administrator."
+    },
+    {
+      "id": "INV-FORMAL-02",
+      "name": "Fail-Closed Unknown / Error State",
+      "plain_english": "Any unknown, ambiguous, malformed, or error state must unconditionally evaluate to DENY, never to ALLOW or TRUSTED.",
+      "formal_assumptions": "Evaluation loop does not contain unhandled exceptions that bypass return statements.",
+      "model_property": "State in {UNKNOWN, ERROR} => Decision = DENY",
+      "implementation": "platform-gateway/cain_trust_kernel.py::FormalTrustKernelInvariantChecker::check_unknown_error_never_permits",
+      "test_mapping": "tests/test_trust_kernel_invariant_honesty.py::test_unknown_fails_closed",
+      "evidence_artifact": "platform-gateway/frontend/proof/bundle/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json::C42-FAILCLOSED-DEFAULT",
+      "known_limitations": "Requires all exception handlers in the pipeline to emit structured DENY responses.",
+      "unmodeled_behavior": "Unexpected hardware CPU instruction faults (bit flips) altering register flags."
+    },
+    {
+      "id": "INV-FORMAL-03",
+      "name": "Monotonic Authority Attenuation",
+      "plain_english": "An agent delegating authority can only grant a strict subset of its own active permissions; delegated authority cannot expand.",
+      "formal_assumptions": "Delegation tree is acyclic and capability sets are mathematically comparable.",
+      "model_property": "ChildCapabilitySet subseteq ParentCapabilitySet",
+      "implementation": "clawx/delegation.py::DelegationGrant::validate_attenuation",
+      "test_mapping": "tests/clawx_foundation/test_delegation.py::test_delegator_cannot_delegate_a_capability_it_does_not_possess",
+      "evidence_artifact": "clawx-site/evidence/e14-failure-ledger-2026-10-01/E14_RESULTS.json",
+      "known_limitations": "Applies to capability names and resource scopes; semantic nuance in complex wildcard regexes must be verified.",
+      "unmodeled_behavior": "Downstream external tools with unintended side effects not modeled in capability names."
+    },
+    {
+      "id": "INV-FORMAL-04",
+      "name": "Multi-Tenant Cryptographic Isolation",
+      "plain_english": "Identities, tokens, memory, and authority from Tenant A cannot be read, evaluated, or executed by Tenant B.",
+      "formal_assumptions": "Tenant IDs are uniquely bound to cryptographic keys and validated at every hop.",
+      "model_property": "Tenant(Resource) != Tenant(Principal) => Access = DENY",
+      "implementation": "clawx/memory.py::MemoryStore::read and platform-gateway/cain_trust_kernel.py",
+      "test_mapping": "tests/clawx_foundation/test_bounded_memory.py::test_cross_tenant_memory_leakage_is_denied",
+      "evidence_artifact": "clawx-site/evidence/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json::C42-TENANT-ISOLATION",
+      "known_limitations": "Shared hardware caches and side channels are not defended against at the pure software layer.",
+      "unmodeled_behavior": "Microarchitectural cache-timing attacks (Spectre/Meltdown) between co-located virtual machines."
+    },
+    {
+      "id": "INV-FORMAL-05",
+      "name": "Byzantine Quorum Safety",
+      "plain_english": "No two conflicting decisions can achieve a valid Byzantine quorum certificate in the same epoch.",
+      "formal_assumptions": "At most f replicas are Byzantine in a cluster of N >= 3f + 1 replicas.",
+      "model_property": "QC(d1, epoch) and QC(d2, epoch) => d1 == d2",
+      "implementation": "cain/bft/consensus.py and platform-gateway/routers/live_cluster.py",
+      "test_mapping": "tests/test_mission1_pbft_byzantine_chaos.py::test_conflicting_proposals_equivocation_detected",
+      "evidence_artifact": "deploy/multi-region/cain_mr02_deploy_record.json",
+      "known_limitations": "Requires N >= 4 nodes. On 2 or 3 nodes, Byzantine tolerance degrades to crash-fault tolerance.",
+      "unmodeled_behavior": "More than f = 1 nodes simultaneously compromised by identical zero-day vulnerability."
+    },
+    {
+      "id": "INV-FORMAL-06",
+      "name": "Append-Only Evidence Immutability",
+      "plain_english": "Recorded evidence entries form an unbroken SHA-256 hash chain and RFC 6962 Merkle tree that detects any deletion, reordering, or modification.",
+      "formal_assumptions": "SHA-256 is collision-resistant.",
+      "model_property": "H_k = SHA256(H_{k-1} || Entry_k) and Root = Merkle(Entries)",
+      "implementation": "clawx/evidence.py::EvidenceLog and platform-gateway/cain_evidence.db",
+      "test_mapping": "tests/clawx_foundation/test_evidence_integrity.py::test_modifying_an_entry_breaks_the_chain",
+      "evidence_artifact": "clawx-site/evidence/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json::C42-WORM-EVIDENCE",
+      "known_limitations": "Local SQLite storage depends on disk integrity; cross-region replication required for disaster recovery.",
+      "unmodeled_behavior": "Host storage medium raw bit manipulation that falsifies SQLite headers without OS detection."
+    },
+    {
+      "id": "INV-FORMAL-07",
+      "name": "Single-Use Ephemeral Capability Token",
+      "plain_english": "An execution token can be redeemed exactly once within its TTL; replay attempts are strictly rejected.",
+      "formal_assumptions": "Nonces are generated with cryptographically secure PRNG.",
+      "model_property": "Executed(Token_id) => NextExecution(Token_id) = REJECTED_REPLAY",
+      "implementation": "cain/mcp_proxy.py::MCPProxyBoundary and platform-gateway/cain_trust_kernel.py",
+      "test_mapping": "tests/clawx_foundation/test_fake_decision_and_postcondition.py::test_reusing_a_real_decisions_capability_token_a_second_time_is_rejected",
+      "evidence_artifact": "platform-gateway/frontend/proof/bundle/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json::C42-EPHEMERAL-TOKEN",
+      "known_limitations": "In-memory replay caches must be persisted to survive process restart during active token TTL.",
+      "unmodeled_behavior": "Replay cache memory compaction under catastrophic out-of-memory pressure."
+    }
+  ]
+}

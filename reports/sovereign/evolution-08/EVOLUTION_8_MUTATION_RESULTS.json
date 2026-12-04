@@ -1,0 +1,372 @@
+{
+ "counts": {
+  "KILLED": 36
+ },
+ "mutants": [
+  {
+   "description": "socket peer uid not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G01",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_peer_credentials_decide_what_a_client_may_ask",
+   "occurrences": 1,
+   "seconds": 31.2,
+   "status": "KILLED"
+  },
+  {
+   "description": "per-peer operation set not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G02",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[peer_permitted]",
+   "occurrences": 1,
+   "seconds": 9.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "unknown request fields accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G03",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[request_schema]",
+   "occurrences": 1,
+   "seconds": 9.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "unregistered tool not refused by name",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G04",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[tool_registered]",
+   "occurrences": 1,
+   "seconds": 10.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "implementation pin from discovery ignored",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G05",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[implementation_pinned]",
+   "occurrences": 1,
+   "seconds": 12.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "implementation not re-hashed at call time",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G06",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_registry_entry_with_wrong_digest_is_not_a_tool",
+   "occurrences": 1,
+   "seconds": 20.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "registry entry accepted with a wrong digest",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G07",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_registry_entry_with_wrong_digest_is_not_a_tool",
+   "occurrences": 1,
+   "seconds": 20.0,
+   "status": "KILLED"
+  },
+  {
+   "description": "tool grant not tied to the tenant",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G08",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[issuer_allows]",
+   "occurrences": 1,
+   "seconds": 11.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "caller-supplied code switch ignored",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G09",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_catalog_routes.py::test_sandbox_service_never_falls_back_to_the_container",
+   "occurrences": 1,
+   "seconds": 3.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "session path confinement removed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G10",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_catalog_operations_cannot_bypass_the_gate",
+   "occurrences": 1,
+   "seconds": 32.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "duplicate JSON keys accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G11",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_malformed_ipc_never_executes",
+   "occurrences": 1,
+   "seconds": 29.9,
+   "status": "KILLED"
+  },
+  {
+   "description": "truncated request accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G12",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_malformed_ipc_never_executes",
+   "occurrences": 1,
+   "seconds": 30.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "oversized request accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G13",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_malformed_ipc_never_executes",
+   "occurrences": 1,
+   "seconds": 29.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "arguments placed in the program as code, not as a string literal",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G14",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_unbroken_route_matches_the_model",
+   "occurrences": 1,
+   "seconds": 14.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "issuer's DENY not honoured by the gate",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G15",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_cross_tenant_call_is_refused",
+   "occurrences": 1,
+   "seconds": 22.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "principal not bound to the peer uid",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G16",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_peer_credentials_decide_what_a_client_may_ask",
+   "occurrences": 1,
+   "seconds": 31.0,
+   "status": "KILLED"
+  },
+  {
+   "description": "tool's own timeout ceiling ignored",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G17",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_crash_failure_and_timeout_are_never_reported_as_success",
+   "occurrences": 1,
+   "seconds": 85.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "silent peer never dropped",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G18",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_malformed_ipc_never_executes",
+   "occurrences": 1,
+   "seconds": 49.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "registry file ownership and mode not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G19",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_registry_file_must_belong_to_the_gate",
+   "occurrences": 1,
+   "seconds": 34.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "socket directory ownership not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G20",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_socket_directory_must_be_the_gates_own",
+   "occurrences": 1,
+   "seconds": 35.0,
+   "status": "KILLED"
+  },
+  {
+   "description": "duplicated tool name keeps one copy",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G21",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_registry_file_must_belong_to_the_gate",
+   "occurrences": 1,
+   "seconds": 34.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "tool granted to nobody accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G22",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_registry_file_must_belong_to_the_gate",
+   "occurrences": 1,
+   "seconds": 34.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "client talks to any listener on the socket path",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_client.py",
+   "id": "C01",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[gate_endpoint_trusted]",
+   "occurrences": 1,
+   "seconds": 8.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "failed, crashed or timed-out tool reported as success",
+   "equivalent_justification": "",
+   "file": "cain/mcp_talos_dispatch.py",
+   "id": "D01",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_unbroken_route_matches_the_model",
+   "occurrences": 1,
+   "seconds": 14.2,
+   "status": "KILLED"
+  },
+  {
+   "description": "a refusal turned into a result",
+   "equivalent_justification": "",
+   "file": "cain/mcp_talos_dispatch.py",
+   "id": "D02",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[gate_reachable]",
+   "occurrences": 1,
+   "seconds": 8.2,
+   "status": "KILLED"
+  },
+  {
+   "description": "implementation pin not sent with the call",
+   "equivalent_justification": "",
+   "file": "cain/mcp_talos_dispatch.py",
+   "id": "D03",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[implementation_pinned]",
+   "occurrences": 1,
+   "seconds": 11.8,
+   "status": "KILLED"
+  },
+  {
+   "description": "unknown outcome reported as not executed",
+   "equivalent_justification": "",
+   "file": "cain/mcp_talos_dispatch.py",
+   "id": "D04",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_unbroken_route_matches_the_model",
+   "occurrences": 1,
+   "seconds": 14.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "evidence failure reported as recorded",
+   "equivalent_justification": "",
+   "file": "cain/mcp_talos_dispatch.py",
+   "id": "D05",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_evidence_failure_after_execution_is_reported",
+   "occurrences": 1,
+   "seconds": 28.8,
+   "status": "KILLED"
+  },
+  {
+   "description": "MCPGate's decision ignored in TALOS mode",
+   "equivalent_justification": "",
+   "file": "cain/mcp_proxy.py",
+   "id": "P01",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[mcpgate_allows]",
+   "occurrences": 1,
+   "seconds": 6.9,
+   "status": "KILLED"
+  },
+  {
+   "description": "a tools/call notification is executed",
+   "equivalent_justification": "",
+   "file": "cain/mcp_proxy.py",
+   "id": "P02",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[has_request_id]",
+   "occurrences": 1,
+   "seconds": 6.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "CAIN_STDIO_REQUIRE_TALOS ignored",
+   "equivalent_justification": "",
+   "file": "cain/mcp_proxy.py",
+   "id": "P03",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py::test_legacy_child_process_route_is_refused_when_talos_is_required",
+   "occurrences": 1,
+   "seconds": 23.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "MCPGate capability consumption result ignored",
+   "equivalent_justification": "",
+   "file": "cain/mcp_proxy.py",
+   "id": "P04",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[mcpgate_capability_consumed]",
+   "occurrences": 1,
+   "seconds": 7.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "TALOS mode starts the child tool server anyway",
+   "equivalent_justification": "",
+   "file": "cain/mcp_proxy.py",
+   "id": "P05",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_formal_link.py::test_broken_stage_matches_the_model[frame_is_json]",
+   "occurrences": 1,
+   "seconds": 5.2,
+   "status": "KILLED"
+  },
+  {
+   "description": "service runs code in its container regardless of mode",
+   "equivalent_justification": "",
+   "file": "cain-sandbox/talos_exec.py",
+   "id": "S01",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_catalog_routes.py::test_sandbox_service_runs_code_in_the_talos_worker",
+   "occurrences": 1,
+   "seconds": 2.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "service trusts any listener on the socket path",
+   "equivalent_justification": "",
+   "file": "cain-sandbox/talos_exec.py",
+   "id": "S02",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_catalog_routes.py::test_sandbox_service_never_falls_back_to_the_container",
+   "occurrences": 1,
+   "seconds": 3.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "mode value not normalised to the exact word",
+   "equivalent_justification": "",
+   "file": "cain-sandbox/talos_exec.py",
+   "id": "S03",
+   "killed_by": "FAILED tests/sovereign/evolution_08/test_e8_catalog_routes.py::test_only_the_explicit_value_selects_in_container_execution",
+   "occurrences": 1,
+   "seconds": 3.7,
+   "status": "KILLED"
+  }
+ ],
+ "schema": "cain42.sovereign.evo08.mutation.v1",
+ "tests": [
+  "tests/sovereign/evolution_08"
+ ],
+ "total": 36
+}

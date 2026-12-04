@@ -1,0 +1,305 @@
+{
+ "holding": 12,
+ "limits": "a model of the decision structure; it does not prove the Python, SQLite, Ed25519, Landlock or the kernel, and says nothing about hosts other than one",
+ "properties": [
+  {
+   "assumptions": "signatures are unforgeable: a signature verifies only for (key, domain, message) it was made with",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F01",
+   "impl": [
+    "cain/talos/talos_receipts.py:signing_input",
+    "cain/talos/talos_gate_service.py:Gate.__init__ (receipt_key)",
+    "cain/talos/talos_kernel.py:TalosVerifyKernel._verify (steps 4-5)"
+   ],
+   "linked_tests": [
+    "E9-R-004"
+   ],
+   "mutant_counterexample": {
+    "d_env": "Domain!val!0",
+    "d_rcpt": "Domain!val!0",
+    "issuer": "Key!val!0",
+    "presented_is_receipt": "True",
+    "receipt_key": "Key!val!0",
+    "sdom": "Domain!val!0",
+    "signer": "Key!val!0"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "9db2ecc8a554b6eb487142566f855917efcdbecf797d3ec8c968a65597ac5644",
+   "result": "unsat",
+   "seconds": 0.0054,
+   "title": "A decision receipt never authorizes execution"
+  },
+  {
+   "assumptions": "states are the ledger's execution states",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F02",
+   "impl": [
+    "cain/talos/talos_receipts.py:verify_receipt"
+   ],
+   "linked_tests": [
+    "E9-R-006",
+    "E9-R-003"
+   ],
+   "mutant_counterexample": {
+    "state": "COMPLETED",
+    "verdict_allow": "False"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "b5f609c1e3eaa6390d17c94d6feff3837c7e5e50cd4681fc02cd8248729a69d2",
+   "result": "unsat",
+   "seconds": 0.0051,
+   "title": "A verified refusal receipt never claims a run"
+  },
+  {
+   "assumptions": "the compare and the write use one descriptor under an exclusive lock; a writer that ignores advisory locks is outside the model",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F03",
+   "impl": [
+    "cain/talos/talos_sandbox_launcher.py:_payload FS_WRITE",
+    "cain/talos/cain_talos_protocol.py:ExecutionRequest"
+   ],
+   "linked_tests": [
+    "E9-T-001",
+    "E9-T-002",
+    "E9-T-003"
+   ],
+   "mutant_counterexample": {
+    "content_at_authorization": "0",
+    "content_at_open": "1",
+    "precondition": "0",
+    "written": "True"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "03d46957aa3e5c10f94b14bf4533f0d65fda5ad7fb43ffd8ce7bc39dd12b35dc",
+   "result": "unsat",
+   "seconds": 0.0054,
+   "title": "A write with a precondition replaces only the content it was authorised against, even if the file changes after authorization"
+  },
+  {
+   "assumptions": "the digest is injective on the canonical request",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F04",
+   "impl": [
+    "cain/talos/cain_talos_protocol.py:ExecutionRequest.to_dict/digest",
+    "cain/talos/talos_kernel.py:_verify step 16"
+   ],
+   "linked_tests": [
+    "E9-T-004",
+    "E9-T-005"
+   ],
+   "mutant_counterexample": {
+    "pre_authorised": "1",
+    "pre_presented": "0"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+   "result": "unsat",
+   "seconds": 0.0042,
+   "title": "The precondition is inside the signed request digest"
+  },
+  {
+   "assumptions": "three approver identities, threshold 2; signatures unforgeable",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F05",
+   "impl": [
+    "cain/talos/talos_policy_governance.py:counted_approvers",
+    "...:activate"
+   ],
+   "linked_tests": [
+    "E9-G-001",
+    "E9-G-005"
+   ],
+   "mutant_counterexample": {
+    "proposer": "1",
+    "signed_0": "True",
+    "signed_1": "True",
+    "signed_2": "True",
+    "trusted_0": "True",
+    "trusted_1": "True",
+    "trusted_2": "False"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "541dbff150a7dc93579ac65d1dcddd616a825c36f5eb0464cbf5fca77e4f2577",
+   "result": "unsat",
+   "seconds": 0.0279,
+   "title": "A policy version activates only with the threshold of distinct trusted approvers, the proposer excluded"
+  },
+  {
+   "assumptions": "one rule; invariants checked at activation and again at load",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F06",
+   "impl": [
+    "cain/talos/talos_policy_governance.py:invariant_violations",
+    "...:activate",
+    "...:verify_bundle"
+   ],
+   "linked_tests": [
+    "E9-G-003",
+    "E9-G-009"
+   ],
+   "mutant_counterexample": {
+    "allow": "True",
+    "bare_star": "False",
+    "tier": "IRREVERSIBLE",
+    "wildcard_tenant": "False",
+    "within_ceiling": "True"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "431116b85f263f4dd995b8e9e98974e872e9fe725845549f57bb3626e2027ea5",
+   "result": "unsat",
+   "seconds": 0.0042,
+   "title": "An active policy never contains an ALLOW that the mandatory invariants forbid"
+  },
+  {
+   "assumptions": "the matched rule's tier is the one evaluated",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F07",
+   "impl": [
+    "cain/talos/cain_jit_engine.py:CainJitDecisionEngine.evaluate_proposal (tier_needs_approval)"
+   ],
+   "linked_tests": [
+    "E9-G-012"
+   ],
+   "mutant_counterexample": {
+    "rule_allow": "True",
+    "tier": "HIGH_IMPACT"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+   "result": "unsat",
+   "seconds": 0.0026,
+   "title": "A HIGH_IMPACT or IRREVERSIBLE rule never yields an ALLOW envelope"
+  },
+  {
+   "assumptions": "rule matching is a Boolean per rule",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F08",
+   "impl": [
+    "cain/talos/cain_jit_engine.py:evaluate_proposal (emergency_denies)",
+    "...:__init__ (rules is not None)"
+   ],
+   "linked_tests": [
+    "E9-G-006",
+    "E9-G-011"
+   ],
+   "mutant_counterexample": {
+    "default_rules_allow": "True",
+    "emergency_match": "False",
+    "empty_rules": "True",
+    "rule_match": "False"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "391c3ceaba6125af8d26f4d616f8db51117d06f116fe5fb77f812aa4d7474d80",
+   "result": "unsat",
+   "seconds": 0.0031,
+   "title": "An emergency deny dominates every rule; an empty rule set allows nothing"
+  },
+  {
+   "assumptions": "versions are integers, digests injective",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F09",
+   "impl": [
+    "cain/talos/talos_kernel.py:_verify step 13",
+    "cain/talos/talos_policy_governance.py:apply_proposal"
+   ],
+   "linked_tests": [
+    "E9-G-004",
+    "E9-G-007"
+   ],
+   "mutant_counterexample": {
+    "envelope_version": "0",
+    "kernel_version": "1"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+   "result": "unsat",
+   "seconds": 0.0039,
+   "title": "The kernel accepts an envelope only from the policy version and digest it pins; a proposal applies only to the version it names"
+  },
+  {
+   "assumptions": "three versions; the state digest is injective",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F10",
+   "impl": [
+    "cain/talos/talos_policy_governance.py:verify_lineage"
+   ],
+   "linked_tests": [
+    "E9-G-008"
+   ],
+   "mutant_counterexample": {
+    "parent_of_1": "0",
+    "parent_of_2": "0",
+    "s0": "0",
+    "s1": "0",
+    "s1_edited": "1"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "4e87c7c38a5063ade9b2c67bf48f6f7d996030918aed3ad525073192087ca32e",
+   "result": "unsat",
+   "seconds": 0.0051,
+   "title": "A lineage verifies only if every state names its parent's digest"
+  },
+  {
+   "assumptions": "transactions are totally ordered (SQLite write lock on one host); NOT a cross-host claim",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F11",
+   "impl": [
+    "cain/talos/talos_ledger.py:consume_authorization_atomic (BEGIN IMMEDIATE)"
+   ],
+   "linked_tests": [
+    "E9-D-001",
+    "E9-D-003"
+   ],
+   "mutant_counterexample": {
+    "consumed_0": "True",
+    "consumed_1": "True",
+    "consumed_2": "True",
+    "saw_consumed_0": "False",
+    "saw_consumed_1": "False",
+    "saw_consumed_2": "False"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "ca284c2897eda96226806491e80cb1f98c8281a7bd0f89c0825d941cdaa4f1f6",
+   "result": "unsat",
+   "seconds": 0.0101,
+   "title": "Concurrent presenters in separate processes: at most one consumption"
+  },
+  {
+   "assumptions": "the executor value is read once per call",
+   "control_sat": "sat",
+   "holds": true,
+   "id": "E9-F12",
+   "impl": [
+    "platform-gateway/cain_openshell_gateway.py:execute_sandboxed_command / _execute_elsewhere"
+   ],
+   "linked_tests": [
+    "E9-O-001",
+    "E9-O-002"
+   ],
+   "mutant_counterexample": {
+    "executor": "talos",
+    "gate_ran": "False"
+   },
+   "mutant_result": "sat",
+   "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+   "result": "unsat",
+   "seconds": 0.0023,
+   "title": "OpenShell never runs a command locally unless the executor is 'local'"
+  }
+ ],
+ "schema": "cain42.sovereign.evo09.formal.v1",
+ "seconds": 0.08,
+ "total": 12,
+ "z3_version": "5.1.0"
+}

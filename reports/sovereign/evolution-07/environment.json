@@ -1,0 +1,15 @@
+{
+  "cryptography": "46.0.5",
+  "euid": 0,
+  "kernel": "7.0.0-38-generic",
+  "landlock_abi": 8,
+  "lsm": "lockdown,capability,landlock,yama,apparmor,ima,evm",
+  "machine": "x86_64",
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+  "pytest": "9.0.2",
+  "python": "3.14.4",
+  "schema": "cain42.sovereign.evo07.environment.v1",
+  "sqlite": "3.46.1",
+  "yama_ptrace_scope": "1",
+  "z3": "5.1.0"
+}

@@ -1,0 +1,35 @@
+{
+  "schema": "cain42.sovereign.evo06.cross_site_status.v1",
+  "run_id": "run-evo06-1791787132-d190f159",
+  "generated_at": "2026-10-12T06:38:52Z",
+  "kit_version": "8.3.1",
+  "sites": {
+    "cainstudio.online": {
+      "role": "Hosted AI Infrastructure Runtime & Managed Control Plane",
+      "verification_center_url": "https://cainstudio.online/verification-center/",
+      "evidence_url": "https://cainstudio.online/evidence/sovereign-evolution-06/",
+      "status": "ONLINE"
+    },
+    "mcpgate.online": {
+      "role": "Self-Hosted Boundary Appliance & Verification Mirror",
+      "verification_center_url": "https://mcpgate.online/evidence/",
+      "evidence_url": "https://mcpgate.online/evidence/sovereign-evolution-06/",
+      "status": "ONLINE"
+    },
+    "clawx.click": {
+      "role": "Independent Public Verification & Evidence Mirror",
+      "verification_center_url": "https://clawx.click/verification-center/",
+      "evidence_url": "https://clawx.click/evidence/sovereign-evolution-06/",
+      "status": "ONLINE"
+    }
+  },
+  "release_gate": {
+    "local_software_tests": "PASS",
+    "hypervisor_confinement": "PASS",
+    "kernel_ebpf_sentinel": "PASS",
+    "sovereign_sync_daemon": "PASS",
+    "hosted_ci": "BLOCKED",
+    "production_deployment": "BLOCKED",
+    "overall_verdict": "BLOCKED"
+  }
+}

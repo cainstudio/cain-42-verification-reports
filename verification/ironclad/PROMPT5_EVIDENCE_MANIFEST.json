@@ -1,0 +1,163 @@
+{
+  "manifest_schema": "cain42.evidence_manifest.v1",
+  "generated_at": "2026-10-10T16:59:00Z",
+  "generator": "Operation Public Proof - Prompt 5",
+  "base_commit": "6085b69b5f0ea302be0728f8b34a72ea1e71afb9",
+  "target_branch": "ironclad-prompt5",
+  "overall_verdict": "RELEASE_GATE_BLOCKED",
+  "production_ready": false,
+  "files": {
+    "cain42-human-verification-kit/verify.py": {
+      "sha256": "23419a0c0b05d17363239f26db51cffdebd801b34b5c5623bf3a4bd0ca3f7f6e",
+      "size_bytes": 17591
+    },
+    "cain42-human-verification-kit/manifest.json": {
+      "sha256": "c4174bbce44faa7d03dfe7c135fcb89ef7ef4f73ff9188c47e00b4687c69b9c1",
+      "size_bytes": 2714
+    },
+    "cain42-human-verification-kit/manifest.json.sig": {
+      "sha256": "ed2cc4e531f1baec33fbf63ae2aa74c058bd19be387d20cd3dabffe42e5ba313",
+      "size_bytes": 89
+    },
+    "cain42-human-verification-kit/trust_anchors.json": {
+      "sha256": "c3b9dd1d9b02a3796408b5d8c8387cfe4e5b780c88a5158c9bb7c1f526952dbd",
+      "size_bytes": 856
+    },
+    "cain42-human-verification-kit/release_gate_policy.json": {
+      "sha256": "9a142c7d2994f3bd0bc6d1f5d12f214a92d5a9605044ec07f1067ca60869caaf",
+      "size_bytes": 6816
+    },
+    "cain42-human-verification-kit/verification_profile.json": {
+      "sha256": "9b7db1c9fdf641c847b0f5b9b8fcaeba3bfaee95285db25b5a1f17e8a76ed63c",
+      "size_bytes": 738
+    },
+    "cain42-human-verification-kit/RELEASE_PROVENANCE.json": {
+      "sha256": "0db54d353737c92d5d1ab89f7d66c8356f5a470e0c401df10a7b88f622301098",
+      "size_bytes": 617
+    },
+    "cain42-human-verification-kit/README.md": {
+      "sha256": "9b33dbb72e687dd02846452f37cafe7c395baa7fa2f833599001bf5e79f2b9f1",
+      "size_bytes": 1494
+    },
+    "cain42-human-verification-kit/VERIFY.md": {
+      "sha256": "4f9e5fd4054a7a4cacd7f1a71af53399ebe5be4140ce41e353f1af215038a393",
+      "size_bytes": 1315
+    },
+    "cain42-human-verification-kit/DEPENDENCIES.md": {
+      "sha256": "0ab03ba6cd6905630b0c280204c9bd4f567efc7293086745c7fdec8b59305423",
+      "size_bytes": 698
+    },
+    "cain42-human-verification-kit/LICENSE.txt": {
+      "sha256": "a7e50fd1f0240d173eb453abe3cc18c2f4b5c81192943818ef66b3d5974171c2",
+      "size_bytes": 660
+    },
+    "cain42-human-verification-kit/SECURITY_AND_THREAT_MODEL.md": {
+      "sha256": "cc44b495d30f3ffde41814f828177500dc86f3ca241311007c6da5b6b0563126",
+      "size_bytes": 1286
+    },
+    "cain42-human-verification-kit/EXAMPLE_OUTPUT.txt": {
+      "sha256": "2db45f198e1cef4e331b93deed58010751f00d941ce7991b5073c8ee8b70daba",
+      "size_bytes": 2114
+    },
+    "cain42-human-verification-kit/certificate.json": {
+      "sha256": "9a50fee34af9c823674c0287e7b3415a590f699fe53af3945994b80282dde673",
+      "size_bytes": 3864
+    },
+    "cain42-human-verification-kit/certificate_negatives.json": {
+      "sha256": "a0636cd66934bbecf9d3f50fc025ccf565d8c90a6ce6c714764c4e66da3d6093",
+      "size_bytes": 14452
+    },
+    "cain42-human-verification-kit/merkle_fixtures.json": {
+      "sha256": "c660a8f13a08dffc6cb7255b34341ab3c674c0f70952e5cb876bb9ac524fda8d",
+      "size_bytes": 3794
+    },
+    "cain42-human-verification-kit/membership.json": {
+      "sha256": "4645b95abc114054e2f97e34420609c31555b176bce8343631b9a7a8a29a94b6",
+      "size_bytes": 610
+    },
+    "cain42-human-verification-kit/public_keys.json": {
+      "sha256": "83c8e4869ecc94b3c9dfb31c429a266e5b6dc196ee757e8a6aafb134850c946c",
+      "size_bytes": 622
+    },
+    "cain42-human-verification-kit/test_counts.json": {
+      "sha256": "c54941958053c0434ced2b865927cc78f4e300bc08ca66d8a6439ca5893ac0c1",
+      "size_bytes": 459
+    },
+    "cain42-human-verification-kit/requirements.txt": {
+      "sha256": "47f9d65a21898d47bcdb492a2b2abf5e9a767e738eeaa329151706ed6c950f87",
+      "size_bytes": 21
+    },
+    "platform-gateway/frontend/evidence/verify/cain42-verify.zip": {
+      "sha256": "521509b263fa3fdded2cb0d35aa99a0c8909647dbd6505a9b6023380bb8e61ae",
+      "size_bytes": 21717
+    },
+    "platform-gateway/frontend/evidence/verify/cain42-verify.zip.sha256": {
+      "sha256": "dd14083ecc1f25bb57452e4cf43c93c1b7ac67b2b5e469cdc09306b7568ed788",
+      "size_bytes": 84
+    },
+    "platform-gateway/frontend/evidence/verify/index.html": {
+      "sha256": "b7a9928e19525611a6401c2cb2327450dca4a913012aa4400905a4375d86e130",
+      "size_bytes": 4842
+    },
+    "platform-gateway/frontend/evidence/verify/VERIFICATION_CONTRACT.md": {
+      "sha256": "87fe43eeb00881324002f6d6d2355017709a86627dcf060d951672d8e3c64b0e",
+      "size_bytes": 7306
+    },
+    "platform-gateway/frontend/evidence/verify/RESIDUAL_RISK_REGISTER.md": {
+      "sha256": "6b8ae9591b9215cb821f956c02298addd4e91b0c948f1e684556bca4d894f6f8",
+      "size_bytes": 2570
+    },
+    "platform-gateway/frontend/index.html": {
+      "sha256": "455b2cbb1ad891c8085166e87070f697d9610c39676d207c95ef349dcef6aba5",
+      "size_bytes": 445442
+    },
+    "tests/test_human_verification_kit_prompt5_adversarial.py": {
+      "sha256": "48606aefa26fdcf92907a2e1a74bab4d816a232d953d9e015e2ca13b9fda0ca1",
+      "size_bytes": 13084
+    },
+    "verification/ironclad/PROMPT5_BASELINE_AUDIT.md": {
+      "sha256": "e64f1c1397cf142b1e07674adfaa2585a8381faaba18120e07c177336c356e24",
+      "size_bytes": 7551
+    },
+    "verification/ironclad/PROMPT5_VERIFICATION_CONTRACT.md": {
+      "sha256": "87fe43eeb00881324002f6d6d2355017709a86627dcf060d951672d8e3c64b0e",
+      "size_bytes": 7306
+    },
+    "verification/ironclad/PROMPT5_RELEASE_GATE_POLICY.json": {
+      "sha256": "b5fb34d11e2cdfdb57723cb9b86514c53283c4be039db4c3e96f97d498a8c003",
+      "size_bytes": 7435
+    },
+    "verification/ironclad/PROMPT5_PERFORMANCE_BENCHMARKS.json": {
+      "sha256": "4fb76ea3a67caf0d3028cd46c1910c8ade98479f20ea16e2db16366ff821ef9e",
+      "size_bytes": 673
+    },
+    "verification/ironclad/PROMPT5_ADVERSARIAL_TEST_RESULTS.json": {
+      "sha256": "8009beaff68ccc132af942d3dac8fa45f82b3a7aed3787b5fb1574d7f539d98d",
+      "size_bytes": 4650
+    },
+    "verification/ironclad/PROMPT5_HOMEPAGE_VERIFIER_REPORT.md": {
+      "sha256": "4f635e9b17a5259526c6721434ffec99e1238f1327de05baebcbb248424c40c7",
+      "size_bytes": 3769
+    },
+    "verification/ironclad/PROMPT5_OFFLINE_KIT_REPORT.md": {
+      "sha256": "39b253626e2b3e7d243b32086d4394b729303c3d273b145e045ce1903aa3b8d1",
+      "size_bytes": 4499
+    },
+    "verification/ironclad/PROMPT5_SECURITY_AUDIT.md": {
+      "sha256": "f02778fa6a0c28cd09bfd83af58bda908d24af164625a6ecddaa42904bf4be61",
+      "size_bytes": 2301
+    },
+    "verification/ironclad/PROMPT5_PUBLIC_DEPLOYMENT_REPORT.md": {
+      "sha256": "ba3655cfff615963c275e82368f9c566ce9acff56c7a7bee2721fd206064a2c4",
+      "size_bytes": 2828
+    },
+    "verification/ironclad/PROMPT5_REMAINING_BLOCKERS.md": {
+      "sha256": "d1e3cc914277679945c6eff88037b52e41b0c742314097b65b36e6f1c9a766ae",
+      "size_bytes": 5355
+    },
+    "verification/ironclad/PROMPT5_FINAL_REPORT.md": {
+      "sha256": "157f1fbd2c8317b99fa46a39aa26ebb5b4dc8d9f8799e8e22d9def17806c366a",
+      "size_bytes": 13062
+    }
+  }
+}

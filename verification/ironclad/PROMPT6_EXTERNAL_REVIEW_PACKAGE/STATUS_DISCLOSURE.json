@@ -1,0 +1,21 @@
+{
+  "schema": "cain42.ironclad.external_review_status.v3",
+  "generated_at_utc": "2026-10-10T17:35:00Z",
+  "git_branch": "ironclad-prompt6",
+  "git_commit": "6ffbe2e06c1fed431832267c8b58e8f12665797d",
+  "gate_target": "GATE-6",
+  "gate_status": "BLOCKED",
+  "status_summary": "Awaiting engagement and evaluation by a qualified independent third-party auditor.",
+  "self_attestation_prohibited": true,
+  "canonical_doctrine": "WE ARE NO LONGER SELF-ATTESTED. Local agent self-reports, single-node assertions, and unverified software wrappers can never establish trust.",
+  "audit_firm_engaged": false,
+  "third_party_attestation_file": "verification/reports/THIRD_PARTY_ATTESTATION.json",
+  "attestation_present": false,
+  "clean_room_verification_ready": true,
+  "required_actions_for_unblocking": [
+    "Retain independent external cybersecurity audit firm",
+    "Auditor conducts clean-room reproduction following CLEAN_ROOM_REPRODUCTION_RUNBOOK.md and REVIEWER_CHECKLIST.md",
+    "Auditor verifies zero-dependency standalone verifier, release archives, WAL recovery, and enforcement boundary",
+    "Auditor signs and publishes THIRD_PARTY_ATTESTATION.json with detached GPG or Ed25519 signature"
+  ]
+}

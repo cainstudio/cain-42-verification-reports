@@ -1,0 +1,24 @@
+2026-10-19T08:56:11Z
+2026-10-19T07:48:44Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T07:49:03Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T07:49:49Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T07:50:23Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T07:53:16Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T07:54:00Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T08:06:55Z fault: killed cain-mr-node-3 (lax)
+2026-10-19T08:07:57Z fault: restarted cain-mr-node-3
+2026-10-19T08:07:58Z CHECK ERROR (state comparison skipped): ConnectError: [Errno 111] Connection refused
+2026-10-19T08:13:12Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T08:13:31Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+2026-10-19T08:27:57Z fault: killed cain-mr-node-4 (mia)
+2026-10-19T08:29:04Z fault: restarted cain-mr-node-4
+2026-10-19T08:29:04Z CHECK ERROR (state comparison skipped): ConnectError: [Errno 111] Connection refused
+2026-10-19T08:29:11Z CHECK ERROR (state comparison skipped): ConnectError: [Errno 111] Connection refused
+2026-10-19T08:29:18Z CHECK ERROR (state comparison skipped): ConnectError: [Errno 111] Connection refused
+2026-10-19T08:32:24Z published checkpoint-0024.json height=78447 counters={'requests': 11259, 'allow': 11064, 'deny': 195, 'errors': 25, 'dag_submits': 0, 'faults': 68, 'restarts': 68, 'checks': 11087, 'divergences': 0, 'anomalies': 0, 'checkpoints': 25, 'view_changes_seen': 265, 'cached_replies': 0, 'fault_command_failures': 0, 'check_errors': 197}
+2026-10-19T08:49:14Z fault: killed cain-mr-node-2 (lax)
+2026-10-19T08:50:39Z fault: restarted cain-mr-node-2
+2026-10-19T08:53:35Z CHECK ERROR (state comparison skipped): ReadTimeout: timed out
+
+counters: {'allow': 11064, 'anomalies': 0, 'cached_replies': 0, 'check_errors': 197, 'checkpoints': 24, 'checks': 11087, 'dag_submits': 0, 'deny': 195, 'divergences': 0, 'errors': 25, 'fault_command_failures': 0, 'faults': 68, 'requests': 11259, 'restarts': 68, 'view_changes_seen': 265}
+VERDICT: RUNNING (24.031 of 72.0 h, all checkpoints valid so far)

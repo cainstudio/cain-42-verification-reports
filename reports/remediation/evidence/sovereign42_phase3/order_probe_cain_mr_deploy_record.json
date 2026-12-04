@@ -1,0 +1,51 @@
+{
+ "cluster_id": "cain-mr-01",
+ "record": "/root/cain-studio-platform/platform-gateway/../deploy/multi-region/cain_mr_deploy_record.json",
+ "runs": [
+  {
+   "decision_id": "sovereign42-probe-97f67dc33201",
+   "committed": false,
+   "sequence": 78701,
+   "wall_ms": 1985.4,
+   "gateway_verified": null,
+   "signers": null,
+   "reason": "CONSENSUS_TIMEOUT"
+  },
+  {
+   "decision_id": "sovereign42-probe-436f10c93a66",
+   "committed": false,
+   "sequence": 78702,
+   "wall_ms": 1951.3,
+   "gateway_verified": null,
+   "signers": null,
+   "reason": "CONSENSUS_TIMEOUT"
+  },
+  {
+   "decision_id": "sovereign42-probe-21a8ea17dbde",
+   "committed": false,
+   "sequence": 78703,
+   "wall_ms": 2010.3,
+   "gateway_verified": null,
+   "signers": null,
+   "reason": "CONSENSUS_TIMEOUT"
+  },
+  {
+   "decision_id": "sovereign42-probe-30d6cc829cc1",
+   "committed": false,
+   "sequence": 78704,
+   "wall_ms": 1814.0,
+   "gateway_verified": null,
+   "signers": null,
+   "reason": "CONSENSUS_TIMEOUT"
+  },
+  {
+   "decision_id": "sovereign42-probe-74fc35ad0eff",
+   "committed": false,
+   "sequence": null,
+   "wall_ms": 2117.8,
+   "gateway_verified": null,
+   "signers": null,
+   "reason": "pipeline full: proposals [78701, 78702, 78703, 78704] have not committed; no new sequence assigned"
+  }
+ ]
+}

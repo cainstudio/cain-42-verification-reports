@@ -1,0 +1,103 @@
+{
+  "schema": "cain42.sovereign.evo06.release_gate.v1",
+  "run_id": "run-evo06-1791787132-d190f159",
+  "generated_at": "2026-10-12T06:38:52Z",
+  "dimensions": {
+    "local_software_tests": {
+      "status": "PASS",
+      "evidence": "37 passed across extension hypervisor, eBPF sentinel, sync daemon, and adversarial suites (0 failed)"
+    },
+    "gate_1_isolation": {
+      "status": "PASS",
+      "evidence": "Bubblewrap unshared namespaces, UID/GID 65534 mapping, no-new-privs, and Seccomp-BPF blocking 17 dangerous syscalls."
+    },
+    "gate_2_network_denial": {
+      "status": "PASS",
+      "evidence": "Dual-boundary network denial: unshared container net namespace and kernel eBPF cgroup_skb/egress packet drop returning EPERM."
+    },
+    "gate_3_protected_file_denial": {
+      "status": "PASS",
+      "evidence": "Read-only root mount (--remount-ro /) denying writes with EROFS and preventing access to /etc/shadow and /root."
+    },
+    "gate_4_resource_enforcement": {
+      "status": "PASS",
+      "evidence": "Memory ceilings (cgroup memory.max + RLIMIT_AS), PID ceilings (pids.max), IO byte boundaries, and process tree SIGKILL reaping."
+    },
+    "gate_5_signed_policy_integrity": {
+      "status": "PASS",
+      "evidence": "Ed25519 canonical signature verification (RFC 8785) and strict monotonic version anti-rollback checks."
+    },
+    "gate_6_bounded_offline_operation": {
+      "status": "PASS",
+      "evidence": "Hard expiration window enforcement and max_offline_hours halt (EXPIRED_HALT) blocking unadmitted extension execution."
+    },
+    "gate_7_durable_audit_evidence": {
+      "status": "PASS",
+      "evidence": "SQLite WAL append-only ledger with unbroken SHA-256 hash chaining, Ed25519 signed checkpoints, and restart recovery."
+    },
+    "gate_8_fail_closed_zero_fallback": {
+      "status": "PASS",
+      "evidence": "Missing sandbox primitives, invalid manifests, or missing entrypoints fail closed without raw execution fallback."
+    },
+    "hosted_ci": {
+      "status": "BLOCKED",
+      "evidence": "git remote empty; no hosted CI provider has executed this repository"
+    },
+    "production_deployment": {
+      "status": "BLOCKED",
+      "evidence": "Customer extension boundary runs on customer host; hosted production routing pending"
+    },
+    "independent_human_review": {
+      "status": "BLOCKED",
+      "evidence": "Developer-run evidence and self-audit; no external third-party human review"
+    }
+  },
+  "mandatory_conditions": [
+    {
+      "condition": "local regression and adversarial suites pass 100%",
+      "met": true
+    },
+    {
+      "condition": "kernel eBPF network denial drops egress packets at OS boundary",
+      "met": true
+    },
+    {
+      "condition": "bubblewrap and seccomp block privilege escalation and sandbox escapes",
+      "met": true
+    },
+    {
+      "condition": "signed local policy verifies Ed25519 signatures and anti-rollback",
+      "met": true
+    },
+    {
+      "condition": "offline operation bounded with hard expiration",
+      "met": true
+    },
+    {
+      "condition": "audit ledger hash-chain tamper evident across restarts",
+      "met": true
+    },
+    {
+      "condition": "zero fallback to unsandboxed execution on missing primitives",
+      "met": true
+    },
+    {
+      "condition": "hosted CI executed by a real remote provider",
+      "met": false,
+      "why": "No Git remote configured"
+    },
+    {
+      "condition": "live customer traffic proven to traverse MCPGate boundary",
+      "met": false,
+      "why": "No production routing for customer extensions"
+    },
+    {
+      "condition": "independent third-party human security audit completed",
+      "met": false,
+      "why": "Not yet conducted"
+    }
+  ],
+  "verdict": "BLOCKED",
+  "local_development_gate": "PASS",
+  "summary": "Local software development gate is PASS (37 tests passed, all 8 release gates verified). Overall production release gate remains strictly BLOCKED due to absence of hosted CI and live production routing."
+}

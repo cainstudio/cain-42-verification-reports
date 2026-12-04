@@ -1,0 +1,47 @@
+{
+  "schema": "cain42.prompt3.repro_results.v1",
+  "checks": [
+    {
+      "check": "manifest.present",
+      "result": "PASS",
+      "detail": "166 files"
+    },
+    {
+      "check": "manifest.no_unsafe_paths",
+      "result": "PASS",
+      "detail": "[]"
+    },
+    {
+      "check": "manifest.no_duplicate_paths",
+      "result": "PASS",
+      "detail": ""
+    },
+    {
+      "check": "manifest.files_present",
+      "result": "PASS",
+      "detail": "missing=[]"
+    },
+    {
+      "check": "manifest.digests_match",
+      "result": "PASS",
+      "detail": "mismatched=[]"
+    },
+    {
+      "check": "releases.archives_intact",
+      "result": "PASS",
+      "detail": "verified 8 archives"
+    },
+    {
+      "check": "manifest.no_unexpected_files",
+      "result": "PASS",
+      "detail": "unexpected=[]"
+    },
+    {
+      "check": "tests.reconcile",
+      "result": "PASS",
+      "detail": "[]"
+    }
+  ],
+  "network_requests": "NONE",
+  "result": "PASS"
+}

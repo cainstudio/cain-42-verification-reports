@@ -1,0 +1,43 @@
+{
+  "schema": "cain42.verification.components.v1",
+  "generated_at_utc": "2026-10-09T17:51:15Z",
+  "components": [
+    {
+      "id": "COMP-GW",
+      "name": "Platform gateway",
+      "path": "platform-gateway/main.py",
+      "lines": "~8000",
+      "role": "authorization/execution/evidence"
+    },
+    {
+      "id": "COMP-PBFT",
+      "name": "PBFT engine",
+      "path": "platform-gateway/cain_pbft_engine_33.py",
+      "role": "consensus"
+    },
+    {
+      "id": "COMP-VERIFY-E42",
+      "name": "E42 verifier v2",
+      "path": "verification/gov42/verify_e42_v2.py",
+      "role": "verification"
+    },
+    {
+      "id": "COMP-QC-VERIFIER",
+      "name": "PBFT QC verifier",
+      "path": "platform-gateway/frontend/proof/bundle/review-core-2026-10-09/verify_pbft_qc_bundle.py",
+      "role": "verification"
+    },
+    {
+      "id": "COMP-FORMAL",
+      "name": "TLA+ models",
+      "path": "docs/formal-verification/",
+      "role": "formal"
+    },
+    {
+      "id": "COMP-REVIEW",
+      "name": "Review package",
+      "path": "platform-gateway/frontend/review/",
+      "role": "evidence"
+    }
+  ]
+}

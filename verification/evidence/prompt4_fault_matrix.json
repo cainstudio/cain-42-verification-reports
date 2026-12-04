@@ -1,0 +1,69 @@
+{
+  "configs": {
+    "clean": {
+      "liveness_commits": 500,
+      "liveness_rate": 1.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "duplicate_and_reorder": {
+      "liveness_commits": 500,
+      "liveness_rate": 1.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "invalid_signatures": {
+      "liveness_commits": 500,
+      "liveness_rate": 1.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "message_loss_20": {
+      "liveness_commits": 467,
+      "liveness_rate": 0.934,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "one_byzantine_equivocates": {
+      "liveness_commits": 500,
+      "liveness_rate": 1.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "one_crash": {
+      "liveness_commits": 0,
+      "liveness_rate": 0.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "partition_1": {
+      "liveness_commits": 0,
+      "liveness_rate": 0.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "partition_2": {
+      "liveness_commits": 0,
+      "liveness_rate": 0.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "replay_stale": {
+      "liveness_commits": 500,
+      "liveness_rate": 1.0,
+      "safety_violations": 0,
+      "trials": 500
+    },
+    "two_crash": {
+      "liveness_commits": 0,
+      "liveness_rate": 0.0,
+      "safety_violations": 0,
+      "trials": 500
+    }
+  },
+  "f": 1,
+  "intersection_property": true,
+  "n": 4,
+  "note": "Reference model over real threshold/canonicalization functions. Safety violations here would falsify the quorum-intersection argument; liveness loss is expected under partition/quorum loss and is not a safety failure.",
+  "quorum": 3
+}

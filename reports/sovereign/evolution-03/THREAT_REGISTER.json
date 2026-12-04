@@ -1,0 +1,79 @@
+{
+  "schema": "cain42.sovereign.evo03.threat_register.v1",
+  "generated": "2026-10-12",
+  "supersedes_entries_of": "reports/sovereign/evolution-02/THREAT_REGISTER.json",
+  "threats": [
+    {
+      "id": "T-S46-08",
+      "title": "Agent's own capability token overrides the operator allowlist / mandatory approval (closes D-S46-11)",
+      "status": "FIXED in code (eaf8d4fa + CainMediatedLauncher), LOCAL PASS, NO PRODUCTION PATH",
+      "evidence": "tests/test_evolution_3_mediated_launcher.py::test_operator_allowlist_cannot_be_overridden_by_token, test_sovereign_e2_token_precedence_side_effects.py",
+      "residual_risk": "MCPGate is not currently deployed in production or distributed in public SDK",
+      "release_implication": "OPEN_ITEM until production distribution path exists",
+      "owner": "-46"
+    },
+    {
+      "id": "T-S46-07",
+      "title": "Contained / quarantined agent executes via its own capability token (closes D-S46-10)",
+      "status": "FIXED in code and verified",
+      "evidence": "tests/test_evolution_3_mediated_launcher.py::test_quarantined_workload_refused_before_execution, side-effect counter 0 on HTTP/stdio",
+      "residual_risk": "Quarantine state repository must be synchronized across nodes",
+      "release_implication": "NONE",
+      "owner": "-46"
+    },
+    {
+      "id": "T-E3-01",
+      "title": "Tool server performs arbitrary filesystem/network/OS operations without kernel boundary enforcement",
+      "status": "PARTIAL (MITIGATED on stdio & mediated launcher; OPEN on hosted gateway)",
+      "evidence": "tests/test_evolution_3_mediated_launcher.py (9 passed), tests/test_sovereign_e3_landlock.py (11 passed); Landlock ABI 8 enforces EACCES on unauthorized write/exec",
+      "residual_risk": "Hosted /mcp tools run inside gateway process without Landlock or process-level isolation",
+      "release_implication": "BLOCKER for claiming full system-wide runtime containment",
+      "owner": "-46 / Evolution 4"
+    },
+    {
+      "id": "T-E3-02",
+      "title": "Auditor resource kit leaks proprietary source code or formal verification models",
+      "status": "REMEDIATED (kit 8.3.0 withdrawn, 8.3.1 served and verified)",
+      "evidence": "reports/sovereign/evolution-03/KIT_REMEDIATION.md; 404 on 8.3.0 zip, 200 on WITHDRAWN.json, 200 on 8.3.1 zip; cain42_verify.py PASS_INTEGRITY",
+      "residual_risk": "Cached copies downloaded prior to withdrawal cannot be recalled from external machines",
+      "release_implication": "NONE",
+      "owner": "-82 / -46"
+    },
+    {
+      "id": "T-E3-03",
+      "title": "Observational eBPF probe misinterpreted as blocking security control",
+      "status": "CLARIFIED AND ENFORCED (Observational telemetry vs Blocking LSM separated)",
+      "evidence": "Architecture doctrine: eBPF sys_enter_execve is telemetry; Landlock ABI 8 + seccomp are active blocking LSMs",
+      "residual_risk": "Operators configuring systems must not rely solely on observational traces for boundary enforcement",
+      "release_implication": "DOCUMENTED",
+      "owner": "-46"
+    },
+    {
+      "id": "T-S46-05",
+      "title": "Hosted pipeline caller identity self-asserted (_cain_agent/_cain_tenant)",
+      "status": "OPEN",
+      "evidence": "code inspection (HostedGovernancePipeline.evaluate)",
+      "residual_risk": "Principal binding of hosted stages can be spoofed by authorized API key holder",
+      "release_implication": "OPEN_ITEM",
+      "owner": "Evolution 4"
+    },
+    {
+      "id": "T-S46-06",
+      "title": "Replay across blue/green instances or after a failed nonce write",
+      "status": "OPEN",
+      "evidence": "Per-process NonceLedger / _CAPABILITY_NONCES without distributed BFT consensus check on every call",
+      "residual_risk": "One extra use per instance across independent processes",
+      "release_implication": "OPEN_ITEM",
+      "owner": "Evolution 4"
+    },
+    {
+      "id": "T-S46-09",
+      "title": "Library verifiers with an optional signer pin (no production caller)",
+      "status": "OPEN (tracked separately)",
+      "evidence": "z3_solver_gate.verify_proof_action, attestation_bound_pca.py:147, swarm_protocol.py:157, cain_proof_carrying_action.py",
+      "residual_risk": "Latent unpinned verification if called without pinned signer",
+      "release_implication": "OPEN_ITEM",
+      "owner": "-46 / -82"
+    }
+  ]
+}

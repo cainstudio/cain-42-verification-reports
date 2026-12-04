@@ -1,0 +1,55 @@
+{
+  "schema": "cain42.sovereign.evo04.manifest.v1",
+  "run_id": "run-evo04-1791783464-d190f159",
+  "generated_at": "2026-10-12T05:37:44Z",
+  "files": {
+    "BASELINE_RECONCILIATION.md": {
+      "sha256": "c53e0bdd1bc278ad40943d98fcf691c0b5f86146f1d4aaaaa3e0dc0ea2e1034a",
+      "size": 5890
+    },
+    "EVIDENCE_PIPELINE_DESIGN.md": {
+      "sha256": "dad964aaa7efd28dcbc2cecc3a713f0e611cda321cdbe08489a996d66b559b4a",
+      "size": 4585
+    },
+    "EVIDENCE_SCHEMA.json": {
+      "sha256": "1a1d0e91b44a8413a332528ffd434faab00f85f4cf52d03ff898ee4148fb3385",
+      "size": 4569
+    },
+    "FINAL_REPORT.md": {
+      "sha256": "63226d3aa728a535ec0b83306493b7161d90db495ce4834c76abfd0e74151247",
+      "size": 12015
+    },
+    "PUBLICATION_AND_ROLLBACK.md": {
+      "sha256": "020c79af6ff6698078844eeda47f9689b5b0787385fb197576a2a188464a962b",
+      "size": 2513
+    },
+    "VERIFICATION_CENTER_AUDITOR_GUIDE.md": {
+      "sha256": "d2f626e82434a9687b52ba03e41e1668482d5c2746c3d8dd4da07678ddf53604",
+      "size": 3754
+    },
+    "baseline.json": {
+      "sha256": "eb761b0e7709df123fc83d79ad81d07f84642680a363403dfc9ef7418759c590",
+      "size": 3515
+    },
+    "cross_site_status.json": {
+      "sha256": "737d7b762d6658d8752720d036647ecda897740481eee7978ec6470e7aa9336f",
+      "size": 1545
+    },
+    "evidence_index.json": {
+      "sha256": "72f047c960fb7c1a50fb80ab31b52c66d6c4907f2ba5db2e97c511a0debd0a79",
+      "size": 11218
+    },
+    "public_evidence_index.json": {
+      "sha256": "725d85e162ffef0139cbaeaa4243f110f7b7e22015e9b425688b506dc638d908",
+      "size": 11165
+    },
+    "release_gate.json": {
+      "sha256": "c247542c3bd4c05f7ad61f85513675041df52b962b3fe12e9f24c0d01e87df39",
+      "size": 2809
+    },
+    "test_results.json": {
+      "sha256": "8392077a5d4df93a3d7ae1777e0c40af18853c89c7d6efb72c8597482555b78f",
+      "size": 119
+    }
+  }
+}

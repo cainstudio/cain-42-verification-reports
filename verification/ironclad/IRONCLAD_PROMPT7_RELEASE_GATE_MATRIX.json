@@ -1,0 +1,100 @@
+{
+  "$schema": "https://cainstudio.online/schemas/cain-release-gate-matrix.v7.json",
+  "schema_version": "cain42.ironclad.release_gate_matrix.v7",
+  "generated_at_utc": "2026-10-10T18:00:00Z",
+  "release_candidate": {
+    "git_commit": "fe250a86f91751bc9eb9881fa24172f3e82aafe9",
+    "git_commit_short": "fe250a86",
+    "git_branch": "ironclad-prompt7",
+    "parent_commit": "6ffbe2e06c1fed431832267c8b58e8f12665797d",
+    "version": "v4.2.0-ironclad-prompt7"
+  },
+  "overall_verdict": {
+    "status": "RELEASE_GATE_BLOCKED",
+    "production_ready": false,
+    "summary": "CAIN-42 IS NOT DECLARED PRODUCTION READY. Evaluated fail-closed due to unresolved blockers on GATE-2 (unprovisioned physical multi-cloud failure domains) and GATE-6 (independent third-party audit pending)."
+  },
+  "verification_kit_status": {
+    "status": "KIT_RELEASE_READY",
+    "kit_version": "7.0.0",
+    "checks_passed": 48,
+    "total_checks": 48,
+    "air_gapped": true,
+    "sha256": "521509b263fa3fdded2cb0d35aa99a0c8909647dbd6505a9b6023380bb8e61ae"
+  },
+  "gates": {
+    "GATE-1": {
+      "name": "PBFT Consensus Quorum Liveness & Safety",
+      "status": "PASSED_TESTED_SCOPE",
+      "eval_type": "LIVE_CONSENSUS_AND_TEST_HARNESS",
+      "evidence": [
+        "cain42-human-verification-kit/certificate.json",
+        "tests/test_multi_region_pbft.py"
+      ],
+      "blockers": []
+    },
+    "GATE-2": {
+      "name": "Multi-Region Geographic Isolation & Multi-Provider Resilience",
+      "status": "BLOCKED",
+      "eval_type": "INFRASTRUCTURE_PROVISIONING",
+      "evidence": [
+        "deploy/multi-region/multicloud_mesh.tf",
+        "failure_domain_audit.md"
+      ],
+      "blockers": [
+        "100% of live nodes reside on Vultr (AS20473). AWS, GCP, and Azure instances defined in multicloud_mesh.tf remain unprovisioned due to absence of credentials/budget."
+      ],
+      "remediation": "Ingest cloud provider credentials and apply Terraform topology across AWS us-east-1, GCP europe-west1, Azure centralus."
+    },
+    "GATE-3": {
+      "name": "Transparent Non-Bypassable Execution Enforcement",
+      "status": "PASSED_TESTED_SCOPE",
+      "eval_type": "BOUNDARY_PROXY_TEST_SUITE",
+      "evidence": [
+        "cain/mcp_proxy.py",
+        "tests/test_ironclad_phase4_enforcement.py"
+      ],
+      "blockers": []
+    },
+    "GATE-4": {
+      "name": "Ephemeral Action Capability Tokens & Anti-Replay",
+      "status": "PASSED_TESTED_SCOPE",
+      "eval_type": "TOKEN_LIFECYCLE_VERIFICATION",
+      "evidence": [
+        "platform-gateway/cain_trust_kernel.py",
+        "tests/test_prompt6_verifier_adversarial.py"
+      ],
+      "blockers": []
+    },
+    "GATE-5": {
+      "name": "RFC 6962 Merkle Proof Integrity & WORM Audit Storage",
+      "status": "PASSED_TESTED_SCOPE",
+      "eval_type": "MATHEMATICAL_PROOF_CHECK",
+      "evidence": [
+        "cain42-human-verification-kit/merkle_fixtures.json"
+      ],
+      "blockers": []
+    },
+    "GATE-6": {
+      "name": "Independent Clean-Room Reproducibility & Third-Party Audit",
+      "status": "BLOCKED",
+      "eval_type": "EXTERNAL_SECURITY_ATTESTATION",
+      "evidence": [],
+      "blockers": [
+        "No accredited external cybersecurity audit firm has evaluated candidate fe250a86 or signed an attestation certificate. Internal self-certification is prohibited."
+      ],
+      "remediation": "Commission independent external audit firm to perform clean-room assessment and publish signed attestation bundle."
+    },
+    "GATE-7": {
+      "name": "Public Truth & Documentation Parity",
+      "status": "PASSED_TESTED_SCOPE",
+      "eval_type": "CROSS_SURFACE_AUDIT",
+      "evidence": [
+        "CAIN42_TRUTH_REGISTRY.json",
+        "tests/test_cain42_truth_registry.py",
+        "tests/test_prompt7_verification_center.py"
+      ],
+      "blockers": []
+    }
+  }
+}

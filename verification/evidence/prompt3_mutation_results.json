@@ -1,0 +1,62 @@
+{
+  "attempted": 9,
+  "killed": 9,
+  "survived": 0,
+  "unevaluated": 0,
+  "results": [
+    {
+      "mutation": "E1_remove_genesis_threshold_validation",
+      "status": "KILLED",
+      "mutant_result": "INTACT",
+      "detected_by": "negative test expects PROBLEMS"
+    },
+    {
+      "mutation": "E3_remove_events_list_check",
+      "status": "KILLED",
+      "mutant_result": "fail-closed exception TypeError"
+    },
+    {
+      "mutation": "E2_quorum_check_always_true",
+      "status": "KILLED",
+      "mutant_qc_ok": true,
+      "detected_by": "direct qc_ok negative test"
+    },
+    {
+      "mutation": "A1_neuter_signature_stage",
+      "status": "KILLED",
+      "mutant_verdict": "VALID",
+      "detected_by": "negative test expects non-VALID"
+    },
+    {
+      "mutation": "A2_neuter_quorum_count_check",
+      "status": "KILLED",
+      "mutant_verdict": "VALID",
+      "detected_by": "negative test expects non-VALID"
+    },
+    {
+      "mutation": "A3_neuter_decision_check",
+      "status": "KILLED",
+      "mutant_verdict": "VALID",
+      "detected_by": "negative test expects non-VALID"
+    },
+    {
+      "mutation": "A4_neuter_digest_tamper_check",
+      "status": "KILLED",
+      "mutant_verdict": "VALID",
+      "detected_by": "negative test expects non-VALID"
+    },
+    {
+      "mutation": "A5_neuter_revocation_check",
+      "status": "KILLED",
+      "mutant_verdict": "VALID",
+      "detected_by": "negative test expects non-VALID"
+    },
+    {
+      "mutation": "E4_ed_ok_always_true",
+      "status": "KILLED",
+      "mutant_qc_ok": true,
+      "detected_by": "forged-signature negative test"
+    }
+  ],
+  "note": "A SURVIVED mutation is a test gap, not a production vulnerability. E2 is expected to be killed-or-unevaluated because the genesis guard precedes qc_ok."
+}

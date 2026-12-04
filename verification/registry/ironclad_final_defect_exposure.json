@@ -1,0 +1,9 @@
+{
+  "missing": [
+    "image build file lists",
+    "deployed image layers/SBOM",
+    "CLI/benchmark process history"
+  ],
+  "source": "verification/registry/prompt5_defect_exposure.json",
+  "status": "EXPOSURE_NOT_ESTABLISHED"
+}

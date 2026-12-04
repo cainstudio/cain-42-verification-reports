@@ -1,0 +1,183 @@
+{
+ "bundle_version": "8.0.0",
+ "environment": {
+  "cpus": 6,
+  "euid": 0,
+  "kernel": "7.0.0-38-generic",
+  "machine": "x86_64",
+  "packages": {
+   "cryptography": "46.0.5",
+   "mcp": "2.2.0",
+   "pytest": "9.0.2",
+   "z3": "5.1.0"
+  },
+  "python": "3.14.4",
+  "sqlite": "3.46.1"
+ },
+ "evolution": 8,
+ "files": {
+  "EVOLUTION_8_BASELINE.md": {
+   "bytes": 3988,
+   "sha256": "a68f7d73d9b8036209356cd942f33458016f3a4f429284896df6bafc8cbbc649"
+  },
+  "EVOLUTION_8_BENCHMARK_REPORT.md": {
+   "bytes": 2528,
+   "sha256": "fbd3c0dd8b6d15e4da55af8707e0c27faa8e144cd9d3f16ba07cfd5f79a3e8d3"
+  },
+  "EVOLUTION_8_BYPASS_ANALYSIS.md": {
+   "bytes": 4971,
+   "sha256": "f72188995b293abe67a579a0c028f69f6ef96e4455bb318b0c2a354d8fdb6951"
+  },
+  "EVOLUTION_8_END_TO_END_TEST_RESULTS.json": {
+   "bytes": 265776,
+   "sha256": "1cecc77531fe706a3116a191a08fd2f228fb64087955cffe96eb8c32ad4ff301"
+  },
+  "EVOLUTION_8_EXECUTION_ROUTE_REGISTRY.json": {
+   "bytes": 33790,
+   "sha256": "f5324493241f67568707ed0cbb4e1dd23626c0e78c0528bd4c9d65c58069d7a5"
+  },
+  "EVOLUTION_8_EXECUTIVE_REPORT.md": {
+   "bytes": 5945,
+   "sha256": "82fb9df246baafe2ae0a86f620e6da3c0e5860a3d1247e4ce093d7b4cedab872"
+  },
+  "EVOLUTION_8_FORMAL_ASSURANCE.md": {
+   "bytes": 3205,
+   "sha256": "028eba2e4430aff76de34671826501d4731a5f1b82c64d9c6bdbd9f7915efb8b"
+  },
+  "EVOLUTION_8_IHVRK_AUDITOR_GUIDE.md": {
+   "bytes": 3143,
+   "sha256": "36ec761be304a860add6d76c3c47d7070acdc74dc827cccb6ea1c1581f5ef629"
+  },
+  "EVOLUTION_8_IMPLEMENTATION_TO_CLAIM_GRAPH.json": {
+   "bytes": 4032,
+   "sha256": "3da9e6b2c37709384441d3dede197425b142fedbf82020555dc42e135b7dcb47"
+  },
+  "EVOLUTION_8_IP_INVENTION_LEDGER.md": {
+   "bytes": 3567,
+   "sha256": "574b20b7fc78337d041ff39f2fa6de50f7dfb2fa726c42d725fa67d74e210c3e"
+  },
+  "EVOLUTION_8_MIGRATION_AND_ROLLBACK.md": {
+   "bytes": 1959,
+   "sha256": "9d43a0f6ce0a11926ac3e3932905b14f2886666ccbca796486c240753d5ce6bb"
+  },
+  "EVOLUTION_8_MUTATION_RESULTS.json": {
+   "bytes": 13098,
+   "sha256": "1c16d79ed295b6c5e9f6650bbabe5f792bff38d8954353556033602b563b142d"
+  },
+  "EVOLUTION_8_PROTOCOL_COMPATIBILITY_REPORT.md": {
+   "bytes": 2109,
+   "sha256": "d3fb93da0d2cb8d62368a9f98037390ec9900461a993c249aebe56a8c903348f"
+  },
+  "EVOLUTION_8_RELEASE_GATES.json": {
+   "bytes": 9195,
+   "sha256": "0013d14297941f2219ddfba9ab71962860efd83908adaab63ad180381dc7cd37"
+  },
+  "EVOLUTION_8_THREAT_MODEL.md": {
+   "bytes": 3564,
+   "sha256": "2eaa3c0361d851d7a6384aad645c1b4775154707d3b63350cd17c6de2ff3147f"
+  },
+  "benchmark_results.json": {
+   "bytes": 3642,
+   "sha256": "0cda9768c08cc67d2e9bcf25bb1b11a762400f742cefabbcfa4a884f9b274717"
+  },
+  "cleanroom_result.json": {
+   "bytes": 1331,
+   "sha256": "3c6e663394bad983631f34969eb28106bfff36c47538875b465ef79ef7a2b48e"
+  },
+  "environment.json": {
+   "bytes": 713,
+   "sha256": "fc844e2606fa026f2f5e721cfe9b49b054cc4e01f31bf5bad0ad29c1a52c7ea9"
+  },
+  "formal_results.json": {
+   "bytes": 15159,
+   "sha256": "7fcb73e9148a6a6a34f1e0785b3b77a63c105775eb868cda9cb9516fde1fe44e"
+  },
+  "secret_scan.json": {
+   "bytes": 148,
+   "sha256": "6a5b0e789c0a92c84cd231f9cb258ba4bb67f87bdf385d8947514c56db99f77b"
+  },
+  "transcripts/formal_e8.log": {
+   "bytes": 2722,
+   "sha256": "e9a4276550153b6919fa85e2af3ea7bc292626807197067e5ec5c6edb2f53acb"
+  },
+  "transcripts/junit_evolution_07_regression.xml": {
+   "bytes": 235489,
+   "sha256": "b61bbd3d5de8ccc5f9c7710bac61026daee664ca436e2c81843946213a504428"
+  },
+  "transcripts/junit_evolution_08.xml": {
+   "bytes": 28484,
+   "sha256": "9d055f31ade7a5e9d338e9dd86555e7d9fc8a619a4cdd71b255f0cc1a84d3cc9"
+  },
+  "transcripts/junit_mcp_proxy_regression.xml": {
+   "bytes": 15221,
+   "sha256": "e3680705c624172028a9546666de50418adb5ad13740fd740a9526cde8ab62e2"
+  },
+  "transcripts/pytest_evolution_07_regression.log": {
+   "bytes": 70909,
+   "sha256": "b02be71e4e5615378526bd87d5cc22a7916e345f0b5709cc3e8985f3d8f32f69"
+  },
+  "transcripts/pytest_evolution_08.log": {
+   "bytes": 17929,
+   "sha256": "fc62529af0c80c74e3efc719952e6bc87a07fca35c0c31723fe2f13a89986f8c"
+  },
+  "transcripts/pytest_mcp_proxy_regression.log": {
+   "bytes": 2205,
+   "sha256": "e65265ea2fcd68a62460e028ffb8fac077337610e706718141dd2c3ba901bed0"
+  },
+  "verify_evolution_08.py": {
+   "bytes": 10250,
+   "sha256": "d6eb3a0be44abf410e79c2027ab79f9a56151b3004779eb0c852e68d6f2190c4"
+  }
+ },
+ "generated_at_epoch": 1791831281,
+ "lineage": {
+  "branch": "ironclad-prompt8-qualification",
+  "evolution_7_base": "310cf9920b6127e1e50977a17fdbb2cdc1c992d9",
+  "evolution_7_base_is_ancestor_of_head": true,
+  "evolution_8_files_uncommitted": [
+   "scripts/sovereign/evidence_pipeline_e8.py"
+  ],
+  "head": "4f03908bb47a210ea1c40ddd50a880719e56caeb",
+  "remotes": [],
+  "repository": "/root/cain-studio-platform",
+  "working_tree": {
+   "modified_tracked": 241,
+   "untracked": 130
+  }
+ },
+ "note": "This manifest lists every other file in the bundle and does not list itself. The implementation source is not in the bundle (it is recorded by hash); reproduction needs a checkout.",
+ "schema": "cain42.sovereign.evo08.manifest.v1",
+ "signature": null,
+ "source_sha256": {
+  "cain-microservices/visual-ide/Dockerfile": "1be92de9c530421fe275f0958423c7d4153be9db2c1188792c0e4549db75426d",
+  "cain-microservices/visual-ide/main.py": "4b9bd408bcea1d45fd692f321a167f90827e8be8ff371d1102d48a8ee659eab3",
+  "cain-microservices/visual-ide/talos_exec.py": "6ef149053085c5ddeaff0c5f5ff4df1569ccdc8dbe7efb448ce19afd430883cb",
+  "cain-sandbox/Dockerfile": "bc8fc0665bce7c799006d4edeffb61ffe2e05e461a7429d5233e5b90b2493853",
+  "cain-sandbox/main.py": "d00a6d76c01c7720151df5656a18a4a34f2ecec65095ddde886084f164c9cbe8",
+  "cain-sandbox/talos_exec.py": "6ef149053085c5ddeaff0c5f5ff4df1569ccdc8dbe7efb448ce19afd430883cb",
+  "cain/mcp_proxy.py": "a1959cd63b09d2ab63e4eca4cf763f2394872a29eee28e573a977e59605ed22e",
+  "cain/mcp_talos_dispatch.py": "d7f5d556020a8cd22c25df033c5d234f2b5db4df96648ea0cd21aa110a8bcc97",
+  "cain/talos/cain_jit_engine.py": "f92be7fd61bbacc9f9d2fdee70eae9079f6b106e966ebb000e6233bfc6332781",
+  "cain/talos/cain_talos_protocol.py": "21ce992911b093576526fcf124191b652cad28f8336291a0f331f92db70847ac",
+  "cain/talos/talos_gate_client.py": "eb15cdcbe56c64233300b79b84c5e3ce6990b18915af3873f64f5de0d0eb4c34",
+  "cain/talos/talos_gate_service.py": "26ab5877f11b00b934f5f990735ebdc7cb2bfad62def0ae46a4048ee3297f0ae",
+  "cain/talos/talos_kernel.py": "1c0457091e9267b11bd719077e6892782517d68cd0264853e31403fd139f1947",
+  "cain/talos/talos_ledger.py": "ee0d4b0fd26c3e100c3673d93621b8dc250845b1dfa0436b951d091274a6bf5a",
+  "cain/talos/talos_sandbox_launcher.py": "313f40a0f802a9a6cd02e5e3bf2fe97f40961e47d305319211d8d17b6c244386",
+  "cain/talos/talos_worker.py": "95a58fdb9557d7316aeeba5505d823c18afd78f989923a4e5a3acd1a020d1ce8",
+  "scripts/sovereign/benchmark_e8.py": "1a6b67c6e631db8ec74c6cb272939787ac7b12012aedf18e8a2e9f35df8f9053",
+  "scripts/sovereign/e8_routes.py": "d33d374f07eb01f14ddcda24f665c69fdd695d3f7857bb4ea8c780bcf4e72c95",
+  "scripts/sovereign/evidence_pipeline_e8.py": "c93f6dd3fa06c0d2310f9eec4a50a60bdd0b355a4a07465e13e0572e8bce74fa",
+  "scripts/sovereign/mutation_e8.py": "ef32e9b3b2b52c5b612c01140c6321c7d753ba821dd988e544769292f7f3d754",
+  "scripts/sovereign/route_inventory_e8.py": "3e0ec24abc4ce85b9ff16d6905419214896e41955a03fd13c918594e133e3f8d",
+  "scripts/sovereign/verify_evolution_08.py": "d6eb3a0be44abf410e79c2027ab79f9a56151b3004779eb0c852e68d6f2190c4",
+  "tests/sovereign/evolution_07/test_e7_enforcement.py": "9d0225b59e8b2a90ba41daa5767fa1d6b46f822141321e96dd9994740c1619e0",
+  "tests/sovereign/evolution_08/conftest.py": "f0c1aca862f1794ce60773995fa20981328a8513902778f05b4f2f7c7b93ee95",
+  "tests/sovereign/evolution_08/test_e8_catalog_routes.py": "c40dc3955730a07c714401f09cb789dc6099cd12feba50d06b51c588fa621d56",
+  "tests/sovereign/evolution_08/test_e8_formal_link.py": "dea1ba908f09879720860210afc537911efaa6c8c2f2589307472cc4d0ae4cc0",
+  "tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py": "3339b23187a3b9d52bda0d14f42d50a3b1f7c040fa894a095d0b005d7b7fe337",
+  "tests/sovereign/evolution_08/test_e8_protocol_compat.py": "6a672f121ad0dd3ee3b759bc8d9576bf0313460ea093d57538fdc7ba3877788a",
+  "verification/sovereign/e7_cain_talos_z3.py": "3ea2fb7ffc415720629dfe811bcbceec5861b4a278d5106f7934d22211c275e4",
+  "verification/sovereign/e8_enforcement_route_z3.py": "25aac68e0c207ed33f4e7611fd0eab1ed3c92edb20f91b8ac93a4ff562bd66f5"
+ }
+}

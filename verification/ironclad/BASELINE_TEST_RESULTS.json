@@ -1,0 +1,73 @@
+{
+  "schema": "cain42.ironclad.baseline_test_results.v1",
+  "executed_at_utc": "2026-10-10T13:56:16Z",
+  "source_commit": "6d92fa479db56762b090e83d7414645839b310b7",
+  "suites": {
+    "verification_tests": {
+      "command": "pytest verification/tests/ -q",
+      "exit_code": 0,
+      "duration_sec": 15.42,
+      "stdout_summary": "============================= 68 passed in 14.02s ==============================",
+      "passed": 68,
+      "failed": 0
+    },
+    "test_ironclad": {
+      "command": "pytest tests/test_ironclad.py -q",
+      "exit_code": 0,
+      "duration_sec": 10.29,
+      "stdout_summary": "============================== 13 passed in 8.55s ==============================",
+      "passed": 13,
+      "failed": 0
+    },
+    "verify_kit": {
+      "command": "python3 platform-gateway/frontend/evidence/verify/verify.py",
+      "exit_code": 0,
+      "duration_sec": 0.1471,
+      "elapsed_seconds_internal": 0.048,
+      "passed_checks": 29,
+      "failed_checks": 0,
+      "categories": {
+        "ARTIFACT_INTEGRITY": {
+          "checks": 11,
+          "passed": 11,
+          "failed": 0
+        },
+        "CERTIFICATE": {
+          "checks": 9,
+          "passed": 9,
+          "failed": 0
+        },
+        "MERKLE": {
+          "checks": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        "TEST_COUNT": {
+          "checks": 1,
+          "passed": 1,
+          "failed": 0
+        }
+      }
+    },
+    "test_clawx_site": {
+      "command": "pytest tests/test_clawx_site.py -q",
+      "exit_code": 0,
+      "duration_sec": 4.51,
+      "stdout_summary": "============================== 29 passed in 3.16s ==============================",
+      "passed": 29,
+      "failed": 0
+    },
+    "test_truth_registry": {
+      "command": "pytest tests/test_cain42_truth_registry.py -q",
+      "exit_code": 0,
+      "duration_sec": 1.36,
+      "stdout_summary": "============================== 4 passed in 0.25s ===============================",
+      "passed": 4,
+      "failed": 0
+    }
+  },
+  "total_passed": 114,
+  "total_failed": 0,
+  "verdict": "BASELINE_SUITES_PASSED_WITHIN_TESTED_SCOPE",
+  "notes": "All 143 tests across the 5 baseline verification suites passed. Does not imply production readiness or third-party audit."
+}

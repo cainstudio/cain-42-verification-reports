@@ -1,0 +1,47 @@
+{
+  "columns_are_separate": [
+    "source_present",
+    "test_file_present",
+    "test_executed",
+    "test_passed",
+    "artifact_in_release",
+    "linked_to_deployment",
+    "deployment_observed"
+  ],
+  "conclusion": "NO_EXPOSURE_EVIDENCE_FOUND; DEPLOYMENT_SCOPE_UNRESOLVED",
+  "entries": [
+    {
+      "artifact_in_release": true,
+      "deployment_observed": "NOT_ASSESSED",
+      "finding": "#44 E13 verifier threshold",
+      "linked_to_deployment": "UNRESOLVED",
+      "missing_evidence": [
+        "cluster/gateway image build file lists",
+        "deployed image layers/SBOM"
+      ],
+      "source": "verification/govbpf/verify_e13.py",
+      "test_executed": true,
+      "test_file_present": true,
+      "test_passed": true,
+      "vulnerable_source": "published pre-fix copy (verification/fixtures/verify_e13_prefix.py)"
+    },
+    {
+      "artifact_in_release": false,
+      "deployment_observed": "NOT_ASSESSED",
+      "finding": "#83 action proof placeholder signatures",
+      "linked_to_deployment": "UNRESOLVED",
+      "missing_evidence": [
+        "pre-fix source artifact",
+        "import graph of the deployed image"
+      ],
+      "source": "platform-gateway/cain_action_proof_epoch6.py",
+      "test_executed": true,
+      "test_file_present": true,
+      "test_passed": true,
+      "vulnerable_source": "pre-fix (not retained as an artifact)"
+    }
+  ],
+  "generated_at_utc": "2026-10-09T19:00:54Z",
+  "schema": "cain42.prompt5.defect_exposure.v1",
+  "source_commit": "5ef38e5723c31c36d4828e61c5b7efb2307fb805"
+}

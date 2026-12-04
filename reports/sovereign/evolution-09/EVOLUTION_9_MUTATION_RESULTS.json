@@ -1,0 +1,382 @@
+{
+ "counts": {
+  "KILLED": 37
+ },
+ "mutants": [
+  {
+   "description": "receipt signature not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_receipts.py",
+   "id": "R01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_any_edit_to_a_receipt_is_detected[path0-DENY]",
+   "occurrences": 1,
+   "seconds": 8.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "enforcement block not signed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_receipts.py",
+   "id": "R02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_any_edit_to_a_receipt_is_detected[path1-1]",
+   "occurrences": 1,
+   "seconds": 10.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "refusal/execution consistency not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_receipts.py",
+   "id": "R03",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_inconsistent_receipt_is_refused_even_when_signed",
+   "occurrences": 1,
+   "seconds": 14.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "raw stdout in the receipt",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_receipts.py",
+   "id": "R04",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_allowed_call_returns_a_verifiable_receipt",
+   "occurrences": 1,
+   "seconds": 7.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "unknown receipt key falls back to any key",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_receipts.py",
+   "id": "R05",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_extra_fields_and_unknown_keys_are_refused",
+   "occurrences": 1,
+   "seconds": 14.2,
+   "status": "KILLED"
+  },
+  {
+   "description": "receipt field set not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_receipts.py",
+   "id": "R06",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_extra_fields_and_unknown_keys_are_refused",
+   "occurrences": 1,
+   "seconds": 14.9,
+   "status": "KILLED"
+  },
+  {
+   "description": "receipts signed with the issuer key",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_receipts.py::test_a_receipt_is_never_an_authorization",
+   "occurrences": 1,
+   "seconds": 13.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "write precondition dropped by the gate",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_matching_precondition_writes",
+   "occurrences": 1,
+   "seconds": 3.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "malformed precondition accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G03",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_malformed_precondition_is_refused[]",
+   "occurrences": 1,
+   "seconds": 4.9,
+   "status": "KILLED"
+  },
+  {
+   "description": "gate shell allowlist ignored",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G04",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_routes.py::test_gate_shell_allowlist_is_the_ceiling[argv0-COMMAND_NOT_IN_POLICY]",
+   "occurrences": 1,
+   "seconds": 23.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "gate shell path arguments allowed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G05",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_routes.py::test_gate_shell_allowlist_is_the_ceiling[argv1-ARGUMENT_NOT_IN_POLICY]",
+   "occurrences": 1,
+   "seconds": 22.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "precondition failure not reported",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_gate_service.py",
+   "id": "G06",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_change_between_authorization_and_write_is_refused",
+   "occurrences": 1,
+   "seconds": 4.8,
+   "status": "KILLED"
+  },
+  {
+   "description": "precondition left out of the signed request digest",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_talos_protocol.py",
+   "id": "P01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_change_between_authorization_and_write_is_refused",
+   "occurrences": 1,
+   "seconds": 4.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "precondition accepted on non-write modes",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_talos_protocol.py",
+   "id": "P02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_malformed_precondition_is_refused[]",
+   "occurrences": 1,
+   "seconds": 5.3,
+   "status": "KILLED"
+  },
+  {
+   "description": "launcher ignores the precondition",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_sandbox_launcher.py",
+   "id": "L01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_change_between_authorization_and_write_is_refused",
+   "occurrences": 1,
+   "seconds": 3.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "launcher does not compare content",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_sandbox_launcher.py",
+   "id": "L02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_change_between_authorization_and_write_is_refused",
+   "occurrences": 1,
+   "seconds": 3.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "ABSENT without O_EXCL",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_sandbox_launcher.py",
+   "id": "L03",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_precondition.py::test_absent_precondition",
+   "occurrences": 1,
+   "seconds": 3.9,
+   "status": "KILLED"
+  },
+  {
+   "description": "empty rule set falls back to the permissive defaults",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_jit_engine.py",
+   "id": "J01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_empty_rule_set_denies_everything",
+   "occurrences": 1,
+   "seconds": 2.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "impact tier does not force approval",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_jit_engine.py",
+   "id": "J02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_impact_tier_forces_approval",
+   "occurrences": 1,
+   "seconds": 2.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "emergency deny skipped",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_jit_engine.py",
+   "id": "J03",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_engine_from_bundle_decisions",
+   "occurrences": 1,
+   "seconds": 2.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "impact tier left out of the policy digest",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_jit_engine.py",
+   "id": "J04",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_impact_tier_forces_approval",
+   "occurrences": 1,
+   "seconds": 2.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "unknown impact tier accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/cain_jit_engine.py",
+   "id": "J05",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_impact_tier_forces_approval",
+   "occurrences": 1,
+   "seconds": 2.8,
+   "status": "KILLED"
+  },
+  {
+   "description": "proposer counted as an approver",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_model_proposal_needs_human_approval",
+   "occurrences": 1,
+   "seconds": 2.6,
+   "status": "KILLED"
+  },
+  {
+   "description": "same approver counted twice",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_approval_threshold",
+   "occurrences": 1,
+   "seconds": 2.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "approval signature not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V03",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_approval_threshold",
+   "occurrences": 1,
+   "seconds": 2.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "stale proposal accepted",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V04",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_stale_proposal_is_refused",
+   "occurrences": 1,
+   "seconds": 3.0,
+   "status": "KILLED"
+  },
+  {
+   "description": "INV-05 (high-impact ALLOW) removed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V05",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_invariants_hold_whatever_the_approvals[bad1-INV-05]",
+   "occurrences": 1,
+   "seconds": 3.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "INV-06 (all-tenant ALLOW) removed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V06",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_invariants_hold_whatever_the_approvals[bad0-INV-06]",
+   "occurrences": 1,
+   "seconds": 4.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "INV-04 (scope ceiling) removed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V07",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_invariants_hold_whatever_the_approvals[bad2-INV-04]",
+   "occurrences": 1,
+   "seconds": 3.2,
+   "status": "KILLED"
+  },
+  {
+   "description": "INV-07 (bare wildcard ALLOW) removed",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V08",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_invariants_hold_whatever_the_approvals[bad3-INV-07]",
+   "occurrences": 1,
+   "seconds": 3.7,
+   "status": "KILLED"
+  },
+  {
+   "description": "loader trusts the bundle",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V09",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_loader_reverifies",
+   "occurrences": 1,
+   "seconds": 3.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "names used as regular expressions",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V10",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_engine_from_bundle_decisions",
+   "occurrences": 1,
+   "seconds": 2.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "lineage parent digest not checked",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V11",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_rollback_and_lineage",
+   "occurrences": 1,
+   "seconds": 2.4,
+   "status": "KILLED"
+  },
+  {
+   "description": "approval not bound to the parent",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V12",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_activation_checks_the_parent",
+   "occurrences": 1,
+   "seconds": 2.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "regular-expression characters accepted in names",
+   "equivalent_justification": "",
+   "file": "cain/talos/talos_policy_governance.py",
+   "id": "V13",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_policy_governance.py::test_strict_proposal_parsing[<lambda>-RULE_ACTION]",
+   "occurrences": 1,
+   "seconds": 2.5,
+   "status": "KILLED"
+  },
+  {
+   "description": "OpenShell talos executor falls back to local",
+   "equivalent_justification": "",
+   "file": "platform-gateway/cain_openshell_gateway.py",
+   "id": "O01",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_routes.py::test_openshell_talos_executor_runs_in_the_worker",
+   "occurrences": 1,
+   "seconds": 18.1,
+   "status": "KILLED"
+  },
+  {
+   "description": "OpenShell treats any gate reply as a run",
+   "equivalent_justification": "",
+   "file": "platform-gateway/cain_openshell_gateway.py",
+   "id": "O02",
+   "killed_by": "FAILED tests/sovereign/evolution_09/test_e9_routes.py::test_openshell_never_falls_back[talos-/nonexistent/gate.sock]",
+   "occurrences": 1,
+   "seconds": 18.6,
+   "status": "KILLED"
+  }
+ ],
+ "schema": "cain42.sovereign.evo09.mutation.v1",
+ "tests": [
+  "tests/sovereign/evolution_09"
+ ],
+ "total": 37
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://cainstudio.online/schemas/cain-evidence-manifest.v7.json",
+  "schema_version": "cain42.ironclad.evidence_manifest.v7",
+  "generated_at_utc": "2026-10-10T18:00:00Z",
+  "release_identity": {
+    "system_name": "CAIN-42 Trust Fabric Runtime",
+    "git_commit": "fe250a86f91751bc9eb9881fa24172f3e82aafe9",
+    "git_commit_short": "fe250a86",
+    "git_branch": "ironclad-prompt7",
+    "parent_commit": "6ffbe2e06c1fed431832267c8b58e8f12665797d",
+    "overall_verdict": "RELEASE_GATE_BLOCKED",
+    "production_ready": false,
+    "kit_release_status": "KIT_RELEASE_READY"
+  },
+  "published_artifacts": {
+    "cain42-verify.zip": {
+      "path": "platform-gateway/frontend/evidence/verify/cain42-verify.zip",
+      "sha256": "521509b263fa3fdded2cb0d35aa99a0c8909647dbd6505a9b6023380bb8e61ae",
+      "bytes": 21378,
+      "format": "ZIP",
+      "purpose": "Standalone zero-dependency offline verification package"
+    },
+    "manifest.json": {
+      "path": "cain42-human-verification-kit/manifest.json",
+      "sha256": "c4174bbce44faa7d03dfe7c135fcb89ef7ef4f73ff9188c47e00b4687c69b9c1",
+      "format": "JSON (RFC 8785)",
+      "purpose": "Authoritative release evidence manifest"
+    },
+    "manifest.json.sig": {
+      "path": "cain42-human-verification-kit/manifest.json.sig",
+      "sha256": "3cb402b88eb348ebc4f3469ba7453d7e5e34743e49833cb92b1a03eefdbcb635",
+      "format": "Base64 (Ed25519 signature)",
+      "purpose": "Detached signature over manifest.json by root release key"
+    },
+    "trust_anchors.json": {
+      "path": "cain42-human-verification-kit/trust_anchors.json",
+      "sha256": "7a3b3faef49231454559b1a5015b3df6d157ae7f3b890a6e300fc77941fa9043",
+      "format": "JSON",
+      "purpose": "Root and replica Ed25519 verification public keys"
+    },
+    "certificate.json": {
+      "path": "cain42-human-verification-kit/certificate.json",
+      "sha256": "374f6615b1fb8dbe919ba1925eb6e1591be2646276b6bb5cbfe86071a1796dcf",
+      "format": "JSON",
+      "purpose": "3-of-4 PBFT quorum certificate signatures"
+    },
+    "merkle_fixtures.json": {
+      "path": "cain42-human-verification-kit/merkle_fixtures.json",
+      "sha256": "0982337d1cf673e4a938c0fcf9c58e77a2886f4cb4cff515ec19e7bbbb21d743",
+      "format": "JSON",
+      "purpose": "RFC 6962 binary Merkle leaf and tree fixtures"
+    },
+    "release_gate_policy.json": {
+      "path": "cain42-human-verification-kit/release_gate_policy.json",
+      "sha256": "c88280f555fa1103f56e3fc920ff14e30b6e9c4f420fcbe4fafeee9b71e72d24",
+      "format": "JSON",
+      "purpose": "Authoritative 7-gate release evaluation policy"
+    }
+  },
+  "interactive_and_api_surfaces": {
+    "homepage_banner": "platform-gateway/frontend/index.html",
+    "verification_center_ui": "platform-gateway/frontend/evidence/verify/index.html",
+    "discovery_metadata": "platform-gateway/frontend/.well-known/cain-verification.json",
+    "audit_findings_router": "platform-gateway/routers/audit_findings.py",
+    "findings_store": "platform-gateway/data/audit_findings.json"
+  },
+  "test_suites": {
+    "tests/test_prompt7_verification_center.py": 13,
+    "tests/test_prompt6_verifier_adversarial.py": 25,
+    "tests/test_human_verification_kit_prompt5_adversarial.py": 25,
+    "tests/test_cain42_no_bare_dir_links.py": 10,
+    "tests/test_cain42_truth_registry.py": 4
+  }
+}

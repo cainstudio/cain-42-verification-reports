@@ -1,0 +1,187 @@
+{
+  "schema": "cain42.ironclad.release_gate_matrix.v6",
+  "generated_at_utc": "2026-10-10T17:40:00Z",
+  "system_identity": {
+    "system_name": "CAIN-42 Trust Fabric Runtime",
+    "release_candidate_commit": "6ffbe2e06c1fed431832267c8b58e8f12665797d",
+    "release_candidate_short": "6ffbe2e0",
+    "release_branch": "ironclad-prompt6",
+    "deployed_surfaces": [
+      "https://cainstudio.online",
+      "https://mcpgate.online",
+      "https://clawx.click"
+    ]
+  },
+  "overall_verdict": {
+    "status": "RELEASE_GATE_BLOCKED",
+    "production_ready": false,
+    "statement": "CAIN-42 IS NOT DECLARED PRODUCTION READY. Core cryptographic invariants, consensus safety, non-bypassable execution boundaries, Merkle tree proofs, and public claim parity are verified in tested scope, but release is blocked fail-closed by GATE-2 (unprovisioned multi-cloud infrastructure) and GATE-6 (pending independent external security audit).",
+    "passed_tested_scope_count": 5,
+    "blocked_count": 2,
+    "failed_count": 0,
+    "not_run_count": 0,
+    "stale_count": 0
+  },
+  "gates": [
+    {
+      "id": "GATE-1",
+      "name": "PBFT Consensus Quorum Liveness & Safety",
+      "status": "PASSED_TESTED_SCOPE",
+      "acceptance_criteria": "Survives f Byzantine/offline nodes for N=4, f=1, Q=3. Verified quorum certificate, 25-scenario fault injection with 0 safety violations, WAL persistence and crash recovery.",
+      "evaluation_type": "LIVE_AND_TEST_HARNESS",
+      "command": "pytest tests/test_ironclad_phase2_persistence_recovery.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "verification/ironclad/PROMPT3_LIVE_CONSENSUS_VALIDATION.json",
+          "sha256": "0fcc24e7708b180bc81070c629c23f14eaa26e451a52166fd8794100b219e012"
+        },
+        {
+          "path": "verification/ironclad/PROMPT3_FAULT_TRIAL_RESULTS.json",
+          "sha256": "3fc0a7e3557d9b9273643b05747c38728b5668a2444185a83b129f5d2a7f1338"
+        }
+      ],
+      "limitations": "Tested on live Vultr cluster cain-mr-01/cain-mr-02; multi-cloud cross-provider consensus remains unproven until GATE-2 is unblocked.",
+      "reviewer": "Principal Distributed Systems Engineer"
+    },
+    {
+      "id": "GATE-2",
+      "name": "Multi-Region Geographic Isolation & Multi-Provider Resilience",
+      "status": "BLOCKED",
+      "acceptance_criteria": "Validators must be physically distributed across >= 3 independent cloud providers (AWS, GCP, Azure, Vultr) without shared physical hosts, hypervisors, or ASNs.",
+      "evaluation_type": "INFRASTRUCTURE_AUDIT",
+      "command": "python3 deploy/multi-region/validate_multicloud_config.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "deploy/multi-region/pbft_cluster_manifest.json",
+          "sha256": "4704bd6c19e7a88443a8c5acc5dc4db413e7db7c0e8d97b5f5d6918fa6c0d47b"
+        },
+        {
+          "path": "deploy/multi-region/terraform/multicloud_mesh.tf",
+          "sha256": "763e200535f0683bbfef8b2307864d69cdf5254df69f4ec1eaebc3d666cfdf80"
+        },
+        {
+          "path": "verification/ironclad/IRONCLAD_PROMPT6_GATE2_INFRASTRUCTURE_EVIDENCE.md",
+          "sha256": "47537ea172c07d1aec8705a6aee63c443203a4848b602a66e370a5ce20698a15"
+        }
+      ],
+      "blocking_reasons": [
+        "Current live clusters cain-mr-01 and cain-mr-02 reside 100% on a single cloud provider (Vultr AS20473)",
+        "Terraform multicloud blueprint is declared but unprovisioned (no tfstate)",
+        "Absence of cloud provider credentials (AWS, GCP, Azure) in execution environment"
+      ],
+      "required_to_unblock": "Provision AWS, GCP, Azure, and Vultr nodes using multicloud_mesh.tf with valid credentials and verify cross-provider PBFT consensus.",
+      "reviewer": "Principal Cloud Infrastructure Architect"
+    },
+    {
+      "id": "GATE-3",
+      "name": "Transparent Non-Bypassable Execution Enforcement",
+      "status": "PASSED_TESTED_SCOPE",
+      "acceptance_criteria": "All tool actions must be gated by CAIN decisions and MCPGate proxy. Direct invocation, unauthenticated calls, and expired tokens produce zero consequential downstream effects.",
+      "evaluation_type": "INTEGRATION_TEST_HARNESS",
+      "command": "pytest tests/test_ironclad_phase4_enforcement.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "tests/test_ironclad_phase4_enforcement.py",
+          "sha256": "9035f67c03b6610f69c82b4aef62df431a2324e3afa5fbb359d3c4c2d966b0d5"
+        },
+        {
+          "path": "verification/ironclad/PROMPT3_EXECUTION_ENFORCEMENT_RESULTS.json",
+          "sha256": "f6ad713b68480189355b043d1554c09f48939acbd134b93770c01f52fa2448f9"
+        }
+      ],
+      "limitations": "Tested against local and containerized MCP execution boundaries; hardware enclave attestation remains prototype.",
+      "reviewer": "Principal Boundary Security Engineer"
+    },
+    {
+      "id": "GATE-4",
+      "name": "Ephemeral Action Capability Tokens & Anti-Replay",
+      "status": "PASSED_TESTED_SCOPE",
+      "acceptance_criteria": "Action tokens must be JIT-signed, short-lived (TTL <= 30s), carry UUID v4 nonces, and invalidate atomically upon consumption preventing replay attacks.",
+      "evaluation_type": "INTEGRATION_TEST_HARNESS",
+      "command": "pytest tests/test_ironclad_phase4_enforcement.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "tests/test_ironclad_phase4_enforcement.py",
+          "sha256": "9035f67c03b6610f69c82b4aef62df431a2324e3afa5fbb359d3c4c2d966b0d5"
+        }
+      ],
+      "limitations": "In-memory / SQLite atomic nonce registry; multi-datacenter global lock synchronization pending multicloud rollout.",
+      "reviewer": "Principal Security Engineer"
+    },
+    {
+      "id": "GATE-5",
+      "name": "RFC 6962 Merkle Proof Integrity & WORM Audit Storage",
+      "status": "PASSED_TESTED_SCOPE",
+      "acceptance_criteria": "Binary Merkle tree inclusion and consistency proofs must verify mathematically against RFC 6962 rules. Tampered fixtures must fail closed.",
+      "evaluation_type": "CRYPTOGRAPHIC_VERIFIER",
+      "command": "python3 cain42-human-verification-kit/verify.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "platform-gateway/frontend/evidence/verify/certificate.json",
+          "sha256": "9a50fee34af9c823674c0287e7b3415a590f699fe53af3945994b80282dde673"
+        },
+        {
+          "path": "platform-gateway/frontend/evidence/verify/merkle_fixtures.json",
+          "sha256": "c660a8f13a08dffc6cb7255b34341ab3c674c0f70952e5cb876bb9ac524fda8d"
+        },
+        {
+          "path": "platform-gateway/frontend/evidence/verify/verify.py",
+          "sha256": "23419a0c0b05d17363239f26db51cffdebd801b34b5c5623bf3a4bd0ca3f7f6e"
+        },
+        {
+          "path": "platform-gateway/frontend/evidence/verify/cain42-verify.zip",
+          "sha256": "521509b263fa3fdded2cb0d35aa99a0c8909647dbd6505a9b6023380bb8e61ae"
+        }
+      ],
+      "limitations": "Verifies cryptographic soundness of mathematical proofs; does not inspect off-box cloud WORM bucket configuration.",
+      "reviewer": "Principal Cryptographer"
+    },
+    {
+      "id": "GATE-6",
+      "name": "Independent Clean-Room Reproducibility & Third-Party Audit",
+      "status": "BLOCKED",
+      "acceptance_criteria": "A qualified, unconflicted external cybersecurity audit firm must evaluate the codebase in an isolated clean-room environment and execute a signed attestation.",
+      "evaluation_type": "EXTERNAL_SECURITY_AUDIT",
+      "command": "python3 scripts/ironclad/release_gate_engine.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "verification/ironclad/PROMPT6_EXTERNAL_REVIEW_PACKAGE/STATUS_DISCLOSURE.json",
+          "sha256": "320816b6aefddae583b3b993fafbd5ac819f297ebaa967eeb09674cb744a71bc"
+        },
+        {
+          "path": "verification/ironclad/GATE6_BLOCKER_REPORT.md",
+          "sha256": "f49ed455a7954a1037cc1e548ad65b6cc4f8c09e6dfc0607ab8aae3c37be3afa"
+        }
+      ],
+      "blocking_reasons": [
+        "Absence of signed third-party attestation at verification/reports/THIRD_PARTY_ATTESTATION.json",
+        "Self-attestation by authors, founders, or automated AI assistants is strictly prohibited"
+      ],
+      "required_to_unblock": "Retain an accredited third-party cybersecurity audit firm to conduct clean-room evaluation and issue signed attestation.",
+      "reviewer": "Lead External Security Governance Council"
+    },
+    {
+      "id": "GATE-7",
+      "name": "Public Truth & Documentation Parity",
+      "status": "PASSED_TESTED_SCOPE",
+      "acceptance_criteria": "All marketing, documentation, and website claims across cainstudio.online, mcpgate.online, and clawx.click must accurately reflect implementation reality (64 production, 24 prototype, 12 roadmap).",
+      "evaluation_type": "PUBLIC_SURFACE_AUDIT",
+      "command": "pytest tests/test_clawx_site.py",
+      "exit_code": 0,
+      "evidence": [
+        {
+          "path": "verification/ironclad/PROMPT4_PUBLIC_CLAIM_AUDIT.md",
+          "sha256": "60c8152c074404cf646f6c6aa44f122eadbdac1c6dee2eaec9ee01e83687f310"
+        }
+      ],
+      "limitations": "Covers public documentation, top100 catalog, and web endpoints; requires continuous vigilance on automated updates.",
+      "reviewer": "Corporate Governance & Regulatory Compliance Officer"
+    }
+  ]
+}

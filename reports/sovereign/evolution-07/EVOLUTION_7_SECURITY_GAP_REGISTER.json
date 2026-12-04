@@ -1,0 +1,83 @@
+{
+  "gaps": [
+    {
+      "detail": "no counsel review; no patent database queried directly",
+      "id": "GAP-IPR-001",
+      "kind": "requirement not fully evidenced",
+      "requirement": "IPR-001",
+      "status": "NOT_TESTED"
+    },
+    {
+      "detail": "MCPGate stdio tool path, gateway handlers and other catalog services are not routed through TALOS",
+      "id": "GAP-PROD-01",
+      "kind": "known gap",
+      "release_gate": "G12",
+      "status": "OPEN"
+    },
+    {
+      "detail": "No hosted CI run (no git remote)",
+      "id": "GAP-PROD-02",
+      "kind": "known gap",
+      "release_gate": "G11",
+      "status": "BLOCKED"
+    },
+    {
+      "detail": "No independent human review",
+      "id": "GAP-PROD-03",
+      "kind": "known gap",
+      "release_gate": "G14",
+      "status": "BLOCKED"
+    },
+    {
+      "detail": "Issuer and verifier run in one process; issuer key custody is a 0600 file",
+      "id": "GAP-KEY-01",
+      "kind": "known gap",
+      "release_gate": "G12",
+      "status": "OPEN"
+    },
+    {
+      "detail": "Ledger is single-host; restore of an older copy is not detected automatically",
+      "id": "GAP-RPL-01",
+      "kind": "known gap",
+      "release_gate": "G05",
+      "status": "OPEN"
+    },
+    {
+      "detail": "Sandbox is a process sandbox (shared kernel, denylist seccomp, no cgroup, no mount ns)",
+      "id": "GAP-WKR-01",
+      "kind": "known gap",
+      "release_gate": "G04",
+      "status": "OPEN"
+    },
+    {
+      "detail": "Network-allowed scopes restrict TCP ports only (not UDP or destinations)",
+      "id": "GAP-WKR-02",
+      "kind": "known gap",
+      "release_gate": "G04",
+      "status": "OPEN"
+    },
+    {
+      "detail": "Evidence bundle is unsigned",
+      "id": "GAP-EVD-01",
+      "kind": "known gap",
+      "release_gate": "G08",
+      "status": "OPEN"
+    },
+    {
+      "detail": "talos-coder live-LLM test needs Ollama, which is not running on this host",
+      "id": "GAP-ENV-01",
+      "kind": "known gap",
+      "release_gate": "G01",
+      "status": "ENVIRONMENT"
+    },
+    {
+      "detail": "No hardware attestation or physical interlock exists",
+      "id": "GAP-HW-01",
+      "kind": "known gap",
+      "release_gate": "G13",
+      "status": "NOT_CLAIMED"
+    }
+  ],
+  "run_id": "e7-20261012T144453Z-91ecf707",
+  "schema": "cain42.sovereign.evo07.gap_register.v1"
+}

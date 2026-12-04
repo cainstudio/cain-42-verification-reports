@@ -1,0 +1,79 @@
+{
+  "schema": "cain42.verification.evidence_manifest.v1",
+  "generated_at_utc": "2026-10-09T17:51:15Z",
+  "source_commit": "5538002f2ca37d478907cf0efba186896163df18",
+  "evidence": [
+    {
+      "path_or_url": "verification/baseline/cain-verification-kit-2026.10.09.zip",
+      "sha256": "08c8e74a14c25a7cdf5e9c842fbd7c86286cd542250bb5ff3df4590e3077243a",
+      "bytes": 135498,
+      "evidence_category": "baseline_archive",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/review/manifest.json",
+      "sha256": "7c0b9748de693394e2a4187b0ac7adbd2f866b4ab61a9297e390688639cc2809",
+      "bytes": 22302,
+      "evidence_category": "artifact_integrity",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/review/verifier-findings.json",
+      "sha256": "ad4fa18bad544b87dea9632e007f2a2abce9802e71251fa1afdc408ce6c5fd18",
+      "bytes": 3808,
+      "evidence_category": "verifier_rigor",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/review/banner-reconciliation.json",
+      "sha256": "6d62e27e149c9e39b62a129bbaf94cbed06b2e6ad6aaf6cebf6dc73095347ffe",
+      "bytes": 1766,
+      "evidence_category": "website_accuracy",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/proof/bundle/review-core-2026-10-09/PBFT_QC_BUNDLE.json",
+      "sha256": "f96088a8edf710b38b3cf22a7c25dd04e2758f7ff7ae9583b8eddf4b04cb2dde",
+      "bytes": 946231,
+      "evidence_category": "recomputed_semantics",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/proof/bundle/formal-2026-09-27/CAINPBFTCommitSafety.tlc.json",
+      "sha256": "078d1bc438d8ac7bcf3113c4e8c2ed95799e8a6dcc6bece9f7a28a34536e7fcb",
+      "bytes": 2464,
+      "evidence_category": "recomputed_semantics",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/proof/bundle/proof-fabric/TEST_MANIFEST.json",
+      "sha256": "c6f3ca8aa8498db68ce6ecfc7f9265c2aeededd495007edd36934f875fdac0f2",
+      "bytes": 2600494,
+      "evidence_category": "report_consistency",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-06/heartbeat.json",
+      "sha256": "98d7e07462758aa7b330c950a2b1ab8b67ccc443dc701c1d84b9a7650fbefbd4",
+      "bytes": 480,
+      "evidence_category": "reliability",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    },
+    {
+      "path_or_url": "CAIN42_REMEDIATION_LOG.md",
+      "sha256": "7d24ecbe10e7796cc013c8c0fab51515193ee846e0450ae67b09bc585c71ec5a",
+      "bytes": 32119,
+      "evidence_category": "verifier_rigor",
+      "producer": "CAIN-42 operator",
+      "limitations": "operator-generated"
+    }
+  ]
+}

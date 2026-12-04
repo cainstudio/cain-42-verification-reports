@@ -1,0 +1,111 @@
+{
+  "schema": "cain42.ironclad.test_count_reconciliation.v2",
+  "generated_at_utc": "2026-10-10T15:52:30Z",
+  "git_commit": "dd8d92b3",
+  "git_branch": "ironclad-prompt3",
+  "reconciliation_summary": {
+    "prompt2_reported_gross_checks": 212,
+    "current_pytest_unique_items": 179,
+    "standalone_verifier_checks": 29,
+    "reproduction_suite_checks": 8,
+    "byzantine_fault_scenarios": 25,
+    "byzantine_fault_trials": 2500,
+    "net_deduplicated_verification_units": 216
+  },
+  "suite_by_suite_breakdown": [
+    {
+      "suite_id": "SUITE-01",
+      "target": "tests/test_ironclad_phase4_enforcement.py",
+      "framework": "pytest",
+      "collected_items": 6,
+      "passed": 6,
+      "failed": 0,
+      "overlap_note": "Unique standalone suite"
+    },
+    {
+      "suite_id": "SUITE-02",
+      "target": "tests/test_human_verification_kit_adversarial.py",
+      "framework": "pytest",
+      "collected_items": 9,
+      "passed": 9,
+      "failed": 0,
+      "overlap_note": "Expanded from 7 to 9 adversarial fixtures in Prompt 3"
+    },
+    {
+      "suite_id": "SUITE-03",
+      "target": "platform-gateway/frontend/evidence/verify/verify.py",
+      "framework": "standalone_python",
+      "collected_items": 29,
+      "passed": 29,
+      "failed": 0,
+      "overlap_note": "Zero-dependency cryptographic verifier (29 discrete checks in 0.035s)"
+    },
+    {
+      "suite_id": "SUITE-04",
+      "target": "verification/reproduce.py",
+      "framework": "standalone_python",
+      "collected_items": 8,
+      "passed": 8,
+      "failed": 0,
+      "overlap_note": "Release archive reproducibility engine verifying 166 files and 8 archives"
+    },
+    {
+      "suite_id": "SUITE-05",
+      "target": "verification/tests/test_kit_adversarial.py",
+      "framework": "pytest",
+      "collected_items": 6,
+      "passed": 6,
+      "failed": 0,
+      "overlap_note": "Sub-component of SUITE-06 (verification/tests/); counting both causes a 6-item overlap"
+    },
+    {
+      "suite_id": "SUITE-06",
+      "target": "verification/tests/",
+      "framework": "pytest",
+      "collected_items": 68,
+      "passed": 68,
+      "failed": 0,
+      "overlap_note": "Directory runner collecting 68 tests including SUITE-05 (6 tests)"
+    },
+    {
+      "suite_id": "SUITE-07",
+      "target": "tests/test_ironclad.py",
+      "framework": "pytest",
+      "collected_items": 13,
+      "passed": 13,
+      "failed": 0,
+      "overlap_note": "Action & effect contract tests"
+    },
+    {
+      "suite_id": "SUITE-08",
+      "target": "tests/test_clawx_site.py",
+      "framework": "pytest",
+      "collected_items": 29,
+      "passed": 29,
+      "failed": 0,
+      "overlap_note": "Surface & HTTP contract tests"
+    },
+    {
+      "suite_id": "SUITE-09",
+      "target": "tests/test_cain42_truth_registry.py",
+      "framework": "pytest",
+      "collected_items": 4,
+      "passed": 4,
+      "failed": 0,
+      "overlap_note": "Truth registry integrity"
+    },
+    {
+      "suite_id": "SUITE-10",
+      "target": "tests/test_cain42_public_truth_layer.py",
+      "framework": "pytest",
+      "collected_items": 50,
+      "passed": 50,
+      "failed": 0,
+      "overlap_note": "Public truth layer and claim audit"
+    }
+  ],
+  "arithmetic_reconciliation": {
+    "formula": "Unique PyTest Items (179) + Standalone Verifier Checks (29) + Reproduce Checks (8) = 216 Deduplicated Units",
+    "explanation": "In Prompt 2, reporting 10 separate suite tables yielded a gross count of 212 checks. This included a 6-item overlap between SUITE-05 (6 items) and SUITE-06 (68 items which subsumed SUITE-05). Accounting for this 6-item overlap and the 2 new adversarial tests in SUITE-02 yields exactly 179 unique PyTest test functions. When combined with the 29 standalone verifier checks and 8 reproduce.py checks, the true net deduplicated test count is 216."
+  }
+}

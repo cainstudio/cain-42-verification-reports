@@ -1,0 +1,80 @@
+{
+  "schema": "cain42.verification.archive_index.v1",
+  "generated_at_utc": "2026-10-10T14:54:00Z",
+  "total_archives": 8,
+  "current_release": "releases/cain42-verification-ironclad-prompt7-2026.10.09.zip",
+  "archives": [
+    {
+      "path": "baseline/cain-verification-kit-2026.10.09.zip",
+      "status": "BASELINE",
+      "description": "Baseline independent verification kit",
+      "sha256": "08c8e74a14c25a7cdf5e9c842fbd7c86286cd542250bb5ff3df4590e3077243a",
+      "bytes": 135498,
+      "member_count": 13,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "reports/cain42-verification-baseline-2026.10.09.zip",
+      "status": "SUPERSEDED",
+      "description": "Baseline verification report archive",
+      "sha256": "ff126bd3bb7f6dda9219bc7f78faff18d6bd416bc76c0420604809b39074fcf4",
+      "bytes": 153720,
+      "member_count": 21,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "releases/cain42-verification-ironclad-prompt2-2026.10.09.zip",
+      "status": "SUPERSEDED",
+      "description": "Prompt 2 release archive",
+      "sha256": "81e26d7c83f1aef12c2f1079f42d3fc2118dfe06c58f8ef45478f580561c55fb",
+      "bytes": 47731,
+      "member_count": 39,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "releases/cain42-verification-ironclad-prompt3-2026.10.09.zip",
+      "status": "SUPERSEDED",
+      "description": "Prompt 3 release archive",
+      "sha256": "3e495901d8c4a6af8d3ade1d8b00b76e5a05b781f85c90adcbcf26d8a02f5c59",
+      "bytes": 215538,
+      "member_count": 97,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "releases/cain42-verification-ironclad-prompt4-2026.10.09.zip",
+      "status": "SUPERSEDED",
+      "description": "Prompt 4 release archive",
+      "sha256": "5c8bd925372b63acd382aaeb50ebe17db43dcb2fc514a55f605d02ee6d8ff39d",
+      "bytes": 397952,
+      "member_count": 123,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "releases/cain42-verification-ironclad-prompt5-2026.10.09.zip",
+      "status": "SUPERSEDED",
+      "description": "Prompt 5 release archive",
+      "sha256": "9f6990a33aa5ee4126575f585e3e286965a78ace9403688a32849428a936c397",
+      "bytes": 460353,
+      "member_count": 137,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "releases/cain42-verification-ironclad-prompt6-2026.10.09.zip",
+      "status": "SUPERSEDED",
+      "description": "Prompt 6 release archive",
+      "sha256": "daf695070cef3c72308ac024c0f3319d51ab760c6bbe7e42f989ec27b553a478",
+      "bytes": 471413,
+      "member_count": 150,
+      "companion_sha256_match": true
+    },
+    {
+      "path": "releases/cain42-verification-ironclad-prompt7-2026.10.09.zip",
+      "status": "CURRENT",
+      "description": "Prompt 7 capstone release archive",
+      "sha256": "5dbf639829422a1beac45d5160f1d3ff0bcd08fd43ea4940217fbc7ebf989342",
+      "bytes": 489930,
+      "member_count": 167,
+      "companion_sha256_match": true
+    }
+  ]
+}

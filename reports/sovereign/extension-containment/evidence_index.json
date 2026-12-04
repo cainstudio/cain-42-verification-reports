@@ -1,0 +1,245 @@
+{
+  "schema": "cain42.sovereign.evo06.evidence_index.v1",
+  "run_id": "run-evo06-1791787132-d190f159",
+  "generated_at": "2026-10-12T06:38:52Z",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "records": [
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo06-evi-01hypervisor",
+      "evolution": 6,
+      "invariant_id": "GATE_1_ISOLATION_AND_GATE_3_FILESYSTEM",
+      "claim": "cain_extension_hypervisor confines Wasm and native plugins with unshared namespaces, UID/GID 65534, --remount-ro /, and seccomp-BPF.",
+      "scope": "Linux x86_64 OS container boundary",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "python_version": "3.14.4",
+        "bubblewrap": "bubblewrap 0.11.1",
+        "bpftool": "bpftool v7.7.0",
+        "wasmedge": "wasmedge version 0.0.0-unreleased\n (plugin \"wasi_logging\") version 0.1.0.0",
+        "cgroup2_path": "/sys/fs/cgroup",
+        "bpf_fs_path": "/sys/fs/bpf",
+        "kernel_btf": "/sys/kernel/btf/vmlinux"
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/cain_extension_hypervisor.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "11 passed in test_cain_extension_hypervisor.py"
+        },
+        "adversarial_boundary_verified": {
+          "status": "PASS",
+          "evidence": "GATE 1 and GATE 3 OS boundary verified (EACCES / EROFS)"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Capability token verification"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Hypervisor runs locally"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production routing pending"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/cain_extension_hypervisor.py",
+        "bytes": 26465,
+        "sha256": "7fe171a3dfa3ee58e4f6c77fab94c2ec178122c4eb3471f33a7d31ecf4fcedb1",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Requires host bwrap or wasmedge; unprivileged user namespaces must be permitted on host"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo06-evi-02sentinel",
+      "evolution": 6,
+      "invariant_id": "GATE_2_NETWORK_DENIAL",
+      "claim": "cain_plugin_sentinel.bpf.c enforces kernel cgroup_skb/egress packet drops returning EPERM with allowlist maps and observation tracepoints.",
+      "scope": "Linux kernel networking & tracepoint boundary",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "python_version": "3.14.4",
+        "bubblewrap": "bubblewrap 0.11.1",
+        "bpftool": "bpftool v7.7.0",
+        "wasmedge": "wasmedge version 0.0.0-unreleased\n (plugin \"wasi_logging\") version 0.1.0.0",
+        "cgroup2_path": "/sys/fs/cgroup",
+        "bpf_fs_path": "/sys/fs/bpf",
+        "kernel_btf": "/sys/kernel/btf/vmlinux"
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/bpf/cain_plugin_sentinel.bpf.c"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "7 passed in test_cain_plugin_sentinel.py"
+        },
+        "adversarial_boundary_verified": {
+          "status": "PASS",
+          "evidence": "GATE 2 verified with kernel eBPF packet drop (EPERM)"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Kernel bytecode verified by Linux BPF verifier"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "eBPF attached to local cgroup"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production routing pending"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/bpf/cain_plugin_sentinel.bpf.c",
+        "bytes": 7345,
+        "sha256": "25ac9cf67eef28aea91895047d9b392be350d89085337496874251b9937ad7aa",
+        "content_type": "text/x-c"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Requires Linux kernel 5.8+ with CONFIG_CGROUP_BPF and root/CAP_BPF privileges"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo06-evi-03syncdaemon",
+      "evolution": 6,
+      "invariant_id": "GATE_5_POLICY_GATE_6_OFFLINE_GATE_7_AUDIT",
+      "claim": "sovereign_sync_daemon enforces Ed25519 signed local policy, anti-rollback, bounded offline validity, SQLite WAL hash-chained audit ledger, DNS host pinning, and proxy scrubbing.",
+      "scope": "Customer host daemon & audit durability",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "python_version": "3.14.4",
+        "bubblewrap": "bubblewrap 0.11.1",
+        "bpftool": "bpftool v7.7.0",
+        "wasmedge": "wasmedge version 0.0.0-unreleased\n (plugin \"wasi_logging\") version 0.1.0.0",
+        "cgroup2_path": "/sys/fs/cgroup",
+        "bpf_fs_path": "/sys/fs/bpf",
+        "kernel_btf": "/sys/kernel/btf/vmlinux"
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/sovereign_sync_daemon.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "11 passed in test_sovereign_sync_daemon.py"
+        },
+        "adversarial_boundary_verified": {
+          "status": "PASS",
+          "evidence": "GATE 5, 6, 7 verified with policy tampering rejection and WAL hash-chain audits"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Ed25519 signatures verified over RFC 8785 canonical bytes"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Daemon operates locally"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production routing pending"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/sovereign_sync_daemon.py",
+        "bytes": 26260,
+        "sha256": "653edb4fa5901cd3f099ea7caafe7e0056c1897b83294930d15af2a3c5343bea",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Audit ledger durability is local SQLite WAL; distributed consensus settlement requires BFT network"
+      ]
+    }
+  ]
+}

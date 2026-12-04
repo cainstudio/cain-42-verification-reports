@@ -1,0 +1,125 @@
+{
+  "schema": "cain42.sovereign.evo02.evidence_manifest.v1",
+  "generated": "2026-10-12",
+  "slot": "sovereign-evolution-02",
+  "files": [
+    {
+      "path": "FINAL_REPORT.md",
+      "kind": "report",
+      "sha256": "4e9b55a11ee6f10cc3dddb690385fd087a88adedfff01cb85c9ec08018cb1260",
+      "bytes": 10475,
+      "in_kit": true
+    },
+    {
+      "path": "TEST_RESULTS.md",
+      "kind": "report",
+      "sha256": "f83d2ca45c7d1e9d397dcd8e81e88a674cf2a807d24ae3be92b7928cd7974452",
+      "bytes": 4655,
+      "in_kit": true
+    },
+    {
+      "path": "release_gate.json",
+      "kind": "result",
+      "sha256": "d2e047eea8477a6e4345bd496eccb08245534c820ef16f4a3bd1da0582cae504",
+      "bytes": 2816,
+      "in_kit": true
+    },
+    {
+      "path": "THREAT_REGISTER.json",
+      "kind": "data",
+      "sha256": "a272d08e31750bfe15a1c7cbb4d2db056b779a0d8708aed93205ba86181d1b42",
+      "bytes": 5472,
+      "in_kit": true
+    },
+    {
+      "path": "TRACEABILITY_MATRIX.json",
+      "kind": "data",
+      "sha256": "5e44269c0b290e44fa56e78b0fda9b16ce5889a23daa391c931206ada8f098e1",
+      "bytes": 5825,
+      "in_kit": true
+    },
+    {
+      "path": "ENFORCEMENT_MAP.json",
+      "kind": "data",
+      "sha256": "4a9b6929d8841f4fc27aaca3e041f3165ff436ee3bdd643f684e4086958b439c",
+      "bytes": 6641,
+      "in_kit": true
+    },
+    {
+      "path": "EVOLUTION-03-SPEC.md",
+      "kind": "report",
+      "sha256": "6b5023fa82d70e2ae9cdce55039e562b35fb0831be89a124eecbe3cdcf7e316c",
+      "bytes": 3344,
+      "in_kit": true
+    },
+    {
+      "path": "KIT_SIGNING_INPUT.md",
+      "kind": "report",
+      "sha256": "29cc625a68dde17d7e7bac6f0f113e15a47af17202268a02073cf21709b6445c",
+      "bytes": 1493,
+      "in_kit": true
+    },
+    {
+      "path": "formal/z3_results.json",
+      "kind": "result",
+      "sha256": "7810f04e0abc5427d27a1f86a77c818f819cd80fda21553f98ec55337c4c2d36",
+      "bytes": 16253,
+      "in_kit": true
+    },
+    {
+      "path": "formal/authorization_model_v2.py",
+      "kind": "model-source",
+      "sha256": "90d2b5f0b4910c254d3ce2a803d8ccaee933d59568fabee1ef11d0991ffa997f",
+      "in_kit": false,
+      "note": "source tree only (implementation description; code-stays-secret directive). sha256 commitment only."
+    }
+  ],
+  "source_commitments": [
+    {
+      "path": "cain/mcp_proxy.py",
+      "commit": "eaf8d4fa",
+      "sha256": "0fabf4939c4c539b7c6b2110428f90431fe5c7ff8bfb0372f0a62d13ac45a588"
+    },
+    {
+      "path": "tests/test_sovereign_e2_token_precedence_side_effects.py",
+      "commit": "eaf8d4fa",
+      "sha256": "d4b48557957489b510716bcc11db69b6cc3e04a67907be777bc894be80ba55e8"
+    },
+    {
+      "path": "scripts/ci/run_authorization_suite.py",
+      "commit": "bf5a0038",
+      "sha256": "543e9cdb182498f49343f89747653674f48731d1dae30827feeb054152231469"
+    },
+    {
+      "path": "scripts/ci/requirements-authorization.txt",
+      "commit": "2712f485",
+      "sha256": "874575ea70ed5f33b4de78720b6cca8b66036d0ea8bacbbd55f0735aa004876f"
+    },
+    {
+      "path": "tests/test_sovereign_e2_suite_isolation.py",
+      "commit": "4a78bfb8",
+      "sha256": "9d71281cc98c2185494a5b0d9a3671e19dd666df326fbbc2a6db463ddf8b8e2a"
+    },
+    {
+      "path": "tests/test_sovereign_e2_stdio_seccomp_reality.py",
+      "commit": "bf5a0038",
+      "sha256": "468bd0b5250f9904f01f901116665c37712003a97a503719f554d97af0c2a592"
+    },
+    {
+      "path": "tests/test_cain_sentinel_guardian.py",
+      "commit": "4a78bfb8",
+      "sha256": "c6424b73c024052f2edf897861d84f6418e5cafb677db0a8c316e53412e9529a"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "commit": "2712f485",
+      "sha256": "9a2cf15f35e64f91210aa2440ffad635c802671e22468277b2bcf9398c41abc5"
+    }
+  ],
+  "related": {
+    "evolution_01_slot": "reports/sovereign/evolution-01/KIT_SLOT.json (59c45fa5)",
+    "ihvrk": "session -98: IHVRK package committed 56d7cfe5 + c05dd561; evidence bundle (ihvrk/evidence/, slot 'ihvrk', stdlib-only verifier) pending a third commit. Publishes as its own slot via -82; not copied into this slot. -98 reports (not re-run by -46): 300 tests pass, Z3 I1-I15 UNSAT with 15 SAT mutants, TLC no error, gate RELEASE_GATE_BLOCKED for full scope.",
+    "deployed": "deploy/20261012T034805Z (bf225092) -- does not contain eaf8d4fa"
+  },
+  "signed": false
+}

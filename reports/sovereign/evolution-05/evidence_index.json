@@ -1,0 +1,242 @@
+{
+  "schema": "cain42.sovereign.evo05.evidence_index.v1",
+  "run_id": "run-evo05-1791785490-d190f159",
+  "generated_at": "2026-10-12T06:11:30Z",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "records": [
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo05-evi-01kernel",
+      "evolution": 5,
+      "invariant_id": "I01_NO_UNAUTHORIZED_EXECUTION",
+      "claim": "TALOS independently validates CAIN-42 authorization envelopes and enforces Landlock ABI 8 boundaries.",
+      "scope": "Linux x86_64 execution boundary",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "z3": "5.1.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/talos/talos_kernel.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "38 passed in test_cain_talos_governance.py"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 SMT solver: control SAT, 15 invariants UNSAT"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Ed25519 signatures verified over canonical bytes"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Kernel boundary is local to runner"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Gateway tools unconfined in-process"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/talos/talos_kernel.py",
+        "bytes": 15856,
+        "sha256": "3a880aed32486e322336cb542be66ac2940c3d4f04a2a535c71ebb253620b49d",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Gateway hosted tools run in-process without Landlock; MCPGate not in live customer path"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo05-evi-02ledger",
+      "evolution": 5,
+      "invariant_id": "I05_SINGLE_USE_NONCE_UNIQUENESS",
+      "claim": "TalosDurableLedger enforces atomic single-use nonce consumption and revocation via SQLite WAL.",
+      "scope": "State durability & anti-replay",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "z3": "5.1.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/talos/talos_ledger.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "Concurrency, restart, and recovery tests passed"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 invariant I05 UNSAT"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Key revocation checks verified"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Local SQLite ledger"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "No live customer traffic"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/talos/talos_ledger.py",
+        "bytes": 9382,
+        "sha256": "69897a3a4c922a9a3bf91452b6d743fb5c43dafa3abb6e780ec8c8cfb1184041",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Single-node SQLite durability; does not provide multi-region Byzantine consensus"
+      ]
+    },
+    {
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evidence_id": "evo05-evi-03adapter",
+      "evolution": 5,
+      "invariant_id": "I15_ALTERNATE_EXECUTION_PATH_CONFINEMENT",
+      "claim": "TalosGovernedCommandRunner wraps shell and tool execution, failing closed (exit code 126) on missing authorization.",
+      "scope": "Tool and daemon governance",
+      "source_provenance": {
+        "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "remote": null
+      },
+      "environment": {
+        "os": "Linux",
+        "kernel": "7.0.0-38-generic",
+        "arch": "x86_64",
+        "landlock_abi": 8,
+        "python_version": "3.14.4",
+        "tool_versions": {
+          "pytest": "9.0.2",
+          "z3": "5.1.0"
+        }
+      },
+      "execution": {},
+      "dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/talos/talos_adapter.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "Remediates talos-coder SHELL-01 / GAP-08 bypass"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 invariant I15 UNSAT"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Requires verified envelope"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Local tool mediation"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production routing pending"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/talos/talos_adapter.py",
+        "bytes": 5714,
+        "sha256": "5d58e9d3e501779a72210c730f7fb68d8e34288fb893ec6609f42023becaa03b",
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Unintegrated external processes retaining direct bash invocation remain unmediated"
+      ]
+    }
+  ]
+}

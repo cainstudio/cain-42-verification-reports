@@ -1,0 +1,60 @@
+# Prompt 6 command log
+# 2026-10-09T19:16:23Z commit 5be78baa280ffa0bc549b0362a62590c6b252eb3
+
+$ git rev-parse HEAD
+exit=0
+5be78baa280ffa0bc549b0362a62590c6b252eb3
+
+
+$ /usr/bin/python3 -m pytest verification/tests -q
+exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 65 items
+
+verification/tests/test_byzantine_faults.py .....                        [  7%]
+verification/tests/test_e2e_bypass.py .......                            [ 18%]
+verification/tests/test_e2e_enforcement.py ..........                    [ 33%]
+verification/tests/test_kit_adversarial.py ......                        [ 43%]
+verification/tests/test_real_engine_byzantine.py ...                     [ 47%]
+verification/tests/test_security_invariants.py ..........                [ 63%]
+verification/tests/test_signature_regression.py ...............          [ 86%]
+verification/tests/test_socket_transport.py .                            [ 87%]
+verification/tests/test_verification_infra.py ........                   [100%]
+
+============================== 65 passed in 2.41s ==============================
+
+
+$ /usr/bin/python3 verification/scripts/validate_catalog.py
+exit=0
+{
+  "result": "VALID",
+  "denominator": 8324,
+  "totals": {
+    "TEST_REFERENCE_FOUND": 6130,
+    "IMPLEMENTATION_FOUND": 888,
+    "NOT_IMPLEMENTED": 1306
+  },
+  "totals_sum": 8324,
+  "critical_denominator": 3346,
+  "critical_totals": {
+    "TEST_REFERENCE_FOUND": 2878,
+    "IMPLEMENTATION_FOUND": 468
+  },
+  "critical_sum": 3346,
+  "problems": []
+}
+
+
+$ /usr/bin/python3 verification/scripts/validate_assurance.py
+exit=0
+{
+  "result": "VALID",
+  "claims": 8,
+  "problems": []
+}
+

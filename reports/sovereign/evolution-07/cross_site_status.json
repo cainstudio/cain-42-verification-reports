@@ -1,0 +1,10 @@
+{
+  "checked_at": 1791816697,
+  "evolution_07_published": false,
+  "homepage_links_verification_center": "NOT_RUN",
+  "method": "read-only HTTPS GET from the build host",
+  "network": "NOT_RUN",
+  "parity": "NOT_RUN",
+  "schema": "cain42.sovereign.evo07.cross_site_status.v1",
+  "sites": {}
+}

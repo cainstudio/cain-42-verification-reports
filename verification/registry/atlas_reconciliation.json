@@ -1,0 +1,25 @@
+{
+  "actual_file": {
+    "by_tier": {
+      "ENGINEERING_INNOVATION": 1091,
+      "IMPLEMENTATION": 291,
+      "PATENT_CANDIDATE": 298
+    },
+    "entries": 1680,
+    "sum": 1680
+  },
+  "delta": 6,
+  "evidence_needed": "the atlas artifact from HEAD ee55489d (2026-10-06) that produced 1,686",
+  "explanation": "Docs (AGENTS.md, trade-secret register) state 1,686 = 299+1095+292; the current atlas file contains 1,680 = 298+1091+291. No earlier atlas artifact is retained to prove the 1,686 build; the drift is -1/-4/-1 per tier.",
+  "generated_at_utc": "2026-10-09T18:25:02Z",
+  "no_mutation": "no record was added, deleted, merged or renamed to force agreement",
+  "reported_in_docs": 1686,
+  "reported_tier_arithmetic": {
+    "engineering": 1095,
+    "implementation": 292,
+    "patent": 299,
+    "sum": 1686
+  },
+  "schema": "cain42.verification.atlas_reconciliation.v1",
+  "status": "UNRESOLVED"
+}

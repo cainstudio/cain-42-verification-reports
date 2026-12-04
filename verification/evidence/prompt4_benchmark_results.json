@@ -1,0 +1,60 @@
+{
+  "schema": "cain42.prompt4.benchmark.v1",
+  "environment": {
+    "platform": "Linux-7.0.0-34-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4",
+    "processor": "unknown",
+    "note": "single process, local host"
+  },
+  "method": {
+    "warmup": 50,
+    "samples_action_verify": 2000,
+    "samples_action_issue": 500,
+    "samples_e2e": 500,
+    "samples_qc": 2000,
+    "percentile": "nearest-rank",
+    "outliers": "none excluded"
+  },
+  "results": {
+    "action_proof_issue": {
+      "n": 500,
+      "p50_ms": 0.2758,
+      "p95_ms": 0.4798,
+      "p99_ms": 0.6318,
+      "mean_ms": 0.3068,
+      "min_ms": 0.2538,
+      "max_ms": 0.7167
+    },
+    "action_proof_verify_valid": {
+      "n": 2000,
+      "p50_ms": 0.0013,
+      "p95_ms": 0.0014,
+      "p99_ms": 0.0038,
+      "mean_ms": 0.0018,
+      "min_ms": 0.0012,
+      "max_ms": 0.8582
+    },
+    "qc_ok_reject_path": {
+      "n": 2000,
+      "p50_ms": 0.0012,
+      "p95_ms": 0.002,
+      "p99_ms": 0.0022,
+      "mean_ms": 0.0013,
+      "min_ms": 0.0011,
+      "max_ms": 0.024
+    },
+    "mock_e2e_end_to_end": {
+      "n": 500,
+      "p50_ms": 1.4182,
+      "p95_ms": 2.6671,
+      "p99_ms": 4.3193,
+      "mean_ms": 1.5897,
+      "min_ms": 1.1426,
+      "max_ms": 5.1405
+    }
+  },
+  "limitations": [
+    "cryptographic microbenchmarks, not full-system; no network, no consensus round",
+    "not extrapolated to production capacity"
+  ]
+}

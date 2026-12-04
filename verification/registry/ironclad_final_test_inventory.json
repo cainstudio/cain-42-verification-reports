@@ -1,0 +1,19 @@
+{
+  "generated_at_utc": "2026-10-09T19:46:39Z",
+  "note": "release-only suite skips tests whose engine source is not bundled; disclosed, not passed.",
+  "pytest_rc": 0,
+  "schema": "cain42.ironclad.test_inventory.v1",
+  "test_file_count": 10,
+  "test_files": [
+    "test_byzantine_faults.py",
+    "test_e2e_bypass.py",
+    "test_e2e_enforcement.py",
+    "test_isolated_cluster.py",
+    "test_kit_adversarial.py",
+    "test_real_engine_byzantine.py",
+    "test_security_invariants.py",
+    "test_signature_regression.py",
+    "test_socket_transport.py",
+    "test_verification_infra.py"
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "schema": "cain42.sovereign.evo02.threat_register.v1",
+  "generated": "2026-10-12",
+  "supersedes_entries_of": "reports/sovereign/evolution-01/threat_register.json (Evolution 1 file unchanged)",
+  "threats": [
+    {
+      "id": "T-S46-08",
+      "title": "Agent's own capability token overrides the operator allowlist / mandatory approval",
+      "status": "FIXED eaf8d4fa (owner decision 2026-10-12), NOT deployed",
+      "evidence": "tests/test_sovereign_e2_token_precedence_side_effects.py (fails on d906baf8: 4, on 6cfa3b9e: 7); formal E2 UNSAT, E1/BEFORE SAT",
+      "residual_risk": "live gateway still runs 3eff02c2 for this path until a deploy",
+      "release_implication": "OPEN_ITEM until deployed",
+      "owner": "-46 / owner (deploy)"
+    },
+    {
+      "id": "T-S46-07",
+      "title": "Contained agent executes via its own capability token",
+      "status": "FIXED 3eff02c2, deployed (deploy/20261012T034805Z)",
+      "evidence": "side-effect counter 0 on HTTP and stdio; unreadable containment state also denies",
+      "residual_risk": "containment store must be current (A7)",
+      "release_implication": "NONE",
+      "owner": "-46"
+    },
+    {
+      "id": "T-E2-01",
+      "title": "Tool server performs exec / file / network operations no CAIN decision authorized",
+      "status": "OPEN",
+      "evidence": "measured: stdio seccomp allows exec, file write, unlink, TCP connect; hosted tool bodies run in-process with no kernel hook; formal SAT",
+      "residual_risk": "any malicious/compromised tool server or in-process tool body",
+      "release_implication": "BLOCKER (same root as T-S17-05)",
+      "owner": "owner decision + Evolution 3 (Landlock ABI 8 available)"
+    },
+    {
+      "id": "T-S46-05",
+      "title": "Hosted pipeline caller identity self-asserted (_cain_agent/_cain_tenant)",
+      "status": "OPEN",
+      "evidence": "code inspection (HostedGovernancePipeline.evaluate)",
+      "residual_risk": "principal binding of hosted stages",
+      "release_implication": "OPEN_ITEM",
+      "owner": "Evolution 3"
+    },
+    {
+      "id": "T-S46-06",
+      "title": "Replay across blue/green or after a failed nonce write",
+      "status": "OPEN",
+      "evidence": "per-process NonceLedger / _CAPABILITY_NONCES",
+      "residual_risk": "one extra use per instance",
+      "release_implication": "OPEN_ITEM",
+      "owner": "Evolution 3"
+    },
+    {
+      "id": "T-S46-09",
+      "title": "Library verifiers with an optional signer pin (no production caller)",
+      "status": "OPEN (tracked separately, unchanged)",
+      "evidence": "z3_solver_gate.verify_proof_action, attestation_bound_pca.py:147, swarm_protocol.py:157, cain_proof_carrying_action.py; also listed in -82's Evolution 15 register",
+      "residual_risk": "latent",
+      "release_implication": "OPEN_ITEM",
+      "owner": "-46 / -82"
+    },
+    {
+      "id": "T-E2-02",
+      "title": "ChainCapabilityStage takes its signer pin from caller arguments (F15-01 class)",
+      "status": "OPEN, reported to -82 (owner of cain/execution_chain)",
+      "evidence": "cain/execution_chain/hosted_stages.py:39",
+      "residual_risk": "none while strict mode only honours the proof stage's ALLOW (c0b6a64b)",
+      "release_implication": "OPEN_ITEM",
+      "owner": "-82"
+    },
+    {
+      "id": "T-E2-03",
+      "title": "Authorization suites not executed by any CI service",
+      "status": "PARTIAL: job + runner committed (2712f485, bf5a0038); clean-checkout run PASS locally; GitHub Actions has never run it (no git remote)",
+      "evidence": "TEST_RESULTS.md",
+      "residual_risk": "no CI service until a remote/runner exists",
+      "release_implication": "BLOCKER",
+      "owner": "owner (remote / CI runner)"
+    },
+    {
+      "id": "T-E2-04",
+      "title": "Kit 8.3.0 contains model source (authorization_model.py) contrary to the code-secret directive",
+      "status": "Slot fixed 59c45fa5; 8.3.0 withdrawal = owner decision (raised by -82)",
+      "evidence": "-82 report; tests/test_public_ip_exposure.py",
+      "residual_risk": "published ZIP already downloaded/cached",
+      "release_implication": "OPEN_ITEM",
+      "owner": "owner / -82"
+    },
+    {
+      "id": "T-S17-04",
+      "title": "SDK guard accepts an unsigned gateway ALLOW",
+      "status": "OPEN (session -17)",
+      "evidence": "reports/sovereign/evolution-01/s17/findings.json",
+      "residual_risk": "",
+      "release_implication": "OPEN_ITEM",
+      "owner": "-17"
+    },
+    {
+      "id": "T-S17-05",
+      "title": "No kernel enforcement on the hosted path",
+      "status": "OPEN (session -17; claim wording fixed 656dac9a)",
+      "evidence": "s17/findings.json",
+      "residual_risk": "",
+      "release_implication": "BLOCKER",
+      "owner": "owner decision"
+    },
+    {
+      "id": "T-S17-06",
+      "title": "MCPGate decision evidence not durable or request-bound",
+      "status": "OPEN (session -17)",
+      "evidence": "s17/findings.json",
+      "residual_risk": "",
+      "release_implication": "OPEN_ITEM",
+      "owner": "Evolution 3"
+    },
+    {
+      "id": "T-E2-05",
+      "title": "Live host degraded: cluster_cain-mr-01 DEGRADED, container cain-mr-node-1 FAILED x492",
+      "status": "OPEN (infrastructure)",
+      "evidence": "/run/cain-sentinel-guardian.json 2026-10-12T04:06Z; live_host tests fail truthfully",
+      "residual_risk": "multi-region quorum health",
+      "release_implication": "OPEN_ITEM",
+      "owner": "owner / ops"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "artifacts": [
+    {
+      "artifact_id": "E7-ART-60af8ad582",
+      "kind": "report",
+      "path": "ADVERSARIAL_RESULTS.md",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-d5a87b409a",
+      "kind": "report",
+      "path": "BASELINE_RECONCILIATION.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-2b947672b4",
+      "kind": "report",
+      "path": "ENFORCEMENT_COVERAGE.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-554c235e04",
+      "kind": "report",
+      "path": "EVOLUTION_7_BASELINE.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-a1058fd1b0",
+      "kind": "report",
+      "path": "EVOLUTION_7_BENCHMARK_REPORT.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-1c3044d5d2",
+      "kind": "report",
+      "path": "EVOLUTION_7_CONTAINMENT_REPORT.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-272283f1ae",
+      "kind": "result",
+      "path": "EVOLUTION_7_EVIDENCE_MANIFEST.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-615973964b",
+      "kind": "report",
+      "path": "EVOLUTION_7_EXECUTIVE_REPORT.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-709874229c",
+      "kind": "report",
+      "path": "EVOLUTION_7_FORMAL_ASSURANCE.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-455a37204a",
+      "kind": "report",
+      "path": "EVOLUTION_7_IHVRK_AUDITOR_GUIDE.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-4d5c234f10",
+      "kind": "result",
+      "path": "EVOLUTION_7_IMPLEMENTATION_TO_CLAIM_GRAPH.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-23fa71503c",
+      "kind": "report",
+      "path": "EVOLUTION_7_IP_INVENTION_LEDGER.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-499cc2f1c9",
+      "kind": "report",
+      "path": "EVOLUTION_7_JIT_PROTOCOL.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-964ff959bf",
+      "kind": "report",
+      "path": "EVOLUTION_7_MIGRATION_AND_ROLLBACK.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-836290c3ac",
+      "kind": "result",
+      "path": "EVOLUTION_7_RELEASE_GATES.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-0e94337414",
+      "kind": "result",
+      "path": "EVOLUTION_7_SECURITY_GAP_REGISTER.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-95074b48a7",
+      "kind": "result",
+      "path": "EVOLUTION_7_TEST_RESULTS.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-5052a1138c",
+      "kind": "report",
+      "path": "EVOLUTION_7_THREAT_MODEL.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-cad7ef3a8d",
+      "kind": "report",
+      "path": "FINAL_REPORT.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-5cf3036d3b",
+      "kind": "report",
+      "path": "FORMAL_VERIFICATION.md",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-681924ac94",
+      "kind": "report",
+      "path": "IHVRK_REPRODUCTION.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-128898ac64",
+      "kind": "report",
+      "path": "JIT_PROTOCOL_REVIEW.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-a1a56e5878",
+      "kind": "report",
+      "path": "RELEASE_GATE.md",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-3da5f3fe9c",
+      "kind": "report",
+      "path": "REPLAY_LEDGER_REVIEW.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-82c0f1515e",
+      "kind": "report",
+      "path": "RESIDUAL_RISKS.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-a2705f8432",
+      "kind": "report",
+      "path": "THREAT_MODEL.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-1d40b3d6ce",
+      "kind": "report",
+      "path": "TRUST_MODEL.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-ea3bb0fc2d",
+      "kind": "report",
+      "path": "WORKER_ISOLATION_REVIEW.md",
+      "produced_by": "written by hand from the results"
+    },
+    {
+      "artifact_id": "E7-ART-aca6b74e85",
+      "kind": "result",
+      "path": "baseline.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-41c7c9c242",
+      "kind": "result",
+      "path": "benchmark_results.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-bff50ac042",
+      "kind": "result",
+      "path": "claim_evidence_matrix.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-24c826929a",
+      "kind": "result",
+      "path": "classification.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-0aad566571",
+      "kind": "result",
+      "path": "cross_site_status.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-9043fb84d7",
+      "kind": "result",
+      "path": "enforcement_inventory.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-fdcb1e397f",
+      "kind": "result",
+      "path": "environment.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-e1b8e18c31",
+      "kind": "result",
+      "path": "formal_results.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-42ad4d25be",
+      "kind": "result",
+      "path": "mutation_results.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-8c6842c4db",
+      "kind": "result",
+      "path": "production_path.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-c8972ecb1f",
+      "kind": "result",
+      "path": "release_gate.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-4b5772e1fd",
+      "kind": "result",
+      "path": "test_results.json",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    },
+    {
+      "artifact_id": "E7-ART-396fd98669",
+      "kind": "transcript",
+      "path": "transcripts/01-pytest-evolution_07.txt",
+      "produced_by": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-evolution_07-7eebd6a4c33a4bb393f1f6b94c735427.xml tests/sovereign/evolution_07/test_e7_protocol.py tests/sovereign/evolution_07/test_e7_enforcement.py tests/sovereign/evolution_07/test_e7_formal_link.py tests/sovereign/evolution_07/test_e7_ledger.py tests/sovereign/evolution_07/test_e7_worker_isolation.py tests/sovereign/evolution_07/test_e7_evidence.py tests/sovereign/evolution_07/test_e7_talos_gate.py"
+    },
+    {
+      "artifact_id": "E7-ART-a6c625fc6d",
+      "kind": "transcript",
+      "path": "transcripts/02-pytest-talos_coder_product.txt",
+      "produced_by": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-talos_coder_product-f09d6a56688c42e282f79d51008fce81.xml -k not live_ollama talos-coder/test_talos_coder.py"
+    },
+    {
+      "artifact_id": "E7-ART-2e48c85a87",
+      "kind": "transcript",
+      "path": "transcripts/03-pytest-regression_evolution_05_06.txt",
+      "produced_by": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-regression_evolution_05_06-605e88a6b83b499db418abf2249ebfc4.xml tests/sovereign/evolution_05/test_cain_talos_governance.py tests/sovereign/evolution_06/test_evolution_6_adversarial.py verification/sovereign/test_e6_talos_mutations.py"
+    },
+    {
+      "artifact_id": "E7-ART-8626d27d7a",
+      "kind": "transcript",
+      "path": "transcripts/04-pytest-regression_evolution_02_04.txt",
+      "produced_by": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-regression_evolution_02_04-052000987a95486cace119903ef488b7.xml tests/test_evolution_4_evidence_pipeline.py tests/test_evolution_3_mediated_launcher.py tests/test_sovereign_e3_landlock.py tests/test_sovereign_e3_resource_exhaustion.py tests/test_evolution_2_adversarial.py"
+    },
+    {
+      "artifact_id": "E7-ART-4e5ca8bf7b",
+      "kind": "transcript",
+      "path": "transcripts/05-pytest-ihvrk_package.txt",
+      "produced_by": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-ihvrk_package-028e4376b92245378596258041610e0e.xml ihvrk/tests"
+    },
+    {
+      "artifact_id": "E7-ART-245896f646",
+      "kind": "transcript",
+      "path": "transcripts/06-formal-models.txt",
+      "produced_by": "/usr/bin/python3 verification/sovereign/e7_cain_talos_z3.py --json /root/cain-studio-platform/reports/sovereign/evolution-07/formal_results.json"
+    },
+    {
+      "artifact_id": "E7-ART-dce003a3d0",
+      "kind": "transcript",
+      "path": "transcripts/07-mutation.txt",
+      "produced_by": "/usr/bin/python3 scripts/sovereign/mutation_e7.py --jobs 4 --json /root/cain-studio-platform/reports/sovereign/evolution-07/mutation_results.json"
+    },
+    {
+      "artifact_id": "E7-ART-12d4c17f00",
+      "kind": "transcript",
+      "path": "transcripts/08-benchmark.txt",
+      "produced_by": "/usr/bin/python3 scripts/sovereign/benchmark_e7.py --json /root/cain-studio-platform/reports/sovereign/evolution-07/benchmark_results.json"
+    },
+    {
+      "artifact_id": "E7-ART-e9b641b86f",
+      "kind": "verifier",
+      "path": "verify_evolution_07.py",
+      "produced_by": "scripts/sovereign/evidence_pipeline_e7.py"
+    }
+  ],
+  "run_id": "e7-20261012T144453Z-91ecf707",
+  "schema": "cain42.sovereign.evo07.evidence_index.v1"
+}

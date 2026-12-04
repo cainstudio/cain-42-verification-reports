@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CAIN-42 claim",
+  "type": "object",
+  "required": [
+    "id",
+    "text",
+    "category",
+    "type",
+    "criticality",
+    "origin",
+    "affected",
+    "evidence_required",
+    "supporting_evidence",
+    "procedure",
+    "result",
+    "environment",
+    "counterevidence",
+    "depends_on",
+    "test_provenance",
+    "reviewer",
+    "disposition",
+    "reason"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^C-[0-9]{3}$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 5
+    },
+    "disposition": {
+      "enum": [
+        "VERIFIED_SOURCE",
+        "VERIFIED_LOCAL_TEST",
+        "VERIFIED_STAGING",
+        "VERIFIED_PRODUCTION",
+        "INDEPENDENTLY_REPRODUCED",
+        "PARTIAL",
+        "REPORTED_UNREPRODUCED",
+        "CONTRADICTED",
+        "NOT_ASSESSED",
+        "NOT_IMPLEMENTED",
+        "NOT_APPLICABLE"
+      ]
+    },
+    "supporting_evidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "counterevidence": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "depends_on": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "reviewer": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

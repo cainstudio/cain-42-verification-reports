@@ -1,0 +1,493 @@
+{
+ "how_side_effects_are_checked": "gate tests count worker starts and list files left in the worker's directory (Evolution 8 fixture); refusal tests assert both are empty; precondition tests read the target file; OpenShell tests replace the gateway's Popen with a failing stub",
+ "schema": "cain42.sovereign.evo09.adversarial.v1",
+ "threats": [
+  {
+   "area": "replay",
+   "cases": 5,
+   "expected_control": "exactly one process consumes it; the others see NONCE_ALREADY_CONSUMED",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_one_consumer_among_processes[0]",
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_one_consumer_among_processes[1]",
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_one_consumer_among_processes[2]",
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_one_consumer_among_processes[3]",
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_one_consumer_among_processes[4]"
+   ],
+   "observed": "PASS",
+   "passed": 5,
+   "test_id": "E9-D-001",
+   "threat": "the same authorization presented concurrently to several gate processes"
+  },
+  {
+   "area": "replay",
+   "cases": 1,
+   "expected_control": "a decision revoked through one ledger object is refused at consumption by a separate process",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_revocation_is_seen_by_another_process"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-D-002",
+   "threat": "revocation in one process is missed by another"
+  },
+  {
+   "area": "replay",
+   "cases": 1,
+   "expected_control": "the nonce stays consumed for a new process",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_replay_multiprocess::test_consumed_nonce_survives_a_new_process"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-D-003",
+   "threat": "a restart forgets consumed nonces"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "a proposal is data: without the threshold of approver signatures over the exact candidate, activation is refused; the proposer never counts as an approver",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_model_proposal_needs_human_approval"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-001",
+   "threat": "a model-written policy change takes effect by itself (including one whose text tells the system it is pre-approved)"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 8,
+   "expected_control": "strict parsing: duplicate keys, floats, unknown fields, regular-expression syntax and bare wildcards in names are refused",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-PROPOSAL_DUPLICATE_KEY]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-PROPOSAL_FLOAT_NOT_ALLOWED]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-PROPOSAL_FIELDS]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-RULE_ACTION]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-RULE_TARGET]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-RULE_TENANT]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-RULE_IMPACT_TIER]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_strict_proposal_parsing[<lambda>-PROPOSAL_PROPOSER]"
+   ],
+   "observed": "PASS",
+   "passed": 8,
+   "test_id": "E9-G-002",
+   "threat": "a malformed or smuggled proposal"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 4,
+   "expected_control": "activation and loading refuse it whatever the approvals: all-tenant ALLOW above READ_ONLY, HIGH_IMPACT/IRREVERSIBLE ALLOW, scope beyond the deployer ceiling, a bare '*' ALLOW",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_invariants_hold_whatever_the_approvals[bad0-INV-06]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_invariants_hold_whatever_the_approvals[bad1-INV-05]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_invariants_hold_whatever_the_approvals[bad2-INV-04]",
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_invariants_hold_whatever_the_approvals[bad3-INV-07]"
+   ],
+   "observed": "PASS",
+   "passed": 4,
+   "test_id": "E9-G-003",
+   "threat": "an approved change that breaks a mandatory invariant"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "refused (STALE_PROPOSAL), never merged",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_stale_proposal_is_refused"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-004",
+   "threat": "policy-version race: a change written against an older version"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "only distinct trusted approvers with a valid signature over the exact candidate count",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_approval_threshold"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-005",
+   "threat": "approval threshold gamed with duplicates, unknown keys or forged signatures"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "the engine is built from the verified bundle: exact names, prefix names, tenant scoping, default deny, emergency deny before everything",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_engine_from_bundle_decisions"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-006",
+   "threat": "an approved bundle behaves differently from what was approved"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "the kernel pins the version and digest of the bundle it was configured with: POLICY_MISMATCH",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_kernel_refuses_envelopes_from_another_policy_version"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-007",
+   "threat": "an envelope from one policy version executes under another"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "rollback is a new version with the old rules, approved like any change; the lineage verifies; editing any past state breaks it",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_rollback_and_lineage"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-008",
+   "threat": "rollback deletes history or skips approval"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "the loader verifies again; a changed state no longer matches its digest or its approvals",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_loader_reverifies"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-009",
+   "threat": "a bundle edited after approval is loaded"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "two engines from one bundle have the same policy digest and give the same decisions for the same inputs",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_deterministic_replay"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-010",
+   "threat": "nondeterministic decisions"
+  },
+  {
+   "area": "jit",
+   "cases": 1,
+   "expected_control": "CainJitDecisionEngine(rules=[]) denies everything; before Evolution 9 it silently loaded the permissive built-in rules",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_empty_rule_set_denies_everything"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-011",
+   "threat": "an empty rule set fails open"
+  },
+  {
+   "area": "jit",
+   "cases": 1,
+   "expected_control": "an ALLOW rule in tier HIGH_IMPACT or IRREVERSIBLE yields REQUIRE_APPROVAL; TALOS then needs an approver signature over this exact envelope",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_impact_tier_forces_approval"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-012",
+   "threat": "a high-impact action approved by policy alone"
+  },
+  {
+   "area": "jit",
+   "cases": 1,
+   "expected_control": "the issued scope is the request clamped to the rule ceiling: never wider, for any path, port or limit",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_issued_scope_never_exceeds_the_rule"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-013",
+   "threat": "capability escalation through the requested scope"
+  },
+  {
+   "area": "policy-governance",
+   "cases": 1,
+   "expected_control": "activate refuses a candidate that is not version+1 of the given parent with its digest",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_policy_governance::test_activation_checks_the_parent"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-G-014",
+   "threat": "an approved state activated on top of a different parent (a fork of the history)"
+  },
+  {
+   "area": "formal",
+   "cases": 1,
+   "expected_control": "12/12 properties hold with SAT controls and detected mutants; every linked function and test id exists",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_formal_link::test_model_holds_and_links_resolve"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-L-001",
+   "threat": "a vacuous or rotted formal claim"
+  },
+  {
+   "area": "R12",
+   "cases": 1,
+   "expected_control": "with CAIN_OPENSHELL_EXECUTOR=talos an approved command runs only in the TALOS worker, under a signed envelope, with a receipt; the gateway starts no process",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_routes::test_openshell_talos_executor_runs_in_the_worker"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-O-001",
+   "threat": "OpenShell runs commands in the gateway's own process tree"
+  },
+  {
+   "area": "R12",
+   "cases": 3,
+   "expected_control": "no fallback: exit 126, NOT_EXECUTED, no local process, no worker",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_routes::test_openshell_never_falls_back[talos-/nonexistent/gate.sock]",
+    "tests.sovereign.evolution_09.test_e9_routes::test_openshell_never_falls_back[disabled-None]",
+    "tests.sovereign.evolution_09.test_e9_routes::test_openshell_never_falls_back[something-else-None]"
+   ],
+   "observed": "PASS",
+   "passed": 3,
+   "test_id": "E9-O-002",
+   "threat": "gate outage falls back to local execution"
+  },
+  {
+   "area": "R12",
+   "cases": 5,
+   "expected_control": "the gate's own allowlist is the ceiling; path arguments are refused because the worker sees only an empty directory",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_routes::test_gate_shell_allowlist_is_the_ceiling[argv0-COMMAND_NOT_IN_POLICY]",
+    "tests.sovereign.evolution_09.test_e9_routes::test_gate_shell_allowlist_is_the_ceiling[argv1-ARGUMENT_NOT_IN_POLICY]",
+    "tests.sovereign.evolution_09.test_e9_routes::test_gate_shell_allowlist_is_the_ceiling[argv2-ARGUMENT_NOT_IN_POLICY]",
+    "tests.sovereign.evolution_09.test_e9_routes::test_gate_shell_allowlist_is_the_ceiling[argv3-ARGUMENT_NOT_IN_POLICY]",
+    "tests.sovereign.evolution_09.test_e9_routes::test_gate_shell_allowlist_is_the_ceiling[argv4-COMMAND_NOT_IN_POLICY]"
+   ],
+   "observed": "PASS",
+   "passed": 5,
+   "test_id": "E9-O-003",
+   "threat": "a tenant OpenShell policy wider than the gate allows"
+  },
+  {
+   "area": "R12",
+   "cases": 1,
+   "expected_control": "per-uid operation sets: refused",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_routes::test_shell_op_needs_a_grant"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-O-004",
+   "threat": "a client uid without the grant uses the shell op"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "every issued decision returns a receipt signed by the gate's receipt key over the action, policy, intent digest, scope, expiry and outcome",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_allowed_call_returns_a_verifiable_receipt"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-001",
+   "threat": "an outcome nobody can check afterwards"
+  },
+  {
+   "area": "receipts",
+   "cases": 8,
+   "expected_control": "any changed field fails verification",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path0-DENY]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path1-1]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path2-tenant-e8-b]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path3-0000000000000000000000000000000000000000000000000000000000000000]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path4-99999999999]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path5-FAILED]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path6-ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff]",
+    "tests.sovereign.evolution_09.test_e9_receipts::test_any_edit_to_a_receipt_is_detected[path7-someone-else]"
+   ],
+   "observed": "PASS",
+   "passed": 8,
+   "test_id": "E9-R-002",
+   "threat": "a receipt edited after the fact"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "a policy refusal returns a signed DENY receipt saying NOT_EXECUTED, and no worker starts",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_policy_refusal_has_a_deny_receipt_and_runs_nothing"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-003",
+   "threat": "a refusal leaves no record"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "separate key, separate signing domain; the kernel trusts neither, and the receipt does not parse as an envelope",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_a_receipt_is_never_an_authorization"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-004",
+   "threat": "a receipt replayed as an authorization"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "output and errors appear only as SHA-256",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_receipt_carries_digests_not_output"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-005",
+   "threat": "a receipt leaks tool output or secrets"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "the verifier refuses a refusal receipt that claims a completed run",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_inconsistent_receipt_is_refused_even_when_signed"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-006",
+   "threat": "a key holder signs an impossible statement"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "the receipt cites the ledger's audit head after the outcome was recorded, and that chain verifies",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_receipt_is_anchored_to_the_ledger"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-007",
+   "threat": "a receipt not tied to the evidence log"
+  },
+  {
+   "area": "receipts",
+   "cases": 1,
+   "expected_control": "the field set is exact; an unknown kid is refused by name, never tried against another key",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_receipts::test_extra_fields_and_unknown_keys_are_refused"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-R-008",
+   "threat": "unsigned content appended to a signed receipt (e.g. a forged 'approved' note) or a receipt naming an unknown key"
+  },
+  {
+   "area": "R15",
+   "cases": 1,
+   "expected_control": "load_version is reachable from no HTTP route (static), the request model has no version field, option-shaped refs are refused",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_routes::test_governance_differential_versions_are_not_reachable_over_http"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-S-001",
+   "threat": "repository code from a caller-chosen git ref executes in the gateway"
+  },
+  {
+   "area": "inventory",
+   "cases": 1,
+   "expected_control": "the Evolution 9 modules contain no process, exec or file-write call",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_routes::test_new_talos_modules_have_no_sinks"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-S-002",
+   "threat": "a new TALOS module that starts processes or touches files unnoticed"
+  },
+  {
+   "area": "toctou",
+   "cases": 1,
+   "expected_control": "a write whose precondition matches replaces the content once",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_precondition::test_matching_precondition_writes"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-T-001",
+   "threat": "baseline"
+  },
+  {
+   "area": "toctou",
+   "cases": 1,
+   "expected_control": "the worker refuses the write (PRECONDITION_FAILED); the other writer's content survives; the authorization is spent",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_precondition::test_change_between_authorization_and_write_is_refused"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-T-002",
+   "threat": "the target changes after authorization and before the write"
+  },
+  {
+   "area": "toctou",
+   "cases": 1,
+   "expected_control": "ABSENT is O_EXCL: an existing file is never overwritten; a missing one is created",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_precondition::test_absent_precondition"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-T-003",
+   "threat": "create-if-absent races with another creator"
+  },
+  {
+   "area": "toctou",
+   "cases": 1,
+   "expected_control": "it is inside the signed request digest: a request with another precondition does not match the envelope",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_precondition::test_precondition_is_bound_by_the_envelope"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-T-004",
+   "threat": "the precondition is dropped or swapped after the decision"
+  },
+  {
+   "area": "toctou",
+   "cases": 1,
+   "expected_control": "a request without a precondition keeps its Evolution 7/8 digest",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_precondition::test_requests_without_precondition_keep_their_digest"
+   ],
+   "observed": "PASS",
+   "passed": 1,
+   "test_id": "E9-T-005",
+   "threat": "compatibility"
+  },
+  {
+   "area": "toctou",
+   "cases": 5,
+   "expected_control": "refused before any decision",
+   "nodeids": [
+    "tests.sovereign.evolution_09.test_e9_precondition::test_malformed_precondition_is_refused[]",
+    "tests.sovereign.evolution_09.test_e9_precondition::test_malformed_precondition_is_refused[abc]",
+    "tests.sovereign.evolution_09.test_e9_precondition::test_malformed_precondition_is_refused[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]",
+    "tests.sovereign.evolution_09.test_e9_precondition::test_malformed_precondition_is_refused[absent]",
+    "tests.sovereign.evolution_09.test_e9_precondition::test_malformed_precondition_is_refused[5]"
+   ],
+   "observed": "PASS",
+   "passed": 5,
+   "test_id": "E9-T-006",
+   "threat": "a malformed or misplaced precondition"
+  }
+ ]
+}

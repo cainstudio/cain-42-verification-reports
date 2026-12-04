@@ -1,0 +1,104 @@
+{
+  "schema": "cain42.ironclad.release_gate_matrix.v4",
+  "generated_at_utc": "2026-10-10T16:26:46Z",
+  "git_commit": "a0b9bc53",
+  "git_branch": "ironclad-prompt4",
+  "overall_gate_status": "RELEASE_GATE_BLOCKED",
+  "production_ready": false,
+  "formal_verdict_statement": "CAIN-42 IS NOT DECLARED PRODUCTION READY. While consensus engine safety, execution enforcement boundaries, ephemeral capability tokens, Merkle proof integrity, and public truth parity are mathematically and experimentally verified in tested scope, general release is blocked by GATE-2 (unprovisioned multi-cloud infrastructure / single-provider concentration on Vultr) and GATE-6 (absence of independent third-party audit attestation).",
+  "gates": [
+    {
+      "id": "GATE-1",
+      "name": "Byzantine Fault Tolerant Consensus Quorum Liveness & Safety",
+      "status": "PASSED_TESTED_SCOPE",
+      "evidence_summary": "Live cluster cain-mr-01 operational at height 10689+ (agreement: true). 25-scenario PBFT fault matrix passed with 2,500 trials resulting in 0 safety violations. WAL persistence and ByzantineEvidenceLog tamper-detection verified.",
+      "blocking_reasons": [],
+      "evidence_files": [
+        "verification/ironclad/PROMPT3_LIVE_CONSENSUS_VALIDATION.json",
+        "verification/ironclad/PROMPT3_FAULT_TRIAL_RESULTS.json",
+        "tests/test_ironclad_phase2_persistence_recovery.py"
+      ],
+      "required_action": null
+    },
+    {
+      "id": "GATE-2",
+      "name": "Multi-Region Geographic Isolation & Multi-Provider Resilience",
+      "status": "BLOCKED",
+      "evidence_summary": "Multi-cloud Terraform mesh blueprint validated offline, but live validator nodes across AWS, GCP, and Azure remain unprovisioned.",
+      "blocking_reasons": [
+        "Current live cluster cain-mr-01 co-locates Node-2 and Node-3 on host vultr-lax-1 (3 physical hosts total); fails single-host outage survival.",
+        "Both live clusters cain-mr-01 and cain-mr-02 are 100% hosted on Vultr; fails multi-cloud provider diversity requirement.",
+        "Multi-cloud deployment templates (AWS, GCP, Azure, Vultr in multicloud_mesh.tf) remain unprovisioned due to absence of cloud provider credentials in environment."
+      ],
+      "evidence_files": [
+        "verification/ironclad/PROMPT4_FAILURE_DOMAIN_AUDIT.md",
+        "deploy/multi-region/terraform/multicloud_mesh.tf",
+        "deploy/multi-region/validate_multicloud_config.py"
+      ],
+      "required_action": "Provision independent live validator nodes across AWS, GCP, and Azure using deploy/multi-region/terraform/multicloud_mesh.tf."
+    },
+    {
+      "id": "GATE-3",
+      "name": "Transparent Non-Bypassable Execution Enforcement",
+      "status": "PASSED_TESTED_SCOPE",
+      "evidence_summary": "Downstream execution contract strictly requires valid signed ActionCapabilityToken. Direct bypass attempts, revoked principals, expired tokens, and out-of-scope actions rejected fail-closed with 0 downstream side effect across all test fixtures.",
+      "blocking_reasons": [],
+      "evidence_files": [
+        "tests/test_ironclad_phase4_enforcement.py",
+        "verification/ironclad/PROMPT3_EXECUTION_ENFORCEMENT_RESULTS.json"
+      ],
+      "required_action": null
+    },
+    {
+      "id": "GATE-4",
+      "name": "Ephemeral Action Capability Tokens & Anti-Replay",
+      "status": "PASSED_TESTED_SCOPE",
+      "evidence_summary": "Single-use JIT action capability tokens with UUID nonces, microsecond TTLs, and Ed25519 node signatures pass all tests. Consuming a token invalidates its nonce atomically; replaying consumed tokens produces 0 second effect.",
+      "blocking_reasons": [],
+      "evidence_files": [
+        "tests/test_ironclad_phase4_enforcement.py"
+      ],
+      "required_action": null
+    },
+    {
+      "id": "GATE-5",
+      "name": "RFC 6962 Merkle Proof Integrity & WORM Audit Storage",
+      "status": "PASSED_TESTED_SCOPE",
+      "evidence_summary": "RFC 6962 Merkle inclusion and consistency proofs mathematically verified. 8/8 clean fixtures pass; tampered fixtures fail-closed. 29/29 standalone verifier checks pass in 0.030s.",
+      "blocking_reasons": [],
+      "evidence_files": [
+        "platform-gateway/frontend/evidence/verify/merkle_fixtures.json",
+        "platform-gateway/frontend/evidence/verify/verify.py"
+      ],
+      "required_action": null
+    },
+    {
+      "id": "GATE-6",
+      "name": "Independent Clean-Room Reproducibility & Third-Party Audit",
+      "status": "BLOCKED",
+      "evidence_summary": "External review package and clean-room runbooks prepared, but no independent third-party audit firm has executed and signed the audit attestation.",
+      "blocking_reasons": [
+        "Absence of signed third-party attestation in verification/reports/THIRD_PARTY_ATTESTATION.json",
+        "Self-attestation by authors, founders, or automated agents is strictly prohibited by CAIN doctrine"
+      ],
+      "evidence_files": [
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/README.md",
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/STATUS_DISCLOSURE.json"
+      ],
+      "required_action": "Engage an independent cybersecurity audit firm to conduct clean-room reproduction and sign verification/reports/THIRD_PARTY_ATTESTATION.json."
+    },
+    {
+      "id": "GATE-7",
+      "name": "Public Truth & Documentation Parity",
+      "status": "PASSED_TESTED_SCOPE",
+      "evidence_summary": "Claims across cainstudio.online, mcpgate.online, and clawx.click audited. Top-100 catalog reconciled: 64 production software, 24 local prototypes, 12 roadmap plans. Zero unsupported commercial claims remain presented as live production facts.",
+      "blocking_reasons": [],
+      "evidence_files": [
+        "verification/ironclad/PROMPT4_PUBLIC_CLAIM_AUDIT.md",
+        "tests/test_cain42_truth_registry.py",
+        "tests/test_cain42_public_truth_layer.py"
+      ],
+      "required_action": null
+    }
+  ]
+}

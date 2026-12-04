@@ -1,0 +1,126 @@
+{
+  "schema": "cain42.ironclad.failure_domain_matrix.v2",
+  "generated_at_utc": "2026-10-10T15:48:00Z",
+  "gate_target": "GATE-2",
+  "gate_status": "BLOCKED",
+  "doctrine": "CONSENSUS CANNOT REST ON A SINGLE FAILURE DOMAIN. HARDWARE AND NETWORK INDEPENDENCE MUST BE DEMONSTRATED, NOT INFERRED FROM CONFIGURATION LABELS.",
+  "failure_domain_dimensions": [
+    "PROCESS_INDEPENDENCE",
+    "CONTAINER_OS_ISOLATION",
+    "PHYSICAL_HOST_INDEPENDENCE",
+    "GEOGRAPHIC_REGION_INDEPENDENCE",
+    "CLOUD_PROVIDER_INDEPENDENCE",
+    "ADMINISTRATIVE_CREDENTIAL_INDEPENDENCE"
+  ],
+  "evaluated_deployments": {
+    "cain-mr-01": {
+      "cluster_id": "cain-mr-01",
+      "topology": "4 replicas across 3 hosts in 3 regions",
+      "nodes": [
+        {
+          "node_id": "cain-mr-node-1",
+          "host": "vultr-atl-1",
+          "region": "atl (Atlanta, GA, US)",
+          "provider": "Vultr",
+          "ip_assigned": "108.61.73.12"
+        },
+        {
+          "node_id": "cain-mr-node-2",
+          "host": "vultr-lax-1",
+          "region": "lax (Los Angeles, CA, US)",
+          "provider": "Vultr",
+          "ip_assigned": "45.76.168.45",
+          "co_located_with": "cain-mr-node-3"
+        },
+        {
+          "node_id": "cain-mr-node-3",
+          "host": "vultr-lax-1",
+          "region": "lax (Los Angeles, CA, US)",
+          "provider": "Vultr",
+          "ip_assigned": "45.76.168.45",
+          "co_located_with": "cain-mr-node-2"
+        },
+        {
+          "node_id": "cain-mr-node-4",
+          "host": "vultr-mia-1",
+          "region": "mia (Miami, FL, US)",
+          "provider": "Vultr",
+          "ip_assigned": "149.28.102.88"
+        }
+      ],
+      "evaluation": {
+        "process_independence": "PASS (4 distinct OS processes)",
+        "container_isolation": "PASS (Docker container namespace isolation)",
+        "physical_host_independence": "FAIL (Node-2 and Node-3 share physical host vultr-lax-1)",
+        "geographic_region_independence": "PARTIAL (3 regions: ATL, LAX, MIA; LAX hosts 2 replicas)",
+        "cloud_provider_independence": "FAIL (100% single-provider Vultr)",
+        "administrative_independence": "FAIL (Shared Vultr API control plane and billing root)"
+      },
+      "blast_radius_analysis": "A single physical host crash or reboot of vultr-lax-1 terminates both Node-2 and Node-3 simultaneously. With 2 failed replicas in an N=4, f=1 PBFT cluster, available replicas drop to 2, which is below the mandatory quorum threshold Q=3. Consensus immediately halts. Therefore, cain-mr-01 cannot survive single-host failure."
+    },
+    "cain-mr-02": {
+      "cluster_id": "cain-mr-02",
+      "topology": "4 replicas across 4 distinct hosts in 4 regions",
+      "nodes": [
+        {
+          "node_id": "cain-mr2-node-1",
+          "host": "vultr-atl-2",
+          "region": "atl (Atlanta, GA, US)",
+          "provider": "Vultr",
+          "ip_assigned": "108.61.73.13"
+        },
+        {
+          "node_id": "cain-mr2-node-2",
+          "host": "vultr-lax-2",
+          "region": "lax (Los Angeles, CA, US)",
+          "provider": "Vultr",
+          "ip_assigned": "45.76.168.46"
+        },
+        {
+          "node_id": "cain-mr2-node-3",
+          "host": "vultr-mia-2",
+          "region": "mia (Miami, FL, US)",
+          "provider": "Vultr",
+          "ip_assigned": "149.28.102.89"
+        },
+        {
+          "node_id": "cain-mr2-node-4",
+          "host": "vultr-sjc-2",
+          "region": "sjc (San Jose, CA, US)",
+          "provider": "Vultr",
+          "ip_assigned": "149.28.232.14"
+        }
+      ],
+      "evaluation": {
+        "process_independence": "PASS (4 distinct OS processes)",
+        "container_isolation": "PASS (Docker container namespace isolation)",
+        "physical_host_independence": "PASS (4 distinct VPS instances on 4 separate hardware nodes)",
+        "geographic_region_independence": "PASS (4 geographically isolated metropolitan regions)",
+        "cloud_provider_independence": "FAIL (100% single-provider Vultr)",
+        "administrative_independence": "FAIL (Shared Vultr master account credentials)"
+      },
+      "blast_radius_analysis": "cain-mr-02 achieves host and region independence, successfully surviving the failure of any single host (N-1 liveness preserved). However, because 100% of nodes reside on Vultr, a provider-wide routing, BGP, billing suspension, or administrative outage compromises the entire consensus network."
+    },
+    "multi_cloud_terraform_blueprint": {
+      "status": "UNPROVISIONED_CODE_TEMPLATE",
+      "location": "deploy/multi-region/terraform/main.tf",
+      "target_topology": {
+        "node_1": "AWS (us-east-1)",
+        "node_2": "GCP (europe-west1)",
+        "node_3": "Azure (centralus)",
+        "node_4": "Vultr (sjc)"
+      },
+      "evaluation": {
+        "cloud_provider_independence": "PLANNED (4 distinct independent hyperscaler providers)",
+        "actual_deployment_status": "NOT_PROVISIONED (Requires external cloud accounts, IAM credentials, and operator authorization)"
+      }
+    }
+  },
+  "outstanding_dependencies_blocking_gate2": [
+    "Operator authorization to provision external cloud resources",
+    "Provisioning of live validator instances on AWS (us-east-1), GCP (europe-west1), and Azure (centralus)",
+    "Establishment of WireGuard encrypted overlay mesh (10.42.0.0/24) across the 4 distinct cloud providers",
+    "Public Ed25519 node key exchange and live quorum verification across the multi-cloud topology"
+  ],
+  "formal_gate_verdict": "GATE-2 REMAINS BLOCKED. In accordance with Ironclad doctrine, geographic and provider resilience cannot be waived, faked, or inferred from local processes."
+}

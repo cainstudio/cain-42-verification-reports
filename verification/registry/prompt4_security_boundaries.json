@@ -1,0 +1,70 @@
+{
+  "alternate_paths": [
+    "direct tool access outside the gate",
+    "CLI/benchmark use of the action proof",
+    "shadow/observe mode stages (intent/approval/evidence off by default)"
+  ],
+  "generated_at_utc": "2026-10-09T18:44:41Z",
+  "paths": [
+    {
+      "component": "caller/agent",
+      "enforcement": "none (untrusted)",
+      "source": "external",
+      "stage": "AGENT PROPOSES"
+    },
+    {
+      "component": "platform-gateway/main.py",
+      "enforcement": "policy/authorization/risk stages (per /fabric/status)",
+      "stage": "CAIN DECIDES",
+      "symbols": [
+        "/fabric/try",
+        "/api/v1/decision"
+      ],
+      "verified_in_repo": "source present"
+    },
+    {
+      "component": "MCPGate boundary (cain/mcp_proxy)",
+      "enforcement": "opt-in boundary; calls that bypass are not governed",
+      "source": "platform-gateway/frontend/.../mcp_proxy",
+      "stage": "MCPGATE ENFORCES",
+      "verified_in_repo": "documented; not reproduced here"
+    },
+    {
+      "component": "execution adapter",
+      "enforcement": "none observed by CAIN (it does not watch the result)",
+      "stage": "SYSTEM EXECUTES",
+      "verified_in_repo": "NOT_VERIFIED (production wiring unproven)"
+    },
+    {
+      "component": "SQLite evidence DB + /proof/bundle",
+      "enforcement": "write recorded; not a security control",
+      "stage": "EVIDENCE REMEMBERS",
+      "verified_in_repo": "source present"
+    },
+    {
+      "component": "platform-gateway/cain_pbft_engine_33.py via cain_cluster.py",
+      "enforcement": "quorum commit required on the recorded decision path (operator-attested)",
+      "stage": "CONSENSUS",
+      "verified_in_repo": "source present; network engine not run here"
+    },
+    {
+      "component": "platform-gateway/cain_action_proof_epoch6.py",
+      "enforcement": "library used by CLI/benchmark",
+      "stage": "ACTION PROOF",
+      "verified_in_repo": "NOT on the live gateway path (source inspection)"
+    },
+    {
+      "component": "cain/govbpf/* + verification/govbpf/verify_e13.py",
+      "enforcement": "offline clean-room verifier",
+      "stage": "E13 GOVERNANCE",
+      "verified_in_repo": "offline tool"
+    }
+  ],
+  "schema": "cain42.prompt4.security_boundaries.v1",
+  "source_commit": "9188cfd684c42a0f219fb46129a96d9034f8e4a6",
+  "unverified_integrations": [
+    "production execution adapter",
+    "live MCPGate traversal by customer tools",
+    "networked PBFT engine under fault injection"
+  ]
+}

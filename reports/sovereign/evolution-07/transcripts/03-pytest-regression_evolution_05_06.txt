@@ -1,0 +1,6 @@
+$ /usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-regression_evolution_05_06-605e88a6b83b499db418abf2249ebfc4.xml tests/sovereign/evolution_05/test_cain_talos_governance.py tests/sovereign/evolution_06/test_evolution_6_adversarial.py verification/sovereign/test_e6_talos_mutations.py
+# exit_code=0 seconds=5.18
+
+........................................................................ [ 67%]
+..................................                                       [100%]
+106 passed in 3.37s

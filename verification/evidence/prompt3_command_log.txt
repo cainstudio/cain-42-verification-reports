@@ -1,0 +1,41 @@
+# Prompt 3 command log
+# generated 2026-10-09T18:25:02Z
+# commit 91db914fabbd87aaf440d9b38884ea563da7492b
+
+$ git rev-parse HEAD
+exit=0
+91db914fabbd87aaf440d9b38884ea563da7492b
+
+
+$ /usr/bin/python3 -m pytest verification/tests -q
+exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 33 items
+
+verification/tests/test_e2e_enforcement.py ..........                    [ 30%]
+verification/tests/test_signature_regression.py ...............          [ 75%]
+verification/tests/test_verification_infra.py ........                   [100%]
+
+============================== 33 passed in 0.88s ==============================
+
+
+$ /usr/bin/python3 verification/scripts/mutation_test.py
+exit=0
+{
+  "attempted": 6,
+  "killed": 5,
+  "survived": 1,
+  "unevaluated": 0
+}
+  E1_remove_genesis_threshold_validation: KILLED
+  E2_quorum_check_always_true: SURVIVED
+  E3_remove_events_list_check: KILLED
+  A1_neuter_signature_stage: KILLED
+  A2_neuter_quorum_count_check: KILLED
+  A3_neuter_decision_check: KILLED
+

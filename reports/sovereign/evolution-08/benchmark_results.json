@@ -1,0 +1,153 @@
+{
+ "environment": {
+  "cpus": 6,
+  "cryptography": "46.0.5",
+  "host_shared": "production VPS under normal load; figures vary between runs",
+  "kernel": "7.0.0-38-generic",
+  "machine": "x86_64",
+  "python": "3.14.4",
+  "sqlite": "3.46.1",
+  "tmp_filesystem": "tmpfs"
+ },
+ "kind": "SYNTHETIC_LOCAL (not a deployment measurement)",
+ "ledger_after": {
+  "audit_chain_ok": true,
+  "audit_rows": 1440,
+  "size_bytes": 892928
+ },
+ "resource_use": {
+  "children_cpu_s": 25.66,
+  "children_max_rss_kb": 110040,
+  "self_cpu_s": 4.85,
+  "self_max_rss_kb": 110936
+ },
+ "results": {
+  "gate_ipc_round_trip_status": {
+   "errors": 0,
+   "max_ms": 13.77,
+   "mean_ms": 3.138,
+   "min_ms": 2.612,
+   "n": 200,
+   "p50_ms": 2.858,
+   "p90_ms": 3.648,
+   "p99_ms": 9.666,
+   "throughput_per_s": 318.52
+  },
+  "gate_mcp_call_end_to_end": {
+   "errors": 0,
+   "max_ms": 168.185,
+   "mean_ms": 69.761,
+   "min_ms": 62.345,
+   "n": 200,
+   "p50_ms": 67.474,
+   "p90_ms": 74.655,
+   "p99_ms": 138.255,
+   "throughput_per_s": 14.33
+  },
+  "jit_decision_and_sign": {
+   "errors": 0,
+   "max_ms": 1.459,
+   "mean_ms": 0.318,
+   "min_ms": 0.283,
+   "n": 200,
+   "p50_ms": 0.311,
+   "p90_ms": 0.342,
+   "p99_ms": 0.4,
+   "throughput_per_s": 3142.23
+  },
+  "mcp_request_parse": {
+   "errors": 0,
+   "max_ms": 0.027,
+   "mean_ms": 0.002,
+   "min_ms": 0.002,
+   "n": 4000,
+   "p50_ms": 0.002,
+   "p90_ms": 0.002,
+   "p99_ms": 0.004,
+   "throughput_per_s": 391046.44
+  },
+  "mcp_stdio_tools_call_legacy_child_end_to_end": {
+   "errors": 0,
+   "mean_ms": 0.833,
+   "n": 200,
+   "note": "pre-Evolution-8 route: one long-lived unsandboxed child, no TALOS, no per-call worker",
+   "throughput_per_s": 1200.65
+  },
+  "mcp_stdio_tools_call_talos_end_to_end": {
+   "errors": 0,
+   "mean_ms": 79.676,
+   "n": 200,
+   "note": "sequential calls in one stdio session; mean = wall / n (per-call percentiles: see gate_mcp_call_end_to_end)",
+   "throughput_per_s": 12.55
+  },
+  "mcpgate_decision_and_capability": {
+   "errors": 0,
+   "max_ms": 0.519,
+   "mean_ms": 0.413,
+   "min_ms": 0.376,
+   "n": 200,
+   "p50_ms": 0.41,
+   "p90_ms": 0.449,
+   "p99_ms": 0.463,
+   "throughput_per_s": 2420.64
+  },
+  "talos_verify_and_ledger_consume": {
+   "errors": 0,
+   "max_ms": 2.25,
+   "mean_ms": 1.465,
+   "min_ms": 1.369,
+   "n": 200,
+   "p50_ms": 1.428,
+   "p90_ms": 1.597,
+   "p99_ms": 1.926,
+   "throughput_per_s": 681.97
+  },
+  "tool_and_policy_resolution": {
+   "errors": 0,
+   "max_ms": 0.027,
+   "mean_ms": 0.004,
+   "min_ms": 0.003,
+   "n": 4000,
+   "p50_ms": 0.004,
+   "p90_ms": 0.004,
+   "p99_ms": 0.006,
+   "throughput_per_s": 262763.92
+  },
+  "tools_list_via_gate": {
+   "errors": 0,
+   "max_ms": 6.049,
+   "mean_ms": 0.745,
+   "min_ms": 0.261,
+   "n": 200,
+   "p50_ms": 0.387,
+   "p90_ms": 1.7,
+   "p99_ms": 3.968,
+   "throughput_per_s": 1340.65
+  },
+  "worker_launch_handshake_and_tool": {
+   "errors": 0,
+   "max_ms": 129.843,
+   "mean_ms": 65.034,
+   "min_ms": 58.372,
+   "n": 200,
+   "p50_ms": 63.338,
+   "p90_ms": 70.315,
+   "p99_ms": 96.546
+  }
+ },
+ "samples_per_measurement": 200,
+ "schema": "cain42.sovereign.evo08.benchmark.v1",
+ "security_controls_in_every_end_to_end_sample": [
+  "MCPGate decision + single-use capability",
+  "SO_PEERCRED on both ends",
+  "request schema",
+  "registry lookup + implementation digest",
+  "CAIN JIT policy + Ed25519 signature",
+  "TALOS kernel chain (34 checks) + Ed25519 verification",
+  "durable ledger consume (SQLite synchronous=FULL)",
+  "execution intent record",
+  "namespaces + Landlock + seccomp + capability drop, measured before the request is handed over",
+  "outcome record in the hash-chained audit log"
+ ],
+ "warmup": 10
+}

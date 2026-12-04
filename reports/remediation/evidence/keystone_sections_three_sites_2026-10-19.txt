@@ -1,0 +1,47 @@
+Headless Chromium, 2026-10-19 ~21:30Z. Real homepages through a pass-through proxy that keeps each site's CSP; clawx.click loaded under its own hostname (host-resolver mapped to the proxy). Per section: scroll into view, click the first run/scan/check button, wait 7 s.
+== cainstudio.online
+  keystone             button='A signature check that never' live=True 
+  mcpgate-keystone     button='A well-formed tool (the scan' live=True 
+  vericoding-keystone  button='Step 1 · Check the contract ' live=True 
+  codeguard-keystone   button='Check live' live=True 
+  keystone-ci          button='Verify signature' live=True 
+  broker-keystone      button='(no button)' live=True 
+  approval-keystone    button='Start over' live=True 
+  governor-keystone    button='Normal work' live=True note: t the agent’s budget and every budget above it (workflow, tenant). It also enforces a spend-rate limit at each
+  recorder-keystone    button='Record a new run' live=True 
+  page errors / CSP: []
+== mcpgate.online
+  keystone             button='A signature check that never' live=True 
+  mcpgate-keystone     button='A well-formed tool (the scan' live=True 
+  vericoding-keystone  button='Step 1 · Check the contract ' live=True 
+  codeguard-keystone   button='Check live' live=True 
+  keystone-ci          button='Verify signature' live=True 
+  broker-keystone      button='(no button)' live=True 
+  approval-keystone    button='Start over' live=True 
+  governor-keystone    button='Normal work' live=True note: t the agent’s budget and every budget above it (workflow, tenant). It also enforces a spend-rate limit at each
+  recorder-keystone    button='Record a new run' live=True 
+  page errors / CSP: []
+== clawx.click
+  keystone             button='A signature check that never' live=True 
+  mcpgate-keystone     button='Step 1 · Scan the tool defin' live=True note: g the ledger… Refresh Verify the entire ledger The console could not read the ledger right now. Findings by sc
+  vericoding-keystone  button='Step 1 · Check the contract ' live=True note: g the ledger… Refresh Verify the entire ledger The console could not read the ledger right now. Functions prov
+  codeguard-keystone   button='Check live' live=True 
+  keystone-ci          button='Verify signature' live=True 
+  broker-keystone      button='(no button)' live=True 
+  approval-keystone    button='Start over' live=True 
+  governor-keystone    button='Normal work' live=True note: t the agent’s budget and every budget above it (workflow, tenant). It also enforces a spend-rate limit at each
+  recorder-keystone    button='Record a new run' live=True 
+  page errors / CSP: ["CSP style-src-elem inline @mcpgate-keystone-demo.js","CSP style-src-elem inline @vericoding-keystone-demo.js","CSP style-src-elem inline @cain42-live.js"]
+Notes: GOVERNOR 'note' is its own description text (contains 'fail'), not an error. On clawx, MCPGate KEYSTONE and VeriCoding KEYSTONE consoles need the /api/v1 mount in platform-gateway/main.py (committed, needs the owner's gateway deploy). The two style-src-elem notices are the inline <style> those two scripts inject; clawx gets the same CSS from keystone-sections.css. The cain42-live.js notice predates this change.
+
+== clawx.click after deploy/20261019T221218Z (~22:15Z), same method
+  keystone             button='A signature check that never' live=True
+  mcpgate-keystone     button='A well-formed tool (the scan' live=True
+  vericoding-keystone  button='Step 1 · Check the contract ' live=True
+  codeguard-keystone   button='Check live' live=True
+  keystone-ci          button='Verify signature' live=True
+  broker-keystone      button='(no button)' live=True
+  approval-keystone    button='Start over' live=True
+  governor-keystone    button='Normal work' live=True
+  recorder-keystone    button='Record a new run' live=True
+  /api/v1/mcpgate-keystone/* and /api/v1/vericoding-keystone/* answer 200 on both instances (8088, 8098) and through clawx.click.

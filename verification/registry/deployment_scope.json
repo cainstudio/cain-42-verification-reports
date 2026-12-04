@@ -1,0 +1,34 @@
+{
+  "conclusion": "NO_EXPOSURE_EVIDENCE_FOUND",
+  "definitions": {
+    "DEPLOYMENT_EXPOSURE_CONFIRMED": "evidence it ran in production",
+    "DEPLOYMENT_EXPOSURE_POSSIBLE": "indirect evidence of exposure",
+    "DEPLOYMENT_SCOPE_UNRESOLVED": "cannot determine from available evidence",
+    "NO_EXPOSURE_EVIDENCE_FOUND": "no local evidence links it to a deployment",
+    "VULNERABLE_ARTIFACT_CONFIRMED": "a built/deployed artifact containing it was found",
+    "VULNERABLE_SOURCE_CONFIRMED": "the pre-fix source exists in the repo"
+  },
+  "evidence_needed_from_operator": [
+    "cluster/gateway image build file lists",
+    "the deployed image layers or SBOM",
+    "whether any CLI/benchmark process ran in production"
+  ],
+  "generated_at_utc": "2026-10-09T18:25:02Z",
+  "live_path_imports": {
+    "cluster_node": {
+      "imports_action_proof": false,
+      "imports_verify_e13": false
+    },
+    "gateway_main": {
+      "imports_action_proof": false,
+      "imports_verify_e13": false
+    },
+    "pbft_engine": {
+      "imports_action_proof": false,
+      "imports_verify_e13": false
+    }
+  },
+  "question": "could the vulnerable verifier/action-proof have been in a deployed artifact?",
+  "reasoning": "The E13 verifier is an offline tool; the action-proof is imported by CLI/benchmark modules, not by main.py, the cluster node, or the PBFT engine. No deployment manifest links a built artifact to these modules. Absence of evidence is not proof of absence.",
+  "schema": "cain42.verification.deployment_scope.v1"
+}

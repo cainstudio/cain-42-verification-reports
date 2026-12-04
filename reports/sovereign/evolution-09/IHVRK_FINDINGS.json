@@ -1,0 +1,84 @@
+{
+ "findings": [
+  {
+   "deployed": false,
+   "evidence": "E9-G-011, mutant J01",
+   "id": "F9-01",
+   "severity": "HIGH",
+   "status": "FIXED_IN_SOURCE",
+   "title": "CainJitDecisionEngine(rules=[]) silently loaded the permissive built-in rule set (shell, Python, writes under the repository)"
+  },
+  {
+   "deployed": false,
+   "evidence": "E9-T-001..006, mutants P01 L01-L03",
+   "id": "F9-02",
+   "severity": "MEDIUM",
+   "status": "FIXED_IN_SOURCE",
+   "title": "Authorised file writes overwrote content changed after the decision (no content precondition)"
+  },
+  {
+   "deployed": false,
+   "evidence": "E9-O-001..004; default executor still 'local'",
+   "id": "F9-03",
+   "severity": "MEDIUM",
+   "status": "MITIGATED_OPT_IN",
+   "title": "OpenShell executes commands in the gateway's own process tree (route R12)"
+  },
+  {
+   "deployed": false,
+   "evidence": "docker ps (container 19 h old) vs commit 11bfcf67",
+   "id": "F9-04",
+   "severity": "HIGH",
+   "status": "OPEN_PRODUCTION",
+   "title": "Live sparselogic-compiler container predates the synthesis withdrawal (R11): synthesis still runs in production behind the API key"
+  },
+  {
+   "evidence": "E9-G-*, route R23",
+   "id": "F9-05",
+   "severity": "MEDIUM",
+   "status": "OPEN",
+   "title": "No governed path existed for policy change; one now exists as a library but the gate has no loader"
+  },
+  {
+   "evidence": "pip_audit_gate_deps.json",
+   "id": "F9-06",
+   "severity": "LOW",
+   "status": "OPEN",
+   "title": "cryptography 46.0.5 (distribution package) has published advisories; the Ed25519 path appears unaffected; patch status unconfirmed"
+  },
+  {
+   "evidence": "pip_audit_gate_deps.json",
+   "id": "F9-07",
+   "severity": "LOW",
+   "status": "OPEN",
+   "title": "pytest 9.0.2 /tmp/pytest-of-* advisory on a shared host"
+  },
+  {
+   "evidence": "scripts/sovereign/mutation_e9.py; the 3 affected mutants were re-run and killed by named tests",
+   "id": "F9-08",
+   "severity": "INFO",
+   "status": "FIXED",
+   "title": "Mutation harness could record a plugin crash as KILLED; now HARNESS_ERROR"
+  },
+  {
+   "evidence": "commit cb2b0456",
+   "id": "F9-09",
+   "severity": "INFO",
+   "status": "FIXED",
+   "title": "Clean-room network probe read /sys/class/net (host view); now /proc/net/dev"
+  },
+  {
+   "evidence": "dmesg",
+   "id": "F9-10",
+   "severity": "INFO",
+   "status": "OBSERVED",
+   "title": "Global OOM at 2026-10-12T20:58Z killed a cron python3 job (5.9 GB RSS, not from this evolution) while this evolution's first mutation run was active; gateways stayed active"
+  }
+ ],
+ "not_findings": [
+  "R15 load_version was already hardened against option-shaped refs and has no HTTP caller (E9-S-001)",
+  "E8 bundle: manifest 28 files vs tarball 29 entries is explained by the manifest itself"
+ ],
+ "schema": "cain42.sovereign.evo09.findings.v1",
+ "source_commit": "cb2b0456"
+}

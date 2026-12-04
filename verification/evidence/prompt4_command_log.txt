@@ -1,0 +1,88 @@
+# Prompt 4 command log
+# 2026-10-09T18:44:41Z commit 9188cfd684c42a0f219fb46129a96d9034f8e4a6
+
+$ git rev-parse HEAD
+exit=0
+9188cfd684c42a0f219fb46129a96d9034f8e4a6
+
+
+$ /usr/bin/python3 -m pytest verification/tests -q
+exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 55 items
+
+verification/tests/test_byzantine_faults.py .....                        [  9%]
+verification/tests/test_e2e_bypass.py .......                            [ 21%]
+verification/tests/test_e2e_enforcement.py ..........                    [ 40%]
+verification/tests/test_security_invariants.py ..........                [ 58%]
+verification/tests/test_signature_regression.py ...............          [ 85%]
+verification/tests/test_verification_infra.py ........                   [100%]
+
+============================== 55 passed in 0.94s ==============================
+
+
+$ /usr/bin/python3 verification/scripts/mutation_test.py
+exit=0
+{
+  "attempted": 9,
+  "killed": 9,
+  "survived": 0,
+  "unevaluated": 0
+}
+  E1_remove_genesis_threshold_validation: KILLED
+  E3_remove_events_list_check: KILLED
+  E2_quorum_check_always_true: KILLED
+  A1_neuter_signature_stage: KILLED
+  A2_neuter_quorum_count_check: KILLED
+  A3_neuter_decision_check: KILLED
+  A4_neuter_digest_tamper_check: KILLED
+  A5_neuter_revocation_check: KILLED
+  E4_ed_ok_always_true: KILLED
+
+
+$ /usr/bin/python3 verification/scripts/benchmark_components.py
+exit=0
+{
+  "action_proof_issue": {
+    "n": 500,
+    "p50_ms": 0.2758,
+    "p95_ms": 0.4798,
+    "p99_ms": 0.6318,
+    "mean_ms": 0.3068,
+    "min_ms": 0.2538,
+    "max_ms": 0.7167
+  },
+  "action_proof_verify_valid": {
+    "n": 2000,
+    "p50_ms": 0.0013,
+    "p95_ms": 0.0014,
+    "p99_ms": 0.0038,
+    "mean_ms": 0.0018,
+    "min_ms": 0.0012,
+    "max_ms": 0.8582
+  },
+  "qc_ok_reject_path": {
+    "n": 2000,
+    "p50_ms": 0.0012,
+    "p95_ms": 0.002,
+    "p99_ms": 0.0022,
+    "mean_ms": 0.0013,
+    "min_ms": 0.0011,
+    "max_ms": 0.024
+  },
+  "mock_e2e_end_to_end": {
+    "n": 500,
+    "p50_ms": 1.4182,
+    "p95_ms": 2.6671,
+    "p99_ms": 4.3193,
+    "mean_ms": 1.5897,
+    "min_ms": 1.1426,
+    "max_ms": 5.1405
+  }
+}
+

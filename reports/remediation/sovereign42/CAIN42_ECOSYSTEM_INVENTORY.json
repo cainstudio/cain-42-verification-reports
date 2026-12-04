@@ -1,0 +1,2044 @@
+{
+ "schema": "cain42.sovereign42.inventory.v1",
+ "generated_utc": "2026-10-19T09:30:31Z",
+ "source_commit": "90153a4b1a4f5047449035192de9486566741ea5",
+ "catalog": "clawx-site/top100-products.json",
+ "catalog_count": 106,
+ "rule": "a status from the brief's vocabulary by a fixed rule:\n\n  no source                          -> NOT_IMPLEMENTED\n  source, no tests                   -> PROTOTYPE\n  source + tests, not wired          -> REFERENCE_IMPLEMENTATION\n  source + tests + wired             -> IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+ "status_counts": {
+  "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED": 45,
+  "REFERENCE_IMPLEMENTATION": 34,
+  "PROTOTYPE": 27
+ },
+ "products": [
+  {
+   "id": "CAIN42-TOP-001",
+   "rank": 1,
+   "slug": "p1",
+   "name": "Meta-Verification Engine (Trust Kernel 3.0)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_meta_verification.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_trust_kernel_3.py",
+    "tests/test_meta_verification_engine.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_meta_verification.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-002",
+   "rank": 2,
+   "slug": "p2",
+   "name": "Conformance Protocol 4.0",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_conformance_protocol_v4.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_conformance_v4.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_conformance_protocol_v4.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-003",
+   "rank": 3,
+   "slug": "p3",
+   "name": "Conformance Protocol & Specification (Trust Kernel 3.0)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_conformance_protocol.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_trust_kernel_3.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-004",
+   "rank": 4,
+   "slug": "p4",
+   "name": "Trust Fabric - Epistemic Byzantine Swarm Defense & OWASP ASI Invariant Engine (Pillar 3)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/cain_epistemic_swarm_defense.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [
+    "cain/cain_epistemic_swarm_defense.py"
+   ],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-005",
+   "rank": 5,
+   "slug": "p5",
+   "name": "Multidimensional Trust Vector Engine (Trust Kernel 3.0)",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_trust_vector.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_authorized_malicious_action.py",
+    "tests/test_cain_trust_kernel_3.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_trust_vector.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-006",
+   "rank": 6,
+   "slug": "p6",
+   "name": "Trust Runtime Kernel (AI Infrastructure Validated Trust Runtime Substrate)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_trust_kernel.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain14_live_validators.py",
+    "tests/test_cain42_agent_trust_passport.py",
+    "tests/test_cain42_capability_chain.py",
+    "tests/test_cain42_ip_batch3_hardening.py",
+    "tests/test_cain_action_certificate_42.py",
+    "tests/test_cain_crypto_assurance.py",
+    "tests/test_cain_kernel_self_defense.py",
+    "tests/test_cain_trust_kernel.py",
+    "tests/test_cain_trust_kernel_3.py",
+    "tests/test_cain_trust_kernel_adversarial.py",
+    "tests/test_identity_trust_decay.py",
+    "tests/test_ip_hardening_batch3.py",
+    "tests/test_ip_hardening_batch3_kernel.py",
+    "tests/test_ip_hardening_batch4.py",
+    "tests/test_ip_hardening_batch5.py",
+    "tests/test_ip_hardening_batch7.py",
+    "tests/test_ip_hardening_batch8.py",
+    "tests/test_k1_capability_ttl_wording.py",
+    "tests/test_mcp_proxy_capability_forgery.py",
+    "tests/test_mcp_proxy_model_continuity.py",
+    "tests/test_mcp_proxy_parameter_binding.py",
+    "tests/test_mcp_proxy_self_issued_capability.py",
+    "tests/test_sovereign_e1_mcpgate_capability_boundary.py",
+    "tests/test_sovereign_e2_token_precedence_side_effects.py",
+    "tests/test_trifecta_integration.py",
+    "tests/test_trust_kernel_invariant_honesty.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_trust_kernel.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-007",
+   "rank": 7,
+   "slug": "p7",
+   "name": "Evolution 28: Portable Machine Agency & Execution Identity Fabric",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/identity_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e28_identity.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-008",
+   "rank": 8,
+   "slug": "p8",
+   "name": "Independent Verifier (Trust Kernel 3.0)",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_independent_verifier.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_trust_kernel_3.py",
+    "tests/test_independent_verifier_hardening.py",
+    "tests/test_ip_hardening_batch3_kernel.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_independent_verifier.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-009",
+   "rank": 9,
+   "slug": "p9",
+   "name": "E38 race integration: REAL concurrent threads, checked by a linearization oracle over the",
+   "domain": "AGENT_ECONOMY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govmission/races.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e38_mission.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-010",
+   "rank": 10,
+   "slug": "p10",
+   "name": "governance compiler (IP Evolution 8, 2026-10-04)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_governance_compiler.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_governance_assurance.py",
+    "tests/test_governance_assurance_api.py",
+    "tests/test_governance_assurance_cleanroom.py",
+    "tests/test_governance_compiler.py",
+    "tests/test_governance_package_runtime.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_governance_compiler.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-011",
+   "rank": 11,
+   "slug": "p11",
+   "name": "Canonical 16-Stage Trust Pipeline Specification & Manifest Schema",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_canonical_pipeline.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_canonical_16_stage_pipeline.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_canonical_pipeline.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-012",
+   "rank": 12,
+   "slug": "p12",
+   "name": "Evolution 6 -- Byzantine agentic control plane (bounded, evidence-first)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_agentic.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_agentic.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-013",
+   "rank": 13,
+   "slug": "p13",
+   "name": "PBFT Evolution 5 -- proof-carrying authorization enforced at MCPGate",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_pbft_enforcement.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_agentic.py",
+    "tests/test_cain42_pbft_evolution5.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-014",
+   "rank": 14,
+   "slug": "p14",
+   "name": "Governance Contract Fabric (IP Evolution 1, 2026-10-04) -- one signed, versioned contract",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_governance_contract.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_attestation_runtime.py",
+    "tests/test_contract_assurance.py",
+    "tests/test_contract_evolution2.py",
+    "tests/test_contract_forecast.py",
+    "tests/test_contracts_api.py",
+    "tests/test_governance_assurance.py",
+    "tests/test_governance_assurance_cleanroom.py",
+    "tests/test_governance_attestation.py",
+    "tests/test_governance_compiler.py",
+    "tests/test_governance_contract.py",
+    "tests/test_governance_contract_cleanroom.py",
+    "tests/test_governance_differential.py",
+    "tests/test_governance_learning.py",
+    "tests/test_governance_package_runtime.py",
+    "tests/test_governance_packages_api.py",
+    "tests/test_governance_research.py",
+    "tests/test_sdk_contracts.py",
+    "tests/test_store_integrity.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_governance_contract.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-015",
+   "rank": 15,
+   "slug": "p15",
+   "name": "Evolution 25: Universal Machine Agency Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/agency_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e25_agency.py",
+    "tests/test_cain42_e26_trust_fabric.py",
+    "tests/test_cain42_e27_control_plane.py",
+    "tests/test_cain42_e28_identity.py",
+    "tests/test_cain42_e29_transactions.py",
+    "tests/test_cain42_e30_autonomy.py",
+    "tests/test_cain42_e31_proof_of_governance.py",
+    "tests/test_cain42_e32_learning.py",
+    "tests/test_cain42_e33_operating_fabric.py",
+    "tests/test_cain42_e34_proof_carrying_agency.py",
+    "tests/test_cain42_e35_governance_intelligence.py",
+    "tests/test_cain42_e36_machine_agency_exchange.py",
+    "tests/test_cain42_e37_execution_mesh.py",
+    "tests/test_cain42_e38_proof_interchange.py",
+    "tests/test_cain42_e39_agent_factory.py",
+    "tests/test_cain42_e40_enterprise_intelligence.py",
+    "tests/test_cain42_e41_machine_agency_exchange.py",
+    "tests/test_cain42_e42_supreme_platform.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-016",
+   "rank": 16,
+   "slug": "p16",
+   "name": "Evolution 25: Universal Machine Agency Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/agency_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e25_agency.py",
+    "tests/test_cain42_e26_trust_fabric.py",
+    "tests/test_cain42_e27_control_plane.py",
+    "tests/test_cain42_e28_identity.py",
+    "tests/test_cain42_e29_transactions.py",
+    "tests/test_cain42_e30_autonomy.py",
+    "tests/test_cain42_e31_proof_of_governance.py",
+    "tests/test_cain42_e32_learning.py",
+    "tests/test_cain42_e33_operating_fabric.py",
+    "tests/test_cain42_e34_proof_carrying_agency.py",
+    "tests/test_cain42_e35_governance_intelligence.py",
+    "tests/test_cain42_e36_machine_agency_exchange.py",
+    "tests/test_cain42_e37_execution_mesh.py",
+    "tests/test_cain42_e38_proof_interchange.py",
+    "tests/test_cain42_e39_agent_factory.py",
+    "tests/test_cain42_e40_enterprise_intelligence.py",
+    "tests/test_cain42_e41_machine_agency_exchange.py",
+    "tests/test_cain42_e42_supreme_platform.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-017",
+   "rank": 17,
+   "slug": "p17",
+   "name": "Evolution 19: Governed Autonomy Operating Fabric (the autonomous-system state layer)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/autonomy_state.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e19_governed_autonomy.py",
+    "tests/test_cain42_e23_meta_fabric.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-018",
+   "rank": 18,
+   "slug": "p18",
+   "name": "Evolution 9: Universal Agent Passport, Provenance & Capability Supply-Chain Fabric",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/passport.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e10_adversarial.py",
+    "tests/test_cain42_e10_collective.py",
+    "tests/test_cain42_e10_end_to_end.py",
+    "tests/test_cain42_e11_adversarial.py",
+    "tests/test_cain42_e11_intent.py",
+    "tests/test_cain42_e9_end_to_end.py",
+    "tests/test_cain42_e9_passport.py",
+    "tests/test_cain42_e9_provenance.py"
+   ],
+   "wired_from": [
+    "cain45/l5/passport.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-019",
+   "rank": 19,
+   "slug": "p19",
+   "name": "Evolution 37: the Autonomous Execution Mesh -- core primitives",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/execution_mesh.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e37_execution_mesh.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-020",
+   "rank": 20,
+   "slug": "p20",
+   "name": "governance data plane: quorum-committed authorization snapshots",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/governance_snapshot.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_bft_ip.py",
+    "tests/test_governance_snapshot.py",
+    "tests/test_governance_snapshot_gateway.py"
+   ],
+   "wired_from": [
+    "platform-gateway/governance_snapshot.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-021",
+   "rank": 21,
+   "slug": "p21",
+   "name": "CAIN-45 Agent Hypervisor: the authority boundary between an agent's intent and a real side",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/hypervisor.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e14_end_to_end.py",
+    "tests/test_cain42_e7_e8_wiring.py",
+    "tests/test_cain42_e9_authority_non_fabrication.py",
+    "tests/test_cain42_e9_security_invariants.py",
+    "tests/test_cain42_evolution3_byzantine.py",
+    "tests/test_cain42_evolution3_invariants.py",
+    "tests/test_cain42_l5_wiring.py",
+    "tests/test_cain45_authority_gaps.py",
+    "tests/test_cain45_budget_policy.py",
+    "tests/test_cain45_escape.py",
+    "tests/test_cain45_fail_closed.py",
+    "tests/test_cain45_governance.py",
+    "tests/test_cain45_hypervisor.py",
+    "tests/test_cain45_lease_conditions.py",
+    "tests/test_cain45_world_model.py"
+   ],
+   "wired_from": [
+    "cain45/hypervisor.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-022",
+   "rank": 22,
+   "slug": "p22",
+   "name": "E13 BPF governance state + Byzantine policy distribution",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govbpf/state.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [
+    "cain/govbpf/state.py"
+   ],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-023",
+   "rank": 23,
+   "slug": "p23",
+   "name": "Quorum-attested contract state (IP Evolution 2, 2026-10-04)",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_contract_quorum.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_contract_evolution2.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_contract_quorum.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-024",
+   "rank": 24,
+   "slug": "p24",
+   "name": "Evolution 12, Phase 1 \u2014 canonical Trust Network State: deterministic state root + replay",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govnetwork/state.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-025",
+   "rank": 25,
+   "slug": "p25",
+   "name": "supply-chain governance for agent artifacts",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/cain_artifact_attestation.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-026",
+   "rank": 26,
+   "slug": "p26",
+   "name": "Evolution 12 Machine-Checkable Formal Trust Invariants (T1 - T15)",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/trustnet/invariants.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-027",
+   "rank": 27,
+   "slug": "p27",
+   "name": "Evolution 12 Machine-Checkable Formal Trust Invariants (T1 - T15)",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/trustnet/invariants.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-028",
+   "rank": 28,
+   "slug": "p28",
+   "name": "Evolution 11 proof primitives",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govproof/primitives.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-029",
+   "rank": 29,
+   "slug": "p29",
+   "name": "33.4 / 34.0 \u2014 Hardened Byzantine Fault Tolerant (PBFT) Consensus Engine",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_pbft_engine_33.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_bft_hardening.py",
+    "tests/test_cain42_byzantine_boundary.py",
+    "tests/test_cain42_byzantine_certificates.py",
+    "tests/test_cain42_byzantine_checkpoints.py",
+    "tests/test_cain42_byzantine_evidence.py",
+    "tests/test_cain42_byzantine_evidence_verifier.py",
+    "tests/test_cain42_byzantine_framing.py",
+    "tests/test_cain42_byzantine_propagation.py",
+    "tests/test_cain42_byzantine_rejoin.py",
+    "tests/test_cain42_pbft_peer_transport.py",
+    "tests/test_ironclad_phase2_persistence_recovery.py",
+    "tests/test_pbft_pacemaker_progress_backoff.py",
+    "tests/test_pbft_wal_write_failure.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_pbft_engine_33.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-030",
+   "rank": 30,
+   "slug": "p30",
+   "name": "Evolution 26: Universal Machine Agency Trust Fabric",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/trust_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e26_trust_fabric.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-031",
+   "rank": 31,
+   "slug": "p31",
+   "name": "CAG-L5 System Governance (Prompt 4): governing the whole autonomous system, not one agent",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/system_governance.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cag_l5_hosted_governor.py",
+    "tests/test_cain42_hosted_evolution.py",
+    "tests/test_cain42_l5_system_governance.py"
+   ],
+   "wired_from": [
+    "cain45/l5/system_governance.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-032",
+   "rank": 32,
+   "slug": "p32",
+   "name": "Evolution 34: Proof-Carrying Machine Agency Fabric",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/proof_agency.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e34_proof_carrying_agency.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-033",
+   "rank": 33,
+   "slug": "p33",
+   "name": "Evolution 38: portable proof-carrying machine agency -- core proof model",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/proof_interchange.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e38_proof_interchange.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-034",
+   "rank": 34,
+   "slug": "p34",
+   "name": "PBFT Evolution 4 -- DAG-assisted dissemination, data availability and causal evidence (Nar",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_pbft_dag.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_pbft_evolution4_dag.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_pbft_dag.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-035",
+   "rank": 35,
+   "slug": "p35",
+   "name": "`cain pbft` -- operator tool for the CAIN-42 PBFT engine",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "scripts/cain42_bft/pbft_tool.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-036",
+   "rank": 36,
+   "slug": "p36",
+   "name": "Trust Kernel Primitive API (Trust Kernel 3.0)",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_trust_kernel_api.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_mass_production.py",
+    "tests/test_cain_trust_kernel_3.py",
+    "tests/test_meta_verification_engine.py",
+    "tests/test_trust_kernel_invariant_honesty.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_trust_kernel_api.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-037",
+   "rank": 37,
+   "slug": "p37",
+   "name": "Epoch 14: Autonomous Trust Fabric OS Kernel Substrate",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "quarantine/epoch14_concurrent_session_unverified/platform-gateway/cain_trust_os_kernel_14.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": [
+    "SOURCE_IN_QUARANTINE"
+   ]
+  },
+  {
+   "id": "CAIN42-TOP-038",
+   "rank": 38,
+   "slug": "p38",
+   "name": "Epoch 14: Autonomous Trust Fabric OS Kernel Substrate",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "quarantine/epoch14_concurrent_session_unverified/platform-gateway/cain_trust_os_kernel_14.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": [
+    "SOURCE_IN_QUARANTINE"
+   ]
+  },
+  {
+   "id": "CAIN42-TOP-039",
+   "rank": 39,
+   "slug": "p39",
+   "name": "/fabric/contracts/* -- tenant-scoped API for the Governance Contract Fabric (IP Evolution",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/routers/contracts.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_contracts_api.py",
+    "tests/test_governance_packages_api.py"
+   ],
+   "wired_from": [
+    "platform-gateway/routers/contracts.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-040",
+   "rank": 40,
+   "slug": "p40",
+   "name": "/fabric/contracts/* -- tenant-scoped API for the Governance Contract Fabric (IP Evolution",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/routers/contracts.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_contracts_api.py",
+    "tests/test_governance_packages_api.py"
+   ],
+   "wired_from": [
+    "platform-gateway/routers/contracts.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-041",
+   "rank": 41,
+   "slug": "p41",
+   "name": "Trust Fabric - Actuarial Cyber Insurance Underwriting & Statutory Notary (Pillar 4)",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/cain_actuarial_notary.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [
+    "cain/cain_actuarial_notary.py"
+   ],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-042",
+   "rank": 42,
+   "slug": "p42",
+   "name": "E39 world-bound authorization (WBA), physical action governance, the reality dependency gr",
+   "domain": "PHYSICAL_AI_AND_WORLD_MODELS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govreality/authorize.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_e39_world_bound_authorization.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-043",
+   "rank": 43,
+   "slug": "p43",
+   "name": "E36 Byzantine Autonomous Collective Coordination -- core",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govcollective/core.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e36_collective.py"
+   ],
+   "wired_from": [
+    "cain/govcollective/core.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-044",
+   "rank": 44,
+   "slug": "p44",
+   "name": "E13 -- CLEAN-ROOM BPF GOVERNANCE ARTIFACT VERIFIER. ZERO CAIN imports: standard library +",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "verification/govbpf/verify_e13.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-045",
+   "rank": 45,
+   "slug": "p45",
+   "name": "E20 canonical governed autonomous state (STAGE 1)",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/e20/state/governed_state.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-046",
+   "rank": 46,
+   "slug": "p46",
+   "name": "Evolution 12 formal trust invariants T1..T15, executable",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govnetwork/invariants.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-047",
+   "rank": 47,
+   "slug": "p47",
+   "name": "Evolution 12 formal trust invariants T1..T15, executable",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govnetwork/invariants.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-048",
+   "rank": 48,
+   "slug": "p48",
+   "name": "E32 Global Trust Settlement core",
+   "domain": "GOVERNANCE_RUNTIME",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govtrustnet/core.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e32c_trustnet.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-049",
+   "rank": 49,
+   "slug": "p49",
+   "name": "Evolution 15: Spatial + Physical Autonomous Intelligence Fabric",
+   "domain": "PHYSICAL_AI_AND_WORLD_MODELS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/spatial_physical.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e15_adversarial.py",
+    "tests/test_cain42_e15_defect_closure.py",
+    "tests/test_cain42_e15_defects.py",
+    "tests/test_cain42_e15_end_to_end.py",
+    "tests/test_cain42_e15_spatial_physical.py",
+    "tests/test_cain42_e16_causal_world.py"
+   ],
+   "wired_from": [
+    "cain45/l5/spatial_physical.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-050",
+   "rank": 50,
+   "slug": "p50",
+   "name": "Evolution 14: Governed Capability, Skill & Tool Supply-Chain Fabric",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/capability.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e14_adversarial.py",
+    "tests/test_cain42_e14_capability.py",
+    "tests/test_cain42_e14_end_to_end.py"
+   ],
+   "wired_from": [
+    "cain45/l5/capability.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-051",
+   "rank": 51,
+   "slug": "p51",
+   "name": "Evolution 17: Governed Multi-Agent World Action Fabric",
+   "domain": "PHYSICAL_AI_AND_WORLD_MODELS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/collective_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e17_adversarial.py",
+    "tests/test_cain42_e17_boundary_enforcement.py",
+    "tests/test_cain42_e17_end_to_end.py",
+    "tests/test_cain42_e17_multi_agent.py"
+   ],
+   "wired_from": [
+    "cain45/l5/collective_fabric.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-052",
+   "rank": 52,
+   "slug": "p52",
+   "name": "Evolution 27: Agentic Internet Control Plane",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/control_plane.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e27_control_plane.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-053",
+   "rank": 53,
+   "slug": "p53",
+   "name": "Evolution 24: Governed Agentic Internet Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/net_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e24_net_fabric.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-054",
+   "rank": 54,
+   "slug": "p54",
+   "name": "Evolution 24: Governed Agentic Internet Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/net_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e24_net_fabric.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-055",
+   "rank": 55,
+   "slug": "p55",
+   "name": "Pillar 5: Trifecta Monopolization, NHI Lifecycle, Guarded Metering & Confidential Enclaves",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/cain_trifecta_monopoly.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_pillar5_trifecta_monopoly.py"
+   ],
+   "wired_from": [
+    "cain/cain_trifecta_monopoly.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-056",
+   "rank": 56,
+   "slug": "p56",
+   "name": "Continuous Governance Attestation (IP Evolution 10, 2026-10-04)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_governance_attestation.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_attestation_monitor.py",
+    "tests/test_attestation_runtime.py",
+    "tests/test_governance_assurance.py",
+    "tests/test_governance_assurance_cleanroom.py",
+    "tests/test_governance_attestation.py",
+    "tests/test_governance_attestation_cleanroom.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_governance_attestation.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-057",
+   "rank": 57,
+   "slug": "p57",
+   "name": "The deterministic Authority Ledger: the replicated state machine behind the Authority Cont",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/acp/ledger.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [
+    "cain/acp/ledger.py"
+   ],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-058",
+   "rank": 58,
+   "slug": "p58",
+   "name": "Trust Runtime Kernel \u2014 Zero-Trust Kernel Self-Defense Subsystem",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_kernel_self_defense.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_break_glass.py",
+    "tests/test_cain_kernel_self_defense.py",
+    "tests/test_cain_trust_kernel_3.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_kernel_self_defense.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-059",
+   "rank": 59,
+   "slug": "p59",
+   "name": "IP Evolution 12: governance conformance engine, result model, replay and differential (202",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_governance_conformance.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_external_trust.py",
+    "tests/test_governance_assurance.py",
+    "tests/test_governance_assurance_cleanroom.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_governance_conformance.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-060",
+   "rank": 60,
+   "slug": "p60",
+   "name": "Replicated governance state machine (control plane)",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govruntime/ledger.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [
+    "cain/govruntime/ledger.py"
+   ],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-061",
+   "rank": 61,
+   "slug": "p61",
+   "name": "Evolution 37: the execution mesh runtime -- the orchestrator that makes it one path",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/execution_mesh_runtime.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e37_execution_mesh.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-062",
+   "rank": 62,
+   "slug": "p62",
+   "name": "AGI Control Experiment -- the CAIN control boundary",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_agi_control_boundary.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_agi_control_boundary_hardening.py",
+    "tests/test_cain_siem_export.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_agi_control_boundary.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-063",
+   "rank": 63,
+   "slug": "p63",
+   "name": "AGI Control Experiment -- the CAIN control boundary",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_agi_control_boundary.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_agi_control_boundary_hardening.py",
+    "tests/test_cain_siem_export.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_agi_control_boundary.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-064",
+   "rank": 64,
+   "slug": "p64",
+   "name": "Compound Adversarial Simulator 2.0 (Trust Kernel 3.0)",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_adversarial_simulator_v2.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_trust_kernel_3.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_adversarial_simulator_v2.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-065",
+   "rank": 65,
+   "slug": "p65",
+   "name": "Compound Adversarial Simulator 2.0 (Trust Kernel 3.0)",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_adversarial_simulator_v2.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_trust_kernel_3.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_adversarial_simulator_v2.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-066",
+   "rank": 66,
+   "slug": "p66",
+   "name": "Cluster-of-clusters anchoring for independent CAIN-42 PBFT deployments",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain42_federation.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_federation.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-067",
+   "rank": 67,
+   "slug": "p67",
+   "name": "Epoch 8: Autonomous Trust Singularity & Continuous Proof Fabric",
+   "domain": "CRYPTOGRAPHIC_EVIDENCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_continuous_proof_42.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_epoch8_continuous.py",
+    "tests/test_cain42_fabric_gate_wiring.py",
+    "tests/test_cain42_shared_trust.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_continuous_proof_42.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-068",
+   "rank": 68,
+   "slug": "p68",
+   "name": "Epoch 13 (phases 1-4, 6, 43-44, 50, 52) built as measured, tested code: * EpistemicQuorumC",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "clawx/control_plane/epistemic.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-069",
+   "rank": 69,
+   "slug": "p69",
+   "name": "E31 Byzantine Governance Proof Fabric (BGPF) core",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govbgpf/core.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e31c_proof.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-070",
+   "rank": 70,
+   "slug": "p70",
+   "name": "Enforcement side of the fabric: authorization artifact, MCP boundary admission, scope lowe",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govfabric/boundary.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-071",
+   "rank": 71,
+   "slug": "p71",
+   "name": "24 phases 14-17: signed state roots, an edge verifier with explicit modes, and revocation",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "clawx/control_plane/mesh.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-072",
+   "rank": 72,
+   "slug": "p72",
+   "name": "24 phases 14-17: signed state roots, an edge verifier with explicit modes, and revocation",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "clawx/control_plane/mesh.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-073",
+   "rank": 73,
+   "slug": "p73",
+   "name": "Evolution 12 Byzantine Network Attack Lab",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/trustnet/attacks.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-074",
+   "rank": 74,
+   "slug": "p74",
+   "name": "Check, on your own machine, that a decision was really ordered by a CAIN quorum",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "sdk/python/src/cainstudio/verify.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-075",
+   "rank": 75,
+   "slug": "p75",
+   "name": "E37 Byzantine Autonomous Federation -- core primitives",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govfederation/core.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e37_federation.py",
+    "tests/test_cain42_e37_federation_stage.py"
+   ],
+   "wired_from": [
+    "cain/govfederation/core.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-076",
+   "rank": 76,
+   "slug": "p76",
+   "name": "adversarial soak on the LIVE multi-region cluster cain-mr-01",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "scripts/cain42_bft/multi_region_soak.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-077",
+   "rank": 77,
+   "slug": "p77",
+   "name": "Trust Provenance Graph (Trust Kernel 3.0)",
+   "domain": "EXECUTION_CONFINEMENT",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_trust_provenance.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain_trust_kernel_3.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_trust_provenance.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-078",
+   "rank": 78,
+   "slug": "p78",
+   "name": "Epoch 6 -- World-State Integrity & Postcondition Reconciliation",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_world_state_42.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_trust_state_machine.py",
+    "tests/test_cain42_world_state.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-079",
+   "rank": 79,
+   "slug": "p79",
+   "name": "Evolution 7: predictive consequence governance (restriction-only)",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/consequence_governance.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e14_capability.py",
+    "tests/test_cain42_e7_e8_end_to_end.py",
+    "tests/test_cain42_e7_world_state.py",
+    "tests/test_cain42_e9_end_to_end.py"
+   ],
+   "wired_from": [
+    "cain45/l5/consequence_governance.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-080",
+   "rank": 80,
+   "slug": "p80",
+   "name": "Evolution 7: predictive consequence governance (restriction-only)",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/consequence_governance.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e14_capability.py",
+    "tests/test_cain42_e7_e8_end_to_end.py",
+    "tests/test_cain42_e7_world_state.py",
+    "tests/test_cain42_e9_end_to_end.py"
+   ],
+   "wired_from": [
+    "cain45/l5/consequence_governance.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-081",
+   "rank": 81,
+   "slug": "p81",
+   "name": "agent identity interop \u2014 SPIFFE-style workload identity, OAuth token exchange, delegation",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_agent_identity.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_agent_identity.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-082",
+   "rank": 82,
+   "slug": "p82",
+   "name": "agent identity interop \u2014 SPIFFE-style workload identity, OAuth token exchange, delegation",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_agent_identity.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_agent_identity.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-083",
+   "rank": 83,
+   "slug": "p83",
+   "name": "Epoch 6: Action Proof Object & Proof-Carrying Agency",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_action_proof_epoch6.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_epoch6_action_proof.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-084",
+   "rank": 84,
+   "slug": "p84",
+   "name": "E40 hierarchical governance fabric (materialized form, for populations that fit in memory)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/gov40/hierarchy.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e40_hier_governance.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-085",
+   "rank": 85,
+   "slug": "p85",
+   "name": "Formal Safety Invariants Checker",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_formal_invariants_42.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_formal_invariants.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-086",
+   "rank": 86,
+   "slug": "p86",
+   "name": "Formal Safety Invariants Checker",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_formal_invariants_42.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_formal_invariants.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-087",
+   "rank": 87,
+   "slug": "p87",
+   "name": "Machine-Readable Trust Constitution",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/cain_constitution_42.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_constitution.py",
+    "tests/test_cain42_identity_layer.py"
+   ],
+   "wired_from": [
+    "platform-gateway/cain_constitution_42.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-088",
+   "rank": 88,
+   "slug": "p88",
+   "name": "E38 CLEAN-ROOM MISSION VERIFIER (ZERO CAIN imports; stdlib + `cryptography` only)",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/frontend/proof/bundle/e38-byzantine-mission-integrity-2026-10-05/cleanroom/verify_e38.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-089",
+   "rank": 89,
+   "slug": "p89",
+   "name": "Standalone verifier for a CAIN-42 Evolution 4 DAG cluster evidence bundle",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "platform-gateway/frontend/proof/bundle/mcpgate-live-2026-09-27/verifiers/verify_dag_bundle.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-090",
+   "rank": 90,
+   "slug": "p90",
+   "name": "Evolution 03 \u2014 canonical Byzantine Governance State, state machine and state root",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/govkernel/state.py",
+   "source_exists": true,
+   "tests": [],
+   "wired_from": [],
+   "canonical_status": "PROTOTYPE",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-091",
+   "rank": 91,
+   "slug": "p91",
+   "name": "Evolution 20: Governed Agentic Civilization Fabric (machine-native institutions)",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/institution_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e20_institutions.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-092",
+   "rank": 92,
+   "slug": "p92",
+   "name": "Evolution 18: 4D Spatial Autonomy Fabric (predictive airspace + roadspace + agent-space go",
+   "domain": "PHYSICAL_AI_AND_WORLD_MODELS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/spatial_autonomy.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e18_adversarial.py",
+    "tests/test_cain42_e18_boundary_enforcement.py",
+    "tests/test_cain42_e18_end_to_end.py",
+    "tests/test_cain42_e18_spatial_autonomy.py"
+   ],
+   "wired_from": [
+    "cain45/l5/spatial_autonomy.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-093",
+   "rank": 93,
+   "slug": "p93",
+   "name": "Evolution 21: Governed Open-Ended Intelligence Fabric (machine discovery, scientific reaso",
+   "domain": "BYZANTINE_CONSENSUS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/discovery_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e21_discovery.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-094",
+   "rank": 94,
+   "slug": "p94",
+   "name": "Evolution 16: 4D Causal World Intelligence Fabric",
+   "domain": "PHYSICAL_AI_AND_WORLD_MODELS",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/causal_world.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e16_adversarial.py",
+    "tests/test_cain42_e16_causal_world.py",
+    "tests/test_cain42_e16_end_to_end.py"
+   ],
+   "wired_from": [
+    "cain45/l5/causal_world.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-095",
+   "rank": 95,
+   "slug": "p95",
+   "name": "Evolution 29: Governed Agentic Internet Transaction Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/transaction_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e29_transactions.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-096",
+   "rank": 96,
+   "slug": "p96",
+   "name": "Evolution 29: Governed Agentic Internet Transaction Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/transaction_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e29_transactions.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-097",
+   "rank": 97,
+   "slug": "p97",
+   "name": "Evolution 36: the Machine Agency Exchange Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/exchange_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e36_machine_agency_exchange.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-098",
+   "rank": 98,
+   "slug": "p98",
+   "name": "Evolution 36: the Machine Agency Exchange Fabric",
+   "domain": "AGENT_IDENTITY_AND_CAPABILITY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/exchange_fabric.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e36_machine_agency_exchange.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-099",
+   "rank": 99,
+   "slug": "p99",
+   "name": "Frontier 20 Common Runtime Substrate",
+   "domain": "GOVERNED_MEMORY",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain/frontier/runtime.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_anti_trust_laundering.py",
+    "tests/test_cain42_frontier_common_runtime.py",
+    "tests/test_frontier_admin.py",
+    "tests/test_frontier_api.py",
+    "tests/test_frontier_enforcement.py",
+    "tests/test_frontier_gate.py",
+    "tests/test_frontier_lab.py",
+    "tests/test_toolargs_stage_and_log_recovery.py"
+   ],
+   "wired_from": [
+    "cain/frontier/runtime.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-100",
+   "rank": 100,
+   "slug": "p100",
+   "name": "Evolution 31: Universal Proof-of-Governance Fabric",
+   "domain": "TOOL_AND_SUPPLY_CHAIN_GOVERNANCE",
+   "catalog_label": "candidate-pre-prior-art;tested",
+   "source": "cain45/l5/governance_proof.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_cain42_e31_proof_of_governance.py"
+   ],
+   "wired_from": [],
+   "canonical_status": "REFERENCE_IMPLEMENTATION",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-101",
+   "rank": 101,
+   "slug": "ks-openclaw",
+   "name": "\ud83e\udd9e OpenClaw KEYSTONE (ClawGuard)",
+   "domain": "KEYSTONE_PROOF",
+   "catalog_label": "live engine;tested",
+   "source": "keystone/openclaw.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_openclaw_keystone.py",
+    "tests/test_openclaw_keystone_routes.py"
+   ],
+   "wired_from": [
+    "keystone/openclaw.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-102",
+   "rank": 102,
+   "slug": "ks-swarm",
+   "name": "SWARM KEYSTONE",
+   "domain": "KEYSTONE_PROOF",
+   "catalog_label": "live engine;tested",
+   "source": "keystone/swarm.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_keystone_family_products.py",
+    "tests/test_swarm_keystone.py"
+   ],
+   "wired_from": [
+    "keystone/swarm.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-103",
+   "rank": 103,
+   "slug": "ks-vibeguard",
+   "name": "VIBEGUARD KEYSTONE",
+   "domain": "KEYSTONE_PROOF",
+   "catalog_label": "live engine;tested",
+   "source": "keystone/vibeguard.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_keystone_family_products.py",
+    "tests/test_vibeguard_keystone.py"
+   ],
+   "wired_from": [
+    "keystone/vibeguard.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-104",
+   "rank": 104,
+   "slug": "ks-memguard",
+   "name": "MEMGUARD KEYSTONE",
+   "domain": "KEYSTONE_PROOF",
+   "catalog_label": "live engine;tested",
+   "source": "keystone/memguard.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_keystone_family_products.py",
+    "tests/test_memguard_keystone.py"
+   ],
+   "wired_from": [
+    "keystone/memguard.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-105",
+   "rank": 105,
+   "slug": "ks-surfguard",
+   "name": "SURFGUARD KEYSTONE",
+   "domain": "KEYSTONE_PROOF",
+   "catalog_label": "live engine;tested",
+   "source": "keystone/surfguard.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_keystone_family_products.py",
+    "tests/test_surfguard_keystone.py"
+   ],
+   "wired_from": [
+    "keystone/surfguard.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  },
+  {
+   "id": "CAIN42-TOP-106",
+   "rank": 106,
+   "slug": "ks-actuary",
+   "name": "ACTUARY KEYSTONE",
+   "domain": "KEYSTONE_PROOF",
+   "catalog_label": "live engine;tested",
+   "source": "keystone/actuary.py",
+   "source_exists": true,
+   "tests": [
+    "tests/test_keystone_family_products.py"
+   ],
+   "wired_from": [
+    "keystone/actuary.py"
+   ],
+   "canonical_status": "IMPLEMENTED_NOT_INDEPENDENTLY_VERIFIED",
+   "independent_verification": "NONE",
+   "flags": []
+  }
+ ]
+}

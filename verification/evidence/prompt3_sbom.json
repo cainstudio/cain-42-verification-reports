@@ -1,0 +1,9 @@
+{
+  "generated_at_utc": "2026-10-09T18:25:02Z",
+  "note": "The verification kit itself uses only the Python standard library plus cryptography.",
+  "python": "3.14.4",
+  "schema": "cain42.prompt3.sbom.v1",
+  "third_party": [
+    "cryptography==46.0.5 (Ed25519 only)"
+  ]
+}

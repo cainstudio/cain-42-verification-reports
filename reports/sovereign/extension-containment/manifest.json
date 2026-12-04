@@ -1,0 +1,55 @@
+{
+  "schema": "cain42.sovereign.evo06.manifest.v1",
+  "run_id": "run-evo06-1791787132-d190f159",
+  "generated_at": "2026-10-12T06:38:52Z",
+  "files": {
+    "ARCHITECTURE.md": {
+      "sha256": "fbfc8bba7cafcb6cc4db93d80047e62d22bc4fa95964c573e7b2f0443d5538a4",
+      "size": 8613
+    },
+    "COMPATIBILITY_MATRIX.md": {
+      "sha256": "b5976e33649385fd00bc681b08e9710c1d1ca16bfea0b6134fd1648a10835a46",
+      "size": 3834
+    },
+    "DEPLOYMENT_AND_ROLLBACK.md": {
+      "sha256": "34675f534b6123b803632dc937bb6c8e8de0c1e7c06919043849d4ed3a1481dc",
+      "size": 3690
+    },
+    "EVIDENCE_MANIFEST.json": {
+      "sha256": "1ce7d615d6b49ca50a5eee2565d25fd17e0aacbd71d0d5df32193a5d232cba17",
+      "size": 5402
+    },
+    "RELEASE_REPORT.md": {
+      "sha256": "d0da4170ddba3bf87f41b6430034bde360155d2b1ce735b3409252d20d3d88e8",
+      "size": 8263
+    },
+    "RESIDUAL_RISK_REGISTER.md": {
+      "sha256": "ad4833a892ffc7587d4c371fd4692a09d9f4efd3ce4201fdde11c279193ac2d5",
+      "size": 3891
+    },
+    "THREAT_MODEL.md": {
+      "sha256": "5760c769b80ed60e8998dc47ae195497c895e74a4345ac0f0a0273059b008428",
+      "size": 8700
+    },
+    "cross_site_status.json": {
+      "sha256": "e6069a35582b08b92bd8a9bde13e4dd907b491056699c666d6448a156645fd49",
+      "size": 1316
+    },
+    "evidence_index.json": {
+      "sha256": "cdca8b9504377f405edab26bfa5607bc870e90c6f5493b2eaada971d86d287f5",
+      "size": 8930
+    },
+    "public_evidence_index.json": {
+      "sha256": "7df046771e4eae95bea735b7e9d3147d3875975612d2ff8ba9729816fe8c9243",
+      "size": 8877
+    },
+    "release_gate.json": {
+      "sha256": "e8eee51253d3570cb2800c35d7abf816c912e451b63d89c8566bf211e2bc9c88",
+      "size": 4013
+    },
+    "test_results.json": {
+      "sha256": "e197e1bbe02ec35eb77fcdf6fda3be6cda6fd8ce42ccff59486e925fe2b3aa93",
+      "size": 1591
+    }
+  }
+}

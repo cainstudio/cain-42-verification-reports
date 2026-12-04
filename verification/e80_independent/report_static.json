@@ -1,0 +1,35 @@
+{
+ "checks": [
+  {
+   "detail": "20 identities; bad_signature=[] bad_manifest=[]",
+   "id": "20_specialist_signatures_verify",
+   "ok": true,
+   "status": "PASS"
+  },
+  {
+   "detail": "20 distinct public keys for 20 specialists",
+   "id": "20_specialist_keys_unique",
+   "ok": true,
+   "status": "PASS"
+  },
+  {
+   "detail": "every manifest grants_authority=false and claimed_expertise_is_evidence=false",
+   "id": "20_no_specialist_holds_authority",
+   "ok": true,
+   "status": "PASS"
+  },
+  {
+   "detail": "20 unique declared domains",
+   "id": "20_twenty_domains_declared",
+   "ok": true,
+   "status": "PASS"
+  }
+ ],
+ "counts": {
+  "PASS": 4,
+  "total": 4
+ },
+ "mode": "static",
+ "schema": "cain2027.e80.independent_verification.static.v1",
+ "verdict": "STATIC_OK"
+}

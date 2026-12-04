@@ -1,0 +1,5 @@
+$ /usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-regression_evolution_02_04-052000987a95486cace119903ef488b7.xml tests/test_evolution_4_evidence_pipeline.py tests/test_evolution_3_mediated_launcher.py tests/test_sovereign_e3_landlock.py tests/test_sovereign_e3_resource_exhaustion.py tests/test_evolution_2_adversarial.py
+# exit_code=0 seconds=9.37
+
+....................................................................     [100%]
+68 passed in 8.29s

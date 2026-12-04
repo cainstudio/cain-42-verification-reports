@@ -1,0 +1,16 @@
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    return self.router.on_event(event_type)  # ty: ignore[deprecated]
+
+tests/test_mcpgate_keystone_routes.py::test_live_scan_flags_a_poisoned_sample
+  /root/cain-studio-platform/platform-gateway/main.py:5484: DeprecationWarning: 
+          on_event is deprecated, use lifespan event handlers instead.
+  
+          Read more about it in the
+          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+          
+    @app.on_event("shutdown")
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+================= 239 passed, 2 skipped, 7 warnings in 39.43s ==================
+36

@@ -1,0 +1,266 @@
+{
+ "bundle_version": "9.0.0",
+ "environment": {
+  "cpus": 6,
+  "euid": 0,
+  "kernel": "7.0.0-38-generic",
+  "machine": "x86_64",
+  "packages": {
+   "cryptography": "46.0.5",
+   "mcp": "2.2.0",
+   "pytest": "9.0.2",
+   "z3": "5.1.0"
+  },
+  "python": "3.14.4",
+  "sqlite": "3.46.1"
+ },
+ "evolution": 9,
+ "file_count": 48,
+ "files": {
+  "EVOLUTION_9_ADVERSARIAL_RESULTS.json": {
+   "bytes": 19963,
+   "sha256": "d0956d7dd502ea906602f8ddcbbe2a91ea0f3cd54d0e775d3aaacb06558e0555"
+  },
+  "EVOLUTION_9_BASELINE_REPORT.md": {
+   "bytes": 4444,
+   "sha256": "c5dd87da67cc0bfc31abb67f0de3062f37acf403173c32965f8bc745ec7b40cf"
+  },
+  "EVOLUTION_9_BENCHMARKS.json": {
+   "bytes": 2953,
+   "sha256": "abab486b37c0b772f751387ce7a910bebb05c2c848a2ea6d8bc126fd2f06dab9"
+  },
+  "EVOLUTION_9_CHANGE_LEDGER.md": {
+   "bytes": 3788,
+   "sha256": "1cbb83a6a43ca75f7555a90af6d657232d42006f8c2361247f2da49f0bdee78f"
+  },
+  "EVOLUTION_9_DISTRIBUTED_CONSISTENCY.md": {
+   "bytes": 3763,
+   "sha256": "b10e5d2e5c185f878e24b07c012c3248a87e5819792ca8eea195661ab925a882"
+  },
+  "EVOLUTION_9_ENFORCEMENT_PARITY.md": {
+   "bytes": 4626,
+   "sha256": "671a7eb83b8fe4717c5e572f6807d832e50ed53ea515e51e8eeccd8aeacb817c"
+  },
+  "EVOLUTION_9_EXECUTION_ROUTE_REGISTRY.json": {
+   "bytes": 44598,
+   "sha256": "f2e1c12d80d9b90512b01a71cf15844d8d9ca37395de9ffe6bd6d8c8c00255b7"
+  },
+  "EVOLUTION_9_EXECUTIVE_REPORT.md": {
+   "bytes": 6485,
+   "sha256": "0b4801a6a13ef4ac3b02c9357ea01417e9f5d46d6b5f63e8e7793ee79a152587"
+  },
+  "EVOLUTION_9_FORMAL_RESULTS.json": {
+   "bytes": 8962,
+   "sha256": "273042d82d486f862627809aafac7f18239eb4bcdcd6d4ba1b3b65bd6dd638a9"
+  },
+  "EVOLUTION_9_FORMAL_VERIFICATION.md": {
+   "bytes": 4047,
+   "sha256": "b24d694f1c8483835edda18d40714698f72b62ab35f099d17255337fd242e044"
+  },
+  "EVOLUTION_9_IHVRK_VERIFICATION.md": {
+   "bytes": 2047,
+   "sha256": "b60888cecb40a13861bd481996a22073461e5a541dcf1e403ed5460278f14124"
+  },
+  "EVOLUTION_9_JIT_GOVERNANCE.md": {
+   "bytes": 6840,
+   "sha256": "bddeac7c5d5ca0a9f7bef696e1973f7410966adec72a0dec66ba90ce3df7c34a"
+  },
+  "EVOLUTION_9_LIMITATIONS_AND_RESIDUAL_RISKS.md": {
+   "bytes": 3827,
+   "sha256": "b4583ff75e22e3e555f1c5cb1386df442bff1dfae0e643caca8c789aa12291c2"
+  },
+  "EVOLUTION_9_MUTATION_RESULTS.json": {
+   "bytes": 13175,
+   "sha256": "e3fac69c952061bad8d5f55d1180cfed982a89fee323def512aa3fbf4d49da88"
+  },
+  "EVOLUTION_9_RELEASE_GATES.json": {
+   "bytes": 14177,
+   "sha256": "f1e3531f5705f36da5013d0a1c19740163a045d48e71d0f7e4a198963232c597"
+  },
+  "EVOLUTION_9_RESEARCH_AND_IP_LEDGER.md": {
+   "bytes": 3579,
+   "sha256": "209257b58a607a361917f45bf89f387275eadd1d7601bcf430f17ab3770a8500"
+  },
+  "EVOLUTION_9_SUPPLY_CHAIN_REPORT.md": {
+   "bytes": 3481,
+   "sha256": "cba9d9d0fc8f04db2dfb62f07bc735fe7827ba421c21a7821408a6bd33afbe94"
+  },
+  "EVOLUTION_9_TALOS_VERIFY_KERNEL.md": {
+   "bytes": 7209,
+   "sha256": "b0e7a5719c29607a903b1be0d0cf1b39d750561408835db76d0801ac4933ed38"
+  },
+  "EVOLUTION_9_TEST_RESULTS.json": {
+   "bytes": 313161,
+   "sha256": "f94c6b93803c5dd292d3367ad85b0daae880cf9f6c93182913833be61bc9ae0c"
+  },
+  "EVOLUTION_9_THREAT_MODEL.md": {
+   "bytes": 6050,
+   "sha256": "94dcfd891744d643f9075c3cf695f3111134dd82afdf2977eecd5fa299349673"
+  },
+  "EVOLUTION_9_VERIFICATION_CENTER_REPORT.md": {
+   "bytes": 2696,
+   "sha256": "908c2e7c27aebb479adf76a5e7efbfb9dc3f4ae8c6df6bf405d9c636271a7a00"
+  },
+  "IHVRK_FINDINGS.json": {
+   "bytes": 2861,
+   "sha256": "b9abbc31deae5a6d6a100557bd377ee284530717187e46e63b5c7bbd743c9648"
+  },
+  "IHVRK_README.md": {
+   "bytes": 3881,
+   "sha256": "36e0a990ab55a0b07e9390a40a5d7f8efe6560121b212b19bf67ec26aac06eca"
+  },
+  "IHVRK_VERIFY.py": {
+   "bytes": 11398,
+   "sha256": "3392940ad45b21afe19125c4f15b622b2c23f54cfa4e3a76bf9a383f94b8b846"
+  },
+  "VERIFICATION_CENTER_SLOT_DRAFT.json": {
+   "bytes": 1787,
+   "sha256": "20f829365874269b140c352daee761bb7851ba0eaa490f9ce414a8272a2c9ac3"
+  },
+  "cleanroom_result.json": {
+   "bytes": 838,
+   "sha256": "f39e5de5e843290f434274958d3906bbb1a6313aa9c4a8c705f7c0d37eabb8a9"
+  },
+  "environment.json": {
+   "bytes": 729,
+   "sha256": "ab5d6c0f3796ed8e7cbdb5544fa4b75fb13fe9e118d97d6789407ff266da565b"
+  },
+  "pip_audit_gate_deps.json": {
+   "bytes": 33811,
+   "sha256": "7f500bf26606ae05e3986c78ac2d177f308d5a212f80ec4b2d3d0f87235807e9"
+  },
+  "receipt_samples.json": {
+   "bytes": 5245,
+   "sha256": "ef0dce58715390d92644ebb4d1f738366bc942d8e4f737d40cc8bd6bc0022ea5"
+  },
+  "secret_scan.json": {
+   "bytes": 148,
+   "sha256": "921d997e158a31caab42011ff839b6c1e3117b20a2052a96e7aeb65ceddedd0f"
+  },
+  "transcripts/baseline_pytest_evolution_07.log": {
+   "bytes": 70829,
+   "sha256": "e8bcede7bc71d046662704e2b49b09b3c560c42379db8822c995eb051d6d721c"
+  },
+  "transcripts/baseline_pytest_evolution_08.log": {
+   "bytes": 17860,
+   "sha256": "73d4c79b39386184ed4925041db1703510087618a92a63ea15f33df37e57063f"
+  },
+  "transcripts/baseline_pytest_px.log": {
+   "bytes": 2118,
+   "sha256": "323399ccf7efb10363a3a697d22cb4e9bc1f33e4bbf5e7ed05b82d9d13eb0621"
+  },
+  "transcripts/baseline_verify_e8.json": {
+   "bytes": 747,
+   "sha256": "aa8ce6ba81afea1a382690ea78b08bbab32a96cbc6ad35702fb97705a6da4928"
+  },
+  "transcripts/baseline_z3_e8.log": {
+   "bytes": 2722,
+   "sha256": "e9a4276550153b6919fa85e2af3ea7bc292626807197067e5ec5c6edb2f53acb"
+  },
+  "transcripts/formal_e8_regression.log": {
+   "bytes": 2722,
+   "sha256": "c7a35e2ea59d6e2bd831f5b95a4b8e93984ab69b9617947da5589beee8c0867f"
+  },
+  "transcripts/formal_e9.log": {
+   "bytes": 1503,
+   "sha256": "51b19a28a0523230792b5ee9063632c8ff00a16aa3d2e7586ba7d8517dd0f01a"
+  },
+  "transcripts/junit_evolution_07_regression.xml": {
+   "bytes": 235489,
+   "sha256": "b1da1d456f79677f7c63c9785cbcc73e5ee7321ac01c6187a92276b4be279842"
+  },
+  "transcripts/junit_evolution_08_regression.xml": {
+   "bytes": 28484,
+   "sha256": "deda25074e892673e6971e792efce7a4065a512f307dbf357a6366031ad137a0"
+  },
+  "transcripts/junit_evolution_09.xml": {
+   "bytes": 33391,
+   "sha256": "21dccceb4a872404eeb566210e4f98fbfab7ee0b3c633371307e64941c679568"
+  },
+  "transcripts/junit_proxy_openshell_differential_regression.xml": {
+   "bytes": 28311,
+   "sha256": "4a821c94c2528def607f0ad5635ccecdc5bb6f914638de15add27577ab31fecd"
+  },
+  "transcripts/mutation_e9.log": {
+   "bytes": 6078,
+   "sha256": "ac187a876753d30c91dccd589fc9ae5bfd78ede14a9fc4e6b07b432540e3add0"
+  },
+  "transcripts/pytest_evolution_07_regression.log": {
+   "bytes": 70909,
+   "sha256": "ba623169827db6b5d1aa1c15543bbc9b4589fc3db929ee95f0729146f5ff9ef9"
+  },
+  "transcripts/pytest_evolution_08_regression.log": {
+   "bytes": 17940,
+   "sha256": "738e98d9a1d65a416eb5161306dfca25dc43008b6b2c2feb4511ea6de78e939c"
+  },
+  "transcripts/pytest_evolution_09.log": {
+   "bytes": 18776,
+   "sha256": "2649fd8f5ba4deb4188e318081d30c2eac5b77e50dc877307d272874bc814433"
+  },
+  "transcripts/pytest_proxy_openshell_differential_regression.log": {
+   "bytes": 5373,
+   "sha256": "1986f9db1f8c32b395985f13cc59e31a7aed36cf5d14971ea72d02f999ad9b34"
+  },
+  "trust_boundary_graph.json": {
+   "bytes": 23497,
+   "sha256": "46ba2242c829defb59e21995e01c0efb0619f1441c8dfad43a62ffd06b1cb56f"
+  },
+  "verifier_negative_controls.json": {
+   "bytes": 807,
+   "sha256": "f3b2ad9834574c91baca759101dcc4e96c7f53edfa16a71be863864d3e9c51e3"
+  }
+ },
+ "generated_at_epoch": 1791840873,
+ "lineage": {
+  "branch": "ironclad-prompt8-qualification",
+  "evolution_7_base": "310cf9920b6127e1e50977a17fdbb2cdc1c992d9",
+  "evolution_7_base_is_ancestor_of_head": true,
+  "evolution_9_base": "d7987bcfbac9c7c8825dd029bf63e677e82c2a69",
+  "evolution_9_files_uncommitted": [],
+  "head": "3e9d1ce811c564d2ddab8ca39c696855bd48170e",
+  "remotes": [],
+  "repository": "/root/cain-studio-platform",
+  "working_tree": {
+   "modified_tracked": 254,
+   "untracked": 131
+  }
+ },
+ "note": "lists every file in the bundle except itself and the tarball. Unsigned: no release key was used. Implementation source is recorded by hash; reproduction needs a checkout of lineage.head.",
+ "policy": {
+  "hash_mismatch": "FAIL",
+  "missing_files": "FAIL",
+  "size_mismatch": "FAIL",
+  "unlisted_files": "FAIL"
+ },
+ "schema": "cain42.sovereign.evo09.ihvrk_manifest.v1",
+ "signature": null,
+ "source_sha256": {
+  "cain/talos/cain_jit_engine.py": "491f8d69c19960161f45fd676580e69ad31e6db19825ad40c6aea6443578274d",
+  "cain/talos/cain_talos_protocol.py": "33e2949f810062f7d1c98d63b3275557dbaee4f7ccf306550f672835a54e644d",
+  "cain/talos/talos_gate_client.py": "583ce69008b5f5e4f5f7061e924d52698bc0994a74bb8589fc8dc7ef852f3b60",
+  "cain/talos/talos_gate_service.py": "7c0f148c7e0544ec549abcac1fd86428b81c675247e7ef947f93dcf3e755180c",
+  "cain/talos/talos_kernel.py": "1c0457091e9267b11bd719077e6892782517d68cd0264853e31403fd139f1947",
+  "cain/talos/talos_ledger.py": "74f53e51b797c6775f1bc058bcae88c1c0338aa718fb99e51ff2515c739aa636",
+  "cain/talos/talos_policy_governance.py": "d4a7b6655700ab50c4f4642068fa64ba842129a628218588482e20a3e1c038d4",
+  "cain/talos/talos_receipts.py": "5c22e5ef65d7639be9d16a6af9d3a4b6a9572ee28ce9e768b54240791eafc294",
+  "cain/talos/talos_sandbox_launcher.py": "d3edfb3d83fc246a10c8175f4ca88150df3a62cc8a3d8267852a5031813a726e",
+  "cain/talos/talos_worker.py": "95a58fdb9557d7316aeeba5505d823c18afd78f989923a4e5a3acd1a020d1ce8",
+  "platform-gateway/cain_openshell_gateway.py": "ff0b641c6ff51b29b543b2b73150a4fc3678df8b48b2a2be9c7ca0344a2c9d5e",
+  "scripts/sovereign/benchmark_e9.py": "4e1b61bfaa31c3eeb24cef226500b1dc57bf39578134b898022d6c1ce23750ed",
+  "scripts/sovereign/cleanroom_e9.sh": "c77fe589eedae80b32aa3a24d92ea30b0abfe7865248d9731bdb1efa3089354d",
+  "scripts/sovereign/e9_routes.py": "1ebb382685ccbbc4496b46386ec2e494ccab48516671321678ca4fe322f5be87",
+  "scripts/sovereign/evidence_pipeline_e9.py": "8cd67a050c5e5d1a889367e3745a1ee5b8e12ee60ec5fb0c5349940ca17f0f9c",
+  "scripts/sovereign/mutation_e9.py": "9e65f57d849fd94def58713c263547734b8513b16b114ede9daa0be69e133eb8",
+  "scripts/sovereign/verify_evolution_09.py": "3392940ad45b21afe19125c4f15b622b2c23f54cfa4e3a76bf9a383f94b8b846",
+  "tests/sovereign/evolution_07/test_e7_enforcement.py": "fde19f396b70b5bd2f471771b5f3f71933bd3cb33cac1b2b0a8cd205d8b4402c",
+  "tests/sovereign/evolution_08/test_e8_mcp_talos_enforcement.py": "ecd9e65775de543fa298073d73ec42950d1884d5b95accfbbca5fbf0be0879ec",
+  "tests/sovereign/evolution_09/conftest.py": "b8653349d1704055515fb288329943c7c0e0650f38b2c6c9337247805f8c0554",
+  "tests/sovereign/evolution_09/test_e9_formal_link.py": "b0775fac7519bbea8f4cb5d7dc425569f07face75f7a91a9cab8614b9aa06c5a",
+  "tests/sovereign/evolution_09/test_e9_policy_governance.py": "1af3eb52d4f630b460d231e2231af95eac78d5be706f27ad12b1a400609cb92d",
+  "tests/sovereign/evolution_09/test_e9_precondition.py": "ee519a2a818b3b2e307555598f6d7d3928680c4b70b15d6165dd804633af118f",
+  "tests/sovereign/evolution_09/test_e9_receipts.py": "d263826fbca173b555276b1bdb520b1b54302230f47af0a254c9b32189a4322d",
+  "tests/sovereign/evolution_09/test_e9_replay_multiprocess.py": "adf3e7c673a7e175c23eb90a81ed202945bf8d92e8d2dabf028ece28538eb256",
+  "tests/sovereign/evolution_09/test_e9_routes.py": "f17693794bcb4f76a2a71fccc20e189c5aa75f5ca978ba73075f8f58a1ee6241",
+  "verification/sovereign/e9_governance_receipts_z3.py": "d4ba2ebeaa9a7de8274c16381235a7be366b016c480ccc81af7c23ff7c5c880b"
+ }
+}

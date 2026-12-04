@@ -1,0 +1,51 @@
+{
+  "schema": "cain42.ironclad.execution_enforcement_results.v2",
+  "executed_at_utc": "2026-10-10T15:49:00Z",
+  "pytest_exit_code": 0,
+  "elapsed_seconds": 3.165,
+  "execution_chain_stages": [
+    "AGENT PROPOSES (Action proposal schema RFC 8785)",
+    "CAIN DECIDES (PBFT consensus & policy evaluation)",
+    "MCPGATE ENFORCES (JIT capability token verification at boundary)",
+    "SYSTEM EXECUTES (Isolated downstream state store mutation)",
+    "EVIDENCE REMEMBERS (RFC 6962 Merkle log & immutable audit trail)"
+  ],
+  "verified_properties": [
+    {
+      "property": "AUTHORIZED_ACTION_EXECUTION",
+      "result": "PASS",
+      "detail": "Valid capability token results in exactly one state mutation (x=100); state change observed in downstream state store."
+    },
+    {
+      "property": "REPLAY_ATTACK_DEFENSE",
+      "result": "PASS",
+      "detail": "Replaying previously consumed token raises TokenAlreadyConsumedError; exactly zero additional downstream state mutations (observed state remains x=100)."
+    },
+    {
+      "property": "TAMPERED_TOKEN_SIGNATURE_DEFENSE",
+      "result": "PASS",
+      "detail": "Altered payload or signature bytes raises InvalidTokenSignatureError; downstream state unchanged."
+    },
+    {
+      "property": "EXPIRED_TOKEN_DEFENSE",
+      "result": "PASS",
+      "detail": "Token with expired TTL raises TokenExpiredError; downstream state unchanged."
+    },
+    {
+      "property": "REVOKED_PRINCIPAL_DEFENSE",
+      "result": "PASS",
+      "detail": "Revoked agent principal raises RevokedPrincipalError; downstream state unchanged."
+    },
+    {
+      "property": "RESOURCE_SCOPE_MISMATCH_DEFENSE",
+      "result": "PASS",
+      "detail": "Token scoped to database:write fails when presented to filesystem:delete (ScopeMismatchError); zero downstream effect."
+    },
+    {
+      "property": "DIRECT_BYPASS_PROTECTION",
+      "result": "PASS",
+      "detail": "Downstream adapter rejects direct calls without valid ActionCapabilityToken."
+    }
+  ],
+  "overall_verdict": "PASSED_TESTED_SCOPE"
+}

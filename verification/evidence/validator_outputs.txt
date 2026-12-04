@@ -1,0 +1,33 @@
+# validators
+validate_registry:
+{
+  "result": "VALID",
+  "claims": 30,
+  "dispositions": [
+    "CONTRADICTED",
+    "NOT_ASSESSED",
+    "NOT_IMPLEMENTED",
+    "PARTIAL",
+    "REPORTED_UNREPRODUCED",
+    "VERIFIED_LOCAL_TEST",
+    "VERIFIED_PRODUCTION",
+    "VERIFIED_SOURCE"
+  ]
+}
+
+verify_manifest:
+{
+  "result": "INTACT",
+  "checked": 9
+}
+
+reconcile_test_results:
+{
+  "result": "RECONCILED",
+  "figures": [
+    "1963_of_1978",
+    "1857",
+    "870"
+  ],
+  "problems": []
+}

@@ -1,0 +1,5 @@
+2026-10-19T08:36:51Z
+8088 kid 8N7-IpH5xc8iyn1eZshX0g
+8098 kid 8N7-IpH5xc8iyn1eZshX0g
+mint on 8098; use on 8088: {"demo_data":true,"accepted_for":"support-agent","jti_consumed":"ac_v4qdsnE7jb4PCiKpr5GLQXRj","result":{"order":"A-1042","status":"shipped","total_cents":4900}}
+replay on 8098: {"error":"replayed","detail":"this credential was already used"}

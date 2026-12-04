@@ -1,0 +1,22 @@
+{
+  "artifact_count": 51,
+  "bundle_bytes": 168309,
+  "bundle_file": "reports/sovereign/evolution-07/bundle/ihvrk-sovereign-evolution-07.tar.gz",
+  "bundle_rebuild_identical": true,
+  "bundle_sha256": "d424c5a35ad035dc7a37af2981c053735013212f303ad855a9836b82d95ebf44",
+  "bundle_version": "7.0.0",
+  "clean_room": {
+    "command": "unshare -n /usr/bin/python3 -I verify_evolution_07.py",
+    "exit_code": 0,
+    "first_pass_exit_code": 0,
+    "network_disabled": true,
+    "output": "IHVRK Sovereign Evolution 7 bundle verifier\n  bundle_version: 7.0.0\n  run_id: e7-20261012T144453Z-91ecf707\n  source_revision: 310cf9920b6127e1e50977a17fdbb2cdc1c992d9\n  manifest_sha256: 9a151e3f255722daf66fce8b1990c39d9690f0c01c75b0489f8d0c1e3df2791e\nVERIFIED HERE (this program checked these itself):\n  [PASS   ] artifact_integrity: 50 listed artifacts match SHA-256 and size; no unlisted file\n  [NOT_RUN] signature: manifest is unsigned (integrity by SHA-256 only); see TRUST_MODEL.md\n  [PASS   ] results_internal_consistency: summaries equal their own detail records\n  [NOT_RUN] source_inspection: no --source checkout supplied; recorded source hashes were not compared with any code\n  [PASS   ] freshness: generated 0 h ago\n  [PASS   ] status_consistency: no gate or claim contradicts its evidence\n  [PASS   ] secret_and_private_scan: no secret pattern and no private file type\n  [PASS   ] withdrawn_version: version is not in the withdrawn list\nRECORDED BY THE DEVELOPER (read from the bundle; NOT re-run or observed by this program):\n  local_tests: 955 passed, 0 failed, 0 errors, 0 skipped\n  formal_models: 22/22 properties hold in their models\n  mutation: {\"KILLED\": 85, \"SURVIVED_EQUIVALENT\": 4}\n  local_development_gate: PARTIAL\n  production_release_gate: BLOCKED\n  working_tree_clean: False\n  gates: G01=PASS G02=PASS G03=PARTIAL G04=PASS G05=PASS G06=PASS G07=PASS G08=PASS G09=PASS G10=BLOCKED G11=BLOCKED G12=BLOCKED G13=NOT_RUN G14=BLOCKED\nRESULT: PASS -- the bundle is intact and self-consistent. This is not a statement that the system is secure, deployed, or independently reviewed.\n"
+  },
+  "manifest_sha256": "9a151e3f255722daf66fce8b1990c39d9690f0c01c75b0489f8d0c1e3df2791e",
+  "published": false,
+  "run_id": "e7-20261012T144453Z-91ecf707",
+  "schema": "cain42.sovereign.evo07.seal_record.v1",
+  "signature": "UNSIGNED",
+  "slot": "ihvrk/evidence/evolution_07",
+  "verdict": "PARTIAL / PRODUCTION BLOCKED"
+}

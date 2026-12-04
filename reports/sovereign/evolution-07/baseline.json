@@ -1,0 +1,191 @@
+{
+  "commands": [
+    {
+      "command": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-evolution_07-7eebd6a4c33a4bb393f1f6b94c735427.xml tests/sovereign/evolution_07/test_e7_protocol.py tests/sovereign/evolution_07/test_e7_enforcement.py tests/sovereign/evolution_07/test_e7_formal_link.py tests/sovereign/evolution_07/test_e7_ledger.py tests/sovereign/evolution_07/test_e7_worker_isolation.py tests/sovereign/evolution_07/test_e7_evidence.py tests/sovereign/evolution_07/test_e7_talos_gate.py",
+      "exit_code": 0,
+      "name": "pytest-evolution_07",
+      "seconds": 51.86,
+      "transcript": "transcripts/01-pytest-evolution_07.txt"
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-talos_coder_product-f09d6a56688c42e282f79d51008fce81.xml -k not live_ollama talos-coder/test_talos_coder.py",
+      "exit_code": 0,
+      "name": "pytest-talos_coder_product",
+      "seconds": 1.18,
+      "transcript": "transcripts/02-pytest-talos_coder_product.txt"
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-regression_evolution_05_06-605e88a6b83b499db418abf2249ebfc4.xml tests/sovereign/evolution_05/test_cain_talos_governance.py tests/sovereign/evolution_06/test_evolution_6_adversarial.py verification/sovereign/test_e6_talos_mutations.py",
+      "exit_code": 0,
+      "name": "pytest-regression_evolution_05_06",
+      "seconds": 5.18,
+      "transcript": "transcripts/03-pytest-regression_evolution_05_06.txt"
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-regression_evolution_02_04-052000987a95486cace119903ef488b7.xml tests/test_evolution_4_evidence_pipeline.py tests/test_evolution_3_mediated_launcher.py tests/test_sovereign_e3_landlock.py tests/test_sovereign_e3_resource_exhaustion.py tests/test_evolution_2_adversarial.py",
+      "exit_code": 0,
+      "name": "pytest-regression_evolution_02_04",
+      "seconds": 9.37,
+      "transcript": "transcripts/04-pytest-regression_evolution_02_04.txt"
+    },
+    {
+      "command": "/usr/bin/python3 -m pytest -q -p no:cacheprovider -o addopts= --timeout=300 --junitxml=/tmp/e7-junit-ihvrk_package-028e4376b92245378596258041610e0e.xml ihvrk/tests",
+      "exit_code": 0,
+      "name": "pytest-ihvrk_package",
+      "seconds": 23.04,
+      "transcript": "transcripts/05-pytest-ihvrk_package.txt"
+    },
+    {
+      "command": "/usr/bin/python3 verification/sovereign/e7_cain_talos_z3.py --json /root/cain-studio-platform/reports/sovereign/evolution-07/formal_results.json",
+      "exit_code": 0,
+      "name": "formal-models",
+      "seconds": 0.35,
+      "transcript": "transcripts/06-formal-models.txt"
+    },
+    {
+      "command": "/usr/bin/python3 scripts/sovereign/mutation_e7.py --jobs 4 --json /root/cain-studio-platform/reports/sovereign/evolution-07/mutation_results.json",
+      "exit_code": 0,
+      "name": "mutation",
+      "seconds": 310.97,
+      "transcript": "transcripts/07-mutation.txt"
+    },
+    {
+      "command": "/usr/bin/python3 scripts/sovereign/benchmark_e7.py --json /root/cain-studio-platform/reports/sovereign/evolution-07/benchmark_results.json",
+      "exit_code": 0,
+      "name": "benchmark",
+      "seconds": 16.36,
+      "transcript": "transcripts/08-benchmark.txt"
+    }
+  ],
+  "environment": {
+    "cryptography": "46.0.5",
+    "euid": 0,
+    "kernel": "7.0.0-38-generic",
+    "landlock_abi": 8,
+    "lsm": "lockdown,capability,landlock,yama,apparmor,ima,evm",
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "pytest": "9.0.2",
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "yama_ptrace_scope": "1",
+    "z3": "5.1.0"
+  },
+  "evolution_06_claims_reconciled": {
+    "18_z3_invariants": {
+      "note": "18/18 UNSAT reproduces. The model contains guards (parameters_digest_match, worker_isolated) that had no implementation, and nothing tied model to code.",
+      "status": "RUNS_BUT_NOT_EVIDENCE_ABOUT_THE_CODE"
+    },
+    "474_local_tests_passed": {
+      "note": "The reproduction script runs 174 tests (all passed at baseline). 474 is a literal in scripts/sovereign/evidence_pipeline_e6.py (\"total_passed\": 474), not a measured sum; the Evolution 6 release_gate.json says '8 passed'.",
+      "status": "NOT_REPRODUCED_AS_STATED"
+    },
+    "60_of_60_adversarial_scenarios": {
+      "note": "60 tests pass. At least 12 assert nothing about the system (tests 07, 08, 09, 31, 34, 48, 51, 55, 56, 57, 58, 59 compare local constants or call nothing governed); 29, 30 and 33 accept any non-zero exit.",
+      "status": "OVERSTATED"
+    },
+    "8_of_8_state_machine_mutations_killed": {
+      "note": "Eight tests that pass invalid inputs to unmodified code. No code was mutated.",
+      "status": "MISLABELLED"
+    },
+    "all_untrusted_execution_moved_out_of_the_gateway": {
+      "note": "cain.talos had and has zero production callers. talos-coder/talos_coder/executor.py, cited as inspected, does not exist; talos-coder/daemon/tools/run_command.py still runs subprocess.run(cmd, shell=True).",
+      "status": "FALSE"
+    },
+    "base_commit_d190f159_branch_ironclad-prompt8-qualification": {
+      "note": "HEAD and branch match. But HEAD does not contain the Evolution 5/6 code: cain/talos and its tests, models and reports are untracked files.",
+      "status": "CONFIRMED"
+    },
+    "ihvrk_8_3_1_passes_9_checks_68_artifacts": {
+      "note": "ihvrk/evidence/verify_ihvrk_evidence.py passes on 68 files. That manifest is UNSIGNED; 8.3.1 is the separate owner-signed auditor kit.",
+      "status": "CONFIRMED_WITH_CORRECTION"
+    },
+    "no_git_remote_no_hosted_ci": {
+      "note": "git remote -v is empty.",
+      "status": "CONFIRMED"
+    },
+    "no_live_traffic_no_independent_audit": {
+      "note": "Still true.",
+      "status": "CONFIRMED"
+    },
+    "protocol_v2_binds_parameters_digest": {
+      "note": "No code issued or verified v2. The digest sat in an unchecked 'constraints' dict; TALOS executed any argv under any envelope for the same action and target.",
+      "status": "FALSE"
+    },
+    "rfc_8785_canonical_json": {
+      "note": "cain45.canon is json.dumps(sort_keys, ASCII-escaped). Deterministic, not JCS.",
+      "status": "UNSUPPORTED"
+    },
+    "three_site_parity": {
+      "note": "Observed live in this run: the Evolution 6 manifest is byte-identical on the three sites and to the local file.",
+      "status": "CONFIRMED_FOR_EVOLUTION_06"
+    },
+    "worker_process_isolation_added": {
+      "note": "TalosWorkerBoundary existed but: ran unconfined if Landlock setup raised; ran as root with all capabilities; could connect to any Unix socket and send UDP (measured); added the caller's cwd to the readable paths; nothing in the gateway called it.",
+      "status": "PARTLY_FALSE"
+    }
+  },
+  "generated_at_epoch": 1791816714,
+  "git": {
+    "branch": "ironclad-prompt8-qualification",
+    "clean": false,
+    "evolution_07_sources_tracked": true,
+    "head": "310cf9920b6127e1e50977a17fdbb2cdc1c992d9",
+    "modified_tracked": 237,
+    "remotes": [],
+    "untracked": 134
+  },
+  "run_id": "e7-20261012T144453Z-91ecf707",
+  "schema": "cain42.sovereign.evo07.baseline.v1",
+  "source_files": {
+    "cain/landlock_sandbox.py": "379577427d3052493ea234c929b445524c6a5a328e42dee54152eb9bc3d88efd",
+    "cain/talos/cain_jit_engine.py": "f92be7fd61bbacc9f9d2fdee70eae9079f6b106e966ebb000e6233bfc6332781",
+    "cain/talos/cain_talos_protocol.py": "21ce992911b093576526fcf124191b652cad28f8336291a0f331f92db70847ac",
+    "cain/talos/talos_adapter.py": "19fd7d24ba640b287f8e74fad33de0662720b857b3ac12fe18d3793d772fa6db",
+    "cain/talos/talos_gate_service.py": "c6bc26d3b3de314287fe6cf4e08975a994ac35fb63d109d35eb5308f3948163d",
+    "cain/talos/talos_kernel.py": "1c0457091e9267b11bd719077e6892782517d68cd0264853e31403fd139f1947",
+    "cain/talos/talos_ledger.py": "ee0d4b0fd26c3e100c3673d93621b8dc250845b1dfa0436b951d091274a6bf5a",
+    "cain/talos/talos_safeguards.py": "a1c607454f3adcdee65b1bde164559cb3b9d05d557a9d8e880c9a9251b9c63c7",
+    "cain/talos/talos_sandbox_launcher.py": "313f40a0f802a9a6cd02e5e3bf2fe97f40961e47d305319211d8d17b6c244386",
+    "cain/talos/talos_worker.py": "95a58fdb9557d7316aeeba5505d823c18afd78f989923a4e5a3acd1a020d1ce8",
+    "cain45/canon.py": "50f3134f85d36cfade939ef96482450dcfeed3c0dbdebc4a2bfebceef9e21541",
+    "deploy/catalog/catalog_deploy.py": "b72e1b916d673fa59d429f92b477ffa3d41d55f947c38adc029f0af5218afa78",
+    "deploy/systemd/cain-talos-gate.service": "e8139d11e0179e05af16f424b99c9b66ada8a64f6b7c22204c19b25801fd0842",
+    "schemas/cain-talos-envelope.schema.json": "f073ae68cb8e516653c04ab8255e75555c28a7bca79af5e053e6fa8e4648d4e1",
+    "scripts/sovereign/e7_common.py": "176514c57e50d1d556042eed9fc0501a861e5091cf0f3c77cc8db0e307fab7f8",
+    "scripts/sovereign/evidence_pipeline_e7.py": "32ccfc333ee7ddb6f8bed0086847a96a498fb29533c62ba49a5789d2f2f656bc",
+    "scripts/sovereign/mutation_e7.py": "2542541817e0071bae430bac8a0cf383540501215328e228d46b89c2d213ea06",
+    "scripts/sovereign/verify_evolution_07.py": "563c50a78c54616b7209d59471165aa6600a2c887d0f62d4ab752b8ebc579c78",
+    "talos-coder/Dockerfile": "236766feba2e346f4718c1ec5a69c8720108439cb7a9d0af6e0e4ad3dbcc240f",
+    "talos-coder/daemon/__init__.py": "3936a72890a2b85e5023a40a9864ecdfed9630e63295ab25d6ef7e52ecc0481e",
+    "talos-coder/daemon/condenser.py": "8fb646fa82facdedd5ba174ec7d2a3965e140f6e4422f2fcda42ba7a19251732",
+    "talos-coder/daemon/events.py": "b80e44d38d716ffac62a81d5d1ff87fcc53e875658ce13210d5519a5d55fe915",
+    "talos-coder/daemon/loop.py": "69c90281cd6d8df037611fd49bddff0a8d7c387bdc3798952187cf8c0e91672a",
+    "talos-coder/daemon/patch.py": "0962556d1d9e5bc969c0dc39f468d3ab53be738c199416101d052ed7a7a917dc",
+    "talos-coder/daemon/runner.py": "6dee8fff5ca942733750c83c5429ca3e604210c153f7b331df2c7e398741ddd0",
+    "talos-coder/daemon/talos_gate_client.py": "a78457ac761e023c19d78e628cbbf5f13f242131a20c59f98bedc6bb6e7e766b",
+    "talos-coder/daemon/tools/__init__.py": "338973693cb7580bec7f15bda0b9f6ea9e3d44bc23dca76cdfc6b3a1051c4ae6",
+    "talos-coder/daemon/tools/edit_file.py": "d9f53d3db0b1de9c7a7080f6f0ccd4474b38f58065e9a8005f82e39967379d0d",
+    "talos-coder/daemon/tools/list_files.py": "0aae436583395e2ebfdf33508f56d4466b05bc2766c950610e988f823deb943e",
+    "talos-coder/daemon/tools/read_file.py": "5fb9769c356ab0e30e6bd83c9259034f17b2a2896e6c6a3f21a93e536eb0550d",
+    "talos-coder/daemon/tools/run_command.py": "229579bbf31b2867dba031d7cb20082ae76ceddb63e436d75d7c20484deeaf0a",
+    "talos-coder/daemon/tools/search_files.py": "9ebd5d0535177e48fa1de3aee89159c095768a02fd837b40422d1548dfe38efd",
+    "talos-coder/main.py": "e8f4a5c94948fc6976c234fa22901c20df2ce2b6cfa2c78bd28ae8ffa48967b4",
+    "talos-coder/test_talos_coder.py": "40d47520a66767297d2426eadd51a46c38ffc8e33ea44a5b46b25834fe6706d2",
+    "tests/sovereign/evolution_05/test_cain_talos_governance.py": "6463851973c73587e43cb3beba57fb983e1d35c2388b9e9d193583af963d0d33",
+    "tests/sovereign/evolution_06/test_evolution_6_adversarial.py": "712fc13a8672069d90cda3c214566cbb26a6f7643d2637e0ab16c2eddcdab705",
+    "tests/sovereign/evolution_07/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/sovereign/evolution_07/conftest.py": "fd9db0756bc082d22474786a829a1c92b283e88472d32e2f400a179259c92807",
+    "tests/sovereign/evolution_07/test_e7_enforcement.py": "bfae9d1769d753190b28c2e620e30fc78a5f3e802f88a47016d19bf08dc59098",
+    "tests/sovereign/evolution_07/test_e7_evidence.py": "8c8c9a7614b83b1bd2698c6d7e34eeaaeb95e4eff156609ba6222abcba919c0d",
+    "tests/sovereign/evolution_07/test_e7_formal_link.py": "9a3f67db1c956568d7df1996422e3449601f6b715330cdf2e0d6758bb26b5b4d",
+    "tests/sovereign/evolution_07/test_e7_ledger.py": "8cb39066882e518137c82f872181f9555056da85c688a5396d927ac4ffb94942",
+    "tests/sovereign/evolution_07/test_e7_protocol.py": "b73dade70e0dbb9fd1c002be99191e196f82d8f1e6825d68dba758ca216ccaeb",
+    "tests/sovereign/evolution_07/test_e7_talos_gate.py": "c8281c41d1d7614f662835773961f78fc44a40fef54022967c44bdd122f999c9",
+    "tests/sovereign/evolution_07/test_e7_worker_isolation.py": "7aaba115d4531608eb1d68fb905c338aea11810948136b7ac72a9576979ef42c",
+    "verification/sovereign/e7_cain_talos_z3.py": "3ea2fb7ffc415720629dfe811bcbceec5861b4a278d5106f7934d22211c275e4",
+    "verification/sovereign/test_e6_talos_mutations.py": "e0ac550cb0f8d4870c6b2ca0ea774182fd075fc8681c5b007715e6eff1de362f"
+  },
+  "source_tree_digest": "bf41a3dab02f135dcd83cdbd2a204c20339328314d553d02caeccd98bd5b8fa4",
+  "working_tree_note": "The Evolution 5, 6 and 7 sources (cain/talos, their tests, models and reports) are untracked files in a working tree with other sessions' uncommitted changes. HEAD does not contain them. The source revision identifies the checkout, not this code; the source_files hashes identify this code."
+}

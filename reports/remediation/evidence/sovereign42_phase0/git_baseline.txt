@@ -1,0 +1,15 @@
+2026-10-19T08:56:07Z
+0753859449e5594e43662ca5960551cffa32e74d
+ironclad-prompt8-qualification
+/root/cain-studio-platform                                                                       07538594 [ironclad-prompt8-qualification]
+/root/.cache/e7-seal-worktree                                                                    ad40473b (detached HEAD)
+/root/cain-e19-worktree                                                                          d7987bcf [evolution19-cavk]
+/root/cain-studio-platform/.claude/worktrees/f2-receiver-receipts                                1d1a27e5 [worktree-f2-receiver-receipts]
+/root/dagev-x960o26s/src                                                                         156e87b8 (detached HEAD)
+/tmp/claude-0/-root-cain-studio-platform/b4f70e8d-92aa-4cc2-bca8-019fd663cfa7/scratchpad/wt-mr02 f94c2782 [perf/mr02-wal-index] prunable
+/tmp/claude-0/-root-cain-studio-platform/ef7ee767-1675-4844-8bce-0f4992a0e063/scratchpad/wt      96f89167 (detached HEAD)
+580
+cff881e86525702cd8bb8a1be5ed4ed0d46de4ce
+4
+    115 ??
+    300 M

@@ -1,0 +1,14 @@
+{
+  "schema": "cain42.ironclad.human_review_status.v1",
+  "generated_at_utc": "2026-10-10T15:52:00Z",
+  "review_package_status": "PREPARED_AWAITING_INDEPENDENT_AUDITOR",
+  "independent_reviewer": {
+    "assigned": false,
+    "reviewer_organization": null,
+    "lead_auditor": null,
+    "attestation_received": false
+  },
+  "gate_6_status": "BLOCKED",
+  "blocking_reason": "No independent third party has conducted an external review or signed an attestation. Self-attestation by developers or agents is explicitly rejected.",
+  "required_action": "Engage an external independent security audit firm to execute clean-room reproduction and sign verification/reports/THIRD_PARTY_ATTESTATION.json."
+}

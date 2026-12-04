@@ -1,0 +1,45 @@
+{
+ "artifact": {
+  "bundle_zip_sha256": "484f4dfe54cc83de618f3ff420427afacacb5a3201ae3309590435336e63096f",
+  "file_count": 240,
+  "manifest_sha256": "c0fa080c79d6a0af0289b351c2a8366f3fb3512e99189aa9d577565df6228f54",
+  "merkle_root": "63868034b46e901f2cec392cd25c22ab947516e594543e02155857a9c31c5ac9"
+ },
+ "attestor": {
+  "email": "firmeai2026@gmail.com",
+  "name": "SELF-TEST (not an external attestor)",
+  "organization": "FIRME AI CORPORATION",
+  "role": "self-test"
+ },
+ "commands": [
+  "sha256sum CAIN42_E82_EVIDENCE_BUNDLE.zip",
+  "unzip CAIN42_E82_EVIDENCE_BUNDLE.zip",
+  "python3 -m pip install cryptography",
+  "python3 verify_e82_offline.py bundle"
+ ],
+ "environment": {
+  "cryptography": "46.0.5",
+  "kernel": "test",
+  "machine": "x86_64",
+  "os": "Ubuntu 24.04",
+  "python": "3.14.4"
+ },
+ "independence": {
+  "no_cain_code_imported": true,
+  "project_affiliation": true,
+  "statement": "SELF-TEST ONLY. This is a schema/verifier functional test, not an external reproduction."
+ },
+ "nonce": "self-test-2026-11-17-0001",
+ "notes": "SELF-TEST ONLY \u2014 not a third-party attestation.",
+ "public_key_b64": "vLTpauqvxkaXFlO1bw3JghkttH1Yl0o1MBemieKIav0=",
+ "result": {
+  "checks_passed": 55,
+  "checks_total": 55,
+  "failures": [],
+  "merkle_root": "63868034b46e901f2cec392cd25c22ab947516e594543e02155857a9c31c5ac9",
+  "ok": true
+ },
+ "schema": "cain42.external_reproduction.v1",
+ "signature_b64": "c+qCbxBy+WZsl8+yVXpteTveRt9SAyWgtxaxbNPF4GkqKyRI7N1SoY/T+t5NGja9u63Z2XHv3j+NCyAK8jM1BA==",
+ "timestamp_utc": "2026-11-17T00:00:00Z"
+}

@@ -1,0 +1,71 @@
+{
+  "schema": "cain42.sovereign.evo05.baseline.v1",
+  "generated_at": "2026-10-12T05:46:50Z",
+  "source_provenance": {
+    "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+    "branch": "ironclad-prompt8-qualification",
+    "working_tree_clean": false,
+    "remotes": []
+  },
+  "environment": {
+    "os": "Linux",
+    "kernel": "7.0.0-38-generic",
+    "arch": "x86_64",
+    "python_version": "3.14.4",
+    "landlock_abi": 8
+  },
+  "baseline_verification": {
+    "evolution_04_claimed_tests": 368,
+    "evolution_04_verified_tests": 368,
+    "sovereign_tests_passed": 68,
+    "ihvrk_tests_passed": 300,
+    "ihvrk_manifest_files": 68,
+    "ihvrk_standalone_verifier": "PASS (9 checks, 0 failed)",
+    "evolution_04_manifest_files": 12,
+    "evolution_04_manifest_verifier": "PASS",
+    "clean_checkout_reproduction_script": "PASS (scripts/sovereign/verify_clean_checkout.sh)"
+  },
+  "live_endpoint_checks": {
+    "cainstudio_kit_830_zip": 404,
+    "cainstudio_kit_830_withdrawn_json": 200,
+    "cainstudio_kit_831_zip": 200,
+    "cainstudio_verification_center": 200,
+    "mcpgate_kit_830_zip": 404,
+    "mcpgate_kit_831_zip": 200,
+    "clawx_kit_830_zip": 404,
+    "clawx_kit_831_zip": 200
+  },
+  "talos_codebase_inspection": {
+    "talos_verify": {
+      "path": "talos-verify/",
+      "status": "PROTOTYPE_HARDWARE_SOLVER",
+      "nature": "FastAPI service for Z3 symbolic execution and hardware kernel equivalence proofs (LFSR, MACC, FOLD).",
+      "governance_role": "Undeployed hardware kernel verifier, not connected to agent execution runtime."
+    },
+    "talos_gatekeeper": {
+      "path": "ihvrk/runtime/talos_gatekeeper.sh",
+      "status": "REAL_CONTAINMENT_SCRIPT",
+      "nature": "cgroup v2 freeze containment script. Holds tasks frozen pending human authorization.",
+      "governance_role": "Process containment primitive, lacks cryptographic envelope verification."
+    },
+    "talos_coder": {
+      "path": "talos-coder/",
+      "status": "UNGOVERNED_EXECUTION_DAEMON",
+      "nature": "Shell execution daemon (subprocess.run with shell=True in run_command.py:48).",
+      "governance_role": "Unprotected bypass path identified in L5 repository audit."
+    },
+    "talos_shield": {
+      "path": "talos-shield/",
+      "status": "PROMPT_FILTERING_FIREWALL",
+      "nature": "Regex/heuristic text firewall for prompt injection, jailbreaks, and PII.",
+      "governance_role": "Conversational channel inspection only; does not govern execution boundary."
+    }
+  },
+  "release_gate_status": {
+    "local_development_gate": "PASS",
+    "hosted_ci": "BLOCKED",
+    "production_deployment": "BLOCKED",
+    "kernel_containment": "PARTIAL",
+    "overall_production_verdict": "BLOCKED"
+  }
+}

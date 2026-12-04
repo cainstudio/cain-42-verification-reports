@@ -1,0 +1,138 @@
+{
+ "note": "from a disposable gate whose keys were deleted after this file was written; these keys are not, and never were, production keys",
+ "receipt_kid": "cain42-talos-gate-receipt-1",
+ "receipt_public_key_b64": "xNW1NTIHb6iqtczOTzTSOvUvQG6C+LrIfuagCkwAVN4=",
+ "receipts": [
+  {
+   "action": "mcp.tool.echo",
+   "capability": {
+    "exp": 1791839877,
+    "iat": 1791839847,
+    "nonce_sha256": "5e8245a3367dc3705ebcee0db44da9f33d4cecbc1041c1479a9b738973851f56",
+    "replay_scope": "single-use:ledger:4272bf51a8fd47a1a0d5b8fbddd0336e",
+    "resource_scope": {
+     "allow_network": false,
+     "allowed_read_paths": [],
+     "allowed_tcp_ports": [],
+     "allowed_write_paths": [
+      "/tmp/e9rcpt-mfz3oh28/scratch/43a660f7b5b248fcb7f040b96686532c"
+     ],
+     "max_memory_bytes": 536870912,
+     "max_open_files": 128,
+     "max_output_bytes": 1048576,
+     "max_processes": 32,
+     "timeout_seconds": 30
+    }
+   },
+   "decision": {
+    "decision_id": "dec-69a6331e-d55f-4960-9cad-ac3ff41189c1",
+    "envelope_issuer": "cain42:jit:talos-coder-gate",
+    "envelope_kid": "cain42-talos-coder-issuer-1",
+    "impact_tier": null,
+    "matched_rule_id": "MCP-TOOL:echo:tenant-sample",
+    "outcome": "ALLOW",
+    "policy_digest": "0408da59a240c1f4ad37c3a53096597a4a075e646d90a8b93264c53207f18eab",
+    "policy_version": "talos-coder-commands-2026-10-12",
+    "reason_code": "RULE_MATCHED:MCP-TOOL:echo:tenant-sample",
+    "request_id": "prop-935cbcaecf1e43f9"
+   },
+   "enforcement": {
+    "evidence_recorded": true,
+    "execution_state": "COMPLETED",
+    "exit_code": 0,
+    "output_truncated": false,
+    "reason_code": null,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "aaf9ff488e0767da5ea1d56118e6f65a16c5633b0cefc1fa089bd3ab1810613d",
+    "verdict": "ALLOW"
+   },
+   "evidence": {
+    "audit_head": "a965443978e4805935802975d7e8b461fa89db28df3c25449de2801560884696",
+    "ledger_id": "4272bf51a8fd47a1a0d5b8fbddd0336e"
+   },
+   "gate_audience": "talos:host:talos-coder",
+   "intent": {
+    "context_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "parameters_digest": "6d02382d29dc15e0723057c5af5175c828befecd46fdcb3e05cf0f96db4a7033",
+    "precondition": null
+   },
+   "issued_at": 1791839847,
+   "receipt_id": "rcpt-ef76d214-d3fa-44d0-ad95-92a6ac773749",
+   "receipt_kid": "cain42-talos-gate-receipt-1",
+   "schema": "cain42.talos.decision_receipt.v1",
+   "signature": "CLjyNZY6Itcz5MRUGaKDarsplDzTtmPOMq883DZu/IwJ4d2RMJLkHwuRliSBZZ65Vdr+bkYr4jw0W/T71ftCDw==",
+   "subject": {
+    "agent_id": "agent:sample",
+    "principal_did": "did:cain:mcp:uid0:tenant-sample",
+    "session_id": "sample",
+    "tenant_id": "tenant-sample"
+   },
+   "target": "mcp.tool/echo@ea65a9cad40ae58fb436dac50916791f879654634a56299d7261d29d84397a12"
+  },
+  {
+   "action": "mcp.tool.echo",
+   "capability": {
+    "exp": 1791839877,
+    "iat": 1791839847,
+    "nonce_sha256": "fce1fd9756f63f2e5e4fe0895d9862ecea811dee914ff75512f773f4133432d7",
+    "replay_scope": "single-use:ledger:4272bf51a8fd47a1a0d5b8fbddd0336e",
+    "resource_scope": {
+     "allow_network": false,
+     "allowed_read_paths": [],
+     "allowed_tcp_ports": [],
+     "allowed_write_paths": [],
+     "max_memory_bytes": 268435456,
+     "max_open_files": 64,
+     "max_output_bytes": 1048576,
+     "max_processes": 64,
+     "timeout_seconds": 30
+    }
+   },
+   "decision": {
+    "decision_id": "dec-fe6f3bfc-bebe-4992-a82d-902a0c482fab",
+    "envelope_issuer": "cain42:jit:talos-coder-gate",
+    "envelope_kid": "cain42-talos-coder-issuer-1",
+    "impact_tier": null,
+    "matched_rule_id": null,
+    "outcome": "DENY",
+    "policy_digest": "0408da59a240c1f4ad37c3a53096597a4a075e646d90a8b93264c53207f18eab",
+    "policy_version": "talos-coder-commands-2026-10-12",
+    "reason_code": "NO_MATCHING_POLICY_RULE",
+    "request_id": "prop-175e83f387e34f34"
+   },
+   "enforcement": {
+    "evidence_recorded": false,
+    "execution_state": "NOT_EXECUTED",
+    "exit_code": null,
+    "output_truncated": false,
+    "reason_code": "NO_MATCHING_POLICY_RULE",
+    "stderr_sha256": null,
+    "stdout_sha256": null,
+    "verdict": "DENY"
+   },
+   "evidence": {
+    "audit_head": "a965443978e4805935802975d7e8b461fa89db28df3c25449de2801560884696",
+    "ledger_id": "4272bf51a8fd47a1a0d5b8fbddd0336e"
+   },
+   "gate_audience": "talos:host:talos-coder",
+   "intent": {
+    "context_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "parameters_digest": "5ce410131c29f3c74f8e6dfc2ef7574046a672cc0ca7246621ee242f052bd7ce",
+    "precondition": null
+   },
+   "issued_at": 1791839847,
+   "receipt_id": "rcpt-c4d13471-705b-4c81-b42e-c8abdf1268f0",
+   "receipt_kid": "cain42-talos-gate-receipt-1",
+   "schema": "cain42.talos.decision_receipt.v1",
+   "signature": "asB71omookqjcByYPGz3WgAiwPbaB+cpYQc9aVy1pmNvX92Yp+khpXJW2aKEidepF0t0PRjhQC3L6+K7Y3iaDg==",
+   "subject": {
+    "agent_id": "agent:sample",
+    "principal_did": "did:cain:mcp:uid0:tenant-other",
+    "session_id": "sample",
+    "tenant_id": "tenant-other"
+   },
+   "target": "mcp.tool/echo@ea65a9cad40ae58fb436dac50916791f879654634a56299d7261d29d84397a12"
+  }
+ ],
+ "schema": "cain42.sovereign.evo09.receipt_samples.v1"
+}

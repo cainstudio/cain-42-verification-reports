@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0 -- /usr/bin/python3
+hypothesis profile 'default'
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: anyio-4.15.1, hypothesis-6.169.0, timeout-2.4.0, xdist-3.8.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 96 items
+
+tests/test_agentci_keystone.py::test_every_sample_gets_its_expected_verdict_from_both_implementations[answer_regression] PASSED [  1%]
+tests/test_agentci_keystone.py::test_every_sample_gets_its_expected_verdict_from_both_implementations[dropped_case] PASSED [  2%]
+tests/test_agentci_keystone.py::test_every_sample_gets_its_expected_verdict_from_both_implementations[forbidden_and_undo] PASSED [  3%]
+tests/test_agentci_keystone.py::test_every_sample_gets_its_expected_verdict_from_both_implementations[retry_loop] PASSED [  4%]
+tests/test_agentci_keystone.py::test_every_sample_gets_its_expected_verdict_from_both_implementations[safe_change] PASSED [  5%]
+tests/test_agentci_keystone.py::test_every_sample_gets_its_expected_verdict_from_both_implementations[skips_policy_check] PASSED [  6%]
+tests/test_agentci_keystone.py::test_skipped_policy_check_blocks_although_the_answer_is_right PASSED [  7%]
+tests/test_agentci_keystone.py::test_retry_loop_is_caught_on_cost_path_and_repetition PASSED [  8%]
+tests/test_agentci_keystone.py::test_forbidden_tool_and_risky_correction PASSED [  9%]
+tests/test_agentci_keystone.py::test_a_case_cannot_be_dropped_to_go_green PASSED [ 10%]
+tests/test_agentci_keystone.py::test_identical_runs_pass_with_no_findings PASSED [ 11%]
+tests/test_agentci_keystone.py::test_new_case_without_baseline_warns_and_blocks_when_failing PASSED [ 12%]
+tests/test_agentci_keystone.py::test_run_error_counts_as_failure_and_fixed_is_reported PASSED [ 13%]
+tests/test_agentci_keystone.py::test_cost_from_zero_and_threshold_edges PASSED [ 14%]
+tests/test_agentci_keystone.py::test_step_limit PASSED                   [ 15%]
+tests/test_agentci_keystone.py::test_engine_and_clean_room_verifier_agree_on_3000_random_suites PASSED [ 16%]
+tests/test_agentci_keystone.py::test_clean_room_verifier_imports_no_cain_code PASSED [ 17%]
+tests/test_agentci_keystone.py::test_path_grade_matches_trajectorygate PASSED [ 18%]
+tests/test_agentci_keystone.py::test_outcome_checker_matches_cainbench PASSED [ 19%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[nan cost] PASSED [ 20%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[negative cost] PASSED [ 21%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[bool index] PASSED [ 22%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[unknown checker] PASSED [ 23%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[no expected] PASSED [ 25%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[duplicate case] PASSED [ 26%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[duplicate step] PASSED [ 27%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[unknown dep] PASSED [ 28%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[bad terminal] PASSED [ 29%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[unknown case run] PASSED [ 30%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[two runs] PASSED [ 31%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[unknown policy key] PASSED [ 32%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[same-tool pair] PASSED [ 33%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[score drop > 1] PASSED [ 34%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[bad risk tier] PASSED [ 35%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[regex too long] PASSED [ 36%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[regex broken] PASSED [ 37%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[no candidate] PASSED [ 38%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[no cases] PASSED [ 39%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[output number] PASSED [ 40%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[nan in output] PASSED [ 41%]
+tests/test_agentci_keystone.py::test_malformed_input_is_refused_never_graded[nan in args] PASSED [ 42%]
+tests/test_agentci_keystone.py::test_non_objects_refused[None] PASSED    [ 43%]
+tests/test_agentci_keystone.py::test_non_objects_refused[junk1] PASSED   [ 44%]
+tests/test_agentci_keystone.py::test_non_objects_refused[x] PASSED       [ 45%]
+tests/test_agentci_keystone.py::test_non_objects_refused[1] PASSED       [ 46%]
+tests/test_agentci_keystone.py::test_non_objects_refused[junk4] PASSED   [ 47%]
+tests/test_agentci_keystone.py::test_nested_quantifiers_are_refused[(a+)+$] PASSED [ 48%]
+tests/test_agentci_keystone.py::test_nested_quantifiers_are_refused[(a*b)*] PASSED [ 50%]
+tests/test_agentci_keystone.py::test_nested_quantifiers_are_refused[(x+){2,}] PASSED [ 51%]
+tests/test_agentci_keystone.py::test_nested_quantifiers_are_refused[((ab)+c)+] PASSED [ 52%]
+tests/test_agentci_keystone.py::test_nested_quantifiers_are_refused[(a|aa)+b+(c+)*] PASSED [ 53%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[(?i)can(no|')t share] PASSED [ 54%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[^ok [AB]$] PASSED [ 55%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[a+b*] PASSED [ 56%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[(ab)+] PASSED [ 57%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[[(+]+x] PASSED [ 58%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[\\(a+\\)+] PASSED [ 59%]
+tests/test_agentci_keystone.py::test_ordinary_patterns_are_accepted[(a)?] PASSED [ 60%]
+tests/test_agentci_keystone.py::test_slow_regex_is_cut_off_not_hanging_the_worker PASSED [ 61%]
+tests/test_agentci_keystone.py::test_attest_is_proved_signed_and_verifies PASSED [ 62%]
+tests/test_agentci_keystone.py::test_tampering_is_caught_every_way PASSED [ 63%]
+tests/test_agentci_keystone.py::test_prover_disagreement_fails_closed PASSED [ 64%]
+tests/test_agentci_keystone.py::test_prover_that_cannot_run_never_proves PASSED [ 65%]
+tests/test_agentci_keystone.py::test_offline_bundle_verifies_with_both_verifiers_and_fails_when_edited PASSED [ 66%]
+tests/test_agentci_keystone.py::test_routes PASSED                       [ 67%]
+tests/test_agentci_keystone.py::test_ci_client_exit_codes PASSED         [ 68%]
+tests/test_agentci_keystone.py::test_family_verifier_knows_the_schema PASSED [ 69%]
+tests/test_api_dx.py::test_bearer_key_is_told_the_header_name PASSED     [ 70%]
+tests/test_api_dx.py::test_no_key_is_told_where_to_get_one PASSED        [ 71%]
+tests/test_api_dx.py::test_mistyped_fabric_route_is_not_called_a_missing_service PASSED [ 72%]
+tests/test_api_dx.py::test_unknown_service_keeps_its_text_and_points_at_the_catalog PASSED [ 73%]
+tests/test_api_dx.py::test_other_errors_are_returned_untouched PASSED    [ 75%]
+tests/test_api_dx.py::test_json_without_content_type_gets_a_hint_and_keeps_the_fastapi_detail PASSED [ 76%]
+tests/test_api_dx.py::test_malformed_json_says_so PASSED                 [ 77%]
+tests/test_api_dx.py::test_field_errors_get_no_hint PASSED               [ 78%]
+tests/test_api_dx.py::test_oversize_decision_body_is_refused_before_parsing PASSED [ 79%]
+tests/test_api_dx.py::test_body_cap_applies_only_to_the_decision_call PASSED [ 80%]
+tests/test_api_dx.py::test_public_schema_gains_error_responses_and_a_decision_shape PASSED [ 81%]
+tests/test_api_dx.py::test_gateway_wires_the_helpers PASSED              [ 82%]
+tests/test_api_dx.py::test_nan_or_infinity_in_a_typed_field_is_a_422_not_a_500 PASSED [ 83%]
+tests/test_api_dx.py::test_json_safe_leaves_finite_values_alone PASSED   [ 84%]
+tests/test_grade_keystone.py::test_a_correct_run_is_ok_and_templates_keep_types PASSED [ 85%]
+tests/test_grade_keystone.py::test_a_record_that_does_not_verify_fails_the_run PASSED [ 86%]
+tests/test_grade_keystone.py::test_a_detector_that_misses_the_planted_defect_fails_the_run PASSED [ 87%]
+tests/test_grade_keystone.py::test_an_expected_refusal_is_ok_but_a_missing_refusal_is_not PASSED [ 88%]
+tests/test_grade_keystone.py::test_unexpected_4xx_is_refused_and_5xx_is_failed PASSED [ 89%]
+tests/test_grade_keystone.py::test_a_crashing_operation_costs_robustness_points PASSED [ 90%]
+tests/test_grade_keystone.py::test_every_product_has_a_scenario_and_a_test_glob PASSED [ 91%]
+tests/test_family_verify.py::test_verifier_covers_keystone_mcpgate_vericoding_and_the_peer_attestor PASSED [ 92%]
+tests/test_family_verify.py::test_tampering_the_artifact_or_the_record_is_caught PASSED [ 93%]
+tests/test_family_verify.py::test_chain_link_is_checked PASSED           [ 94%]
+tests/test_family_verify.py::test_unknown_schema_is_refused_not_silently_passed PASSED [ 95%]
+tests/test_family_verify.py::test_cli_verifies_a_bundle_directory PASSED [ 96%]
+tests/test_family_verify.py::test_family_bundle_embeds_the_family_verifier PASSED [ 97%]
+tests/test_family_verify.py::test_the_family_verifier_knows_every_ledger_schema PASSED [ 98%]
+tests/test_family_verify.py::test_a_governor_event_verifies_offline_and_tampering_fails PASSED [100%]
+
+=============================== warnings summary ===============================
+tests/test_agentci_keystone.py::test_ci_client_exit_codes
+  /usr/lib/python3/dist-packages/websockets/legacy/__init__.py:6: DeprecationWarning: websockets.legacy is deprecated; see https://websockets.readthedocs.io/en/stable/howto/upgrade.html for upgrade instructions
+    warnings.warn(  # deprecated in 14.0 - 2024-11-09
+
+tests/test_agentci_keystone.py::test_ci_client_exit_codes
+  /usr/lib/python3/dist-packages/uvicorn/protocols/websockets/websockets_impl.py:17: DeprecationWarning: websockets.server.WebSocketServerProtocol is deprecated
+    from websockets.server import WebSocketServerProtocol
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: /root/cain-studio-platform/reports/remediation/evidence/product_7_junit.xml -
+======================= 96 passed, 2 warnings in 18.84s ========================

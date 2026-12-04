@@ -1,0 +1,50 @@
+{
+  "schema": "cain42.sovereign.evo03.manifest.v1",
+  "generated": "2026-10-12",
+  "files": {
+    "CI_STATUS.md": {
+      "sha256": "889d0a439b080f0678263cacd75c0fd45b05cefeb6a5d3bff2b8ce33b468177f",
+      "size": 2408
+    },
+    "DEPLOYMENT_PREFLIGHT.md": {
+      "sha256": "6db8def8db8cd83a77fdd81b59a71148a43737c1f79dcb8918c4837fc291f199",
+      "size": 4219
+    },
+    "ENFORCEMENT_MATRIX.json": {
+      "sha256": "e64d81e5dbae7e8bad46ffba0b8a0a61ef41e4ce3dbe2cf46c3bde2fe9525b0f",
+      "size": 6462
+    },
+    "EVOLUTION-04-SPEC.md": {
+      "sha256": "a5e43df29196b0c81989b7f9a8b6cdaa7d09082d706d066d2958eb7b10eabbdd",
+      "size": 2898
+    },
+    "FINAL_REPORT.md": {
+      "sha256": "d5a57f8121f8a2b7a1596d6d072a8c0976b8c09d84f0158707c1a8d299abc023",
+      "size": 13416
+    },
+    "KIT_REMEDIATION.md": {
+      "sha256": "3fb4bcf16048f0a682a1881ede03790a7e5b189b2d8c4c429b566e4ef5eb7f72",
+      "size": 3033
+    },
+    "LANDLOCK_VALIDATION.md": {
+      "sha256": "5ac3287698a21e2d95f507c2f48a1ede2c5313f21c5bde305aa91fd89060701b",
+      "size": 4122
+    },
+    "TEST_RESULTS.md": {
+      "sha256": "8fbf43d1217f34b8417788e0a32c7dc83d2b83a6161bbbbfca751d7dc980447c",
+      "size": 4923
+    },
+    "THREAT_REGISTER.json": {
+      "sha256": "b96592e31bbea572e293cd478f33b2db2b39f78867b914a7819b5b49c8649d6a",
+      "size": 4356
+    },
+    "TRACEABILITY_MATRIX.json": {
+      "sha256": "a0986d5fb4dbe94eed3a6e161dfb8c534a3c3c961523736e92d8528b682fa4fa",
+      "size": 3163
+    },
+    "release_gate.json": {
+      "sha256": "e2c53e771d0a0ee363d65c9bd8edf5d86a7d22da6afbb8beb72853441fbf0161",
+      "size": 2327
+    }
+  }
+}

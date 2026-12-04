@@ -1,0 +1,264 @@
+{
+ "branch": "ironclad-prompt8-qualification",
+ "gates": {
+  "G01": {
+   "evidence": "evolution_07_regression: 471 passed / 0 failed / 0 errors / 0 skipped; evolution_08_regression: 57 passed / 0 failed / 0 errors / 0 skipped; evolution_09: 69 passed / 0 failed / 0 errors / 0 skipped; proxy_openshell_differential_regression: 198 passed / 0 failed / 0 errors / 0 skipped",
+   "limitations": "one host, one Python, run as root; counts from junit XML",
+   "mandatory_for_production": true,
+   "reproduce": "python3 scripts/sovereign/evidence_pipeline_e9.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Local test integrity",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G02": {
+   "evidence": "Evolution 9 threat-labelled tests by area: {'E9-D': (True, 3), 'E9-G': (True, 14), 'E9-L': (True, 1), 'E9-O': (True, 4), 'E9-R': (True, 8), 'E9-S': (True, 2), 'E9-T': (True, 6)} (all passed, count); Evolution 8's 22 scenarios re-run: 57 passed / 0 failed / 0 errors / 0 skipped; mutation: {'KILLED': 37} of 37 E9 source mutants",
+   "limitations": "mutants are hand-chosen single edits to the controls added in Evolution 9, not a random sample; fixtures are harmless tools in a temporary gate",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_09; python3 scripts/sovereign/mutation_e9.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Adversarial coverage and mutation",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G03": {
+   "evidence": "routes by classification: {'ENFORCED': 9, 'READ_ONLY_VERIFIED': 2, 'PARTIALLY_ENFORCED': 3, 'DISABLED': 1, 'OUT_OF_SCOPE_WITH_JUSTIFICATION': 4, 'NOT_TESTED': 4}; not enforced or not tested: ['R04', 'R05', 'R12', 'R17', 'R18', 'R19', 'R20']; files with an execution sink nobody traced: 73",
+   "limitations": "R04/R05/R12 still have an ungoverned default or a remote executor; R17-R20 untraced; production differs from source (see deployed_state per route)",
+   "mandatory_for_production": true,
+   "reproduce": "see EVOLUTION_9_EXECUTION_ROUTE_REGISTRY.json",
+   "scope": "local",
+   "status": "PARTIAL",
+   "title": "Enforcement-path parity",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G04": {
+   "evidence": "Evolution 7 isolation tests 30/30; Evolution 8 hostile-tool and containment tests within 57 passed / 0 failed / 0 errors / 0 skipped; the Evolution 9 shell op and write precondition run in the same worker",
+   "limitations": "process sandbox (namespaces, Landlock, seccomp, capability drop); not a VM; no cgroup limits",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_07/test_e7_worker_isolation.py tests/sovereign/evolution_08",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Worker isolation",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G05": {
+   "evidence": "multi-process single-use tests (separate OS processes, one ledger file) passed: True (3 ids); Evolution 7 ledger tests 20/20",
+   "limitations": "one SQLite file on one host; nothing here covers several hosts (G10)",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_09/test_e9_replay_multiprocess.py tests/sovereign/evolution_07/test_e7_ledger.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Replay and ledger integrity (one host)",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G06": {
+   "evidence": "Evolution 9 model: 12/12 properties hold, each with a SAT control and a detected mutant with a recorded counterexample (z3 5.1.0); link test passed: True; Evolution 8 route model re-run: 21/21 hold",
+   "limitations": "models of decision structure with digests and signatures as ideal functions; they do not prove the Python, SQLite, Ed25519 or Landlock; the link test checks names and test ids, the mutation run checks behaviour",
+   "mandatory_for_production": false,
+   "reproduce": "python3 verification/sovereign/e9_governance_receipts_z3.py; python3 -m pytest tests/sovereign/evolution_09/test_e9_formal_link.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Formal models and implementation linkage",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G07": {
+   "evidence": "100 samples, 0 errors; governed MCP call p50/p90/p99 70.371/74.44/87.304 ms with receipts vs 69.957/75.318/126.371 ms stubbed (same run, alternating); receipt sign p50 0.074 ms, verify 0.174 ms; fs_write p50 74.759 ms without / 72.542 ms with precondition; 4-process consume 1774.5/s",
+   "limitations": "PASS = measured without errors and reported; no latency target exists. Shared production VPS, synthetic sequential workload; not a deployment measurement",
+   "mandatory_for_production": false,
+   "reproduce": "python3 scripts/sovereign/benchmark_e9.py --json OUT",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Performance characterization",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G08": {
+   "evidence": "clean room on an export of cb2b0456c85b in an empty directory, network namespace unshared: verdict PASS; negative controls (altered, missing, extra file, altered manifest hash): {'altered_file': {'detected': True, 'expected_exit': 12, 'observed_exit': 12}, 'extra_file': {'detected': True, 'expected_exit': 13, 'observed_exit': 13}, 'forged_receipt': {'detected': True, 'expected_exit': 15, 'observed_exit': 15}, 'manifest_hash_edited': {'detected': True, 'expected_exit': 12, 'observed_exit': 12}, 'missing_file': {'detected': True, 'expected_exit': 11, 'observed_exit': 11}}",
+   "limitations": "same host, same interpreter and packages: local reproducibility, not independent reproduction. Unsigned bundle (no release key)",
+   "mandatory_for_production": true,
+   "reproduce": "scripts/sovereign/cleanroom_e9.sh",
+   "scope": "local",
+   "status": "PASS",
+   "title": "IHVRK integrity and clean-room reproduction",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G09": {
+   "evidence": "51 evidence files, 5 patterns, 0 hits; receipts carry output digests only (E9-R-005)",
+   "limitations": "pattern-based",
+   "mandatory_for_production": true,
+   "reproduce": "python3 scripts/sovereign/verify_evolution_09.py --dir reports/sovereign/evolution-09",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Secret and privacy scan",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G10": {
+   "evidence": "one host is available. The ledger is one SQLite file; a gate on another host would not see consumed nonces or revocations. EVOLUTION_9_DISTRIBUTED_CONSISTENCY.md states the design choice and what is missing",
+   "limitations": "needs a second failure domain and a strongly consistent nonce/revocation store",
+   "mandatory_for_production": false,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Multi-host consistency",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G11": {
+   "evidence": "no git remote (none); no hosted workflow ran",
+   "limitations": "needs a remote and an actual run",
+   "mandatory_for_production": true,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Hosted CI",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G12": {
+   "evidence": "nothing from Evolution 9 is deployed. The live gate runs the Evolution 7 export; OpenShell runs the local executor; the live sparselogic and visual-ide containers predate their fixes",
+   "limitations": "needs an authorized deployment and evidence from live traffic",
+   "mandatory_for_production": true,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Production-path enforcement",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G13": {
+   "evidence": "no hardware or TEE claim is made in Evolution 9",
+   "limitations": "becomes mandatory if a TEE or hardware root is claimed",
+   "mandatory_for_production": false,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "NOT_APPLICABLE",
+   "title": "Hardware attestation",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G14": {
+   "evidence": "no person outside the project has reviewed this work",
+   "limitations": "needs a qualified independent reviewer",
+   "mandatory_for_production": true,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Independent human review",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G15": {
+   "evidence": "receipt tests passed: True (8 ids): verify, tamper, refusal receipts, receipt-is-not-authorization, no output, ledger anchor, exact fields, unknown keys",
+   "limitations": "the receipt key lives in the gate process (same trust as the issuer key); no external transparency log",
+   "mandatory_for_production": false,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_09/test_e9_receipts.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Signed decision receipts",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G16": {
+   "evidence": "precondition tests passed: True (6 ids)",
+   "limitations": "optional per request; advisory lock only stops cooperating writers; applies to FS_WRITE, not to commands or tools",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_09/test_e9_precondition.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Authorization-to-execution binding (content precondition)",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G17": {
+   "evidence": "policy-governance and JIT tests passed: True (14 ids)",
+   "limitations": "library only: the running gate builds its rules in code and has no bundle loader",
+   "mandatory_for_production": false,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_09/test_e9_policy_governance.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Governed policy change",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G18": {
+   "evidence": "Evolution 8 cross-tenant tool-grant tests re-run; Evolution 9 rule tenant scoping (E9-G-006) and all-tenant ALLOW invariant (E9-G-003)",
+   "limitations": "tenants are labels asserted by the calling service (gate cannot authenticate end users)",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_08 tests/sovereign/evolution_09/test_e9_policy_governance.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Tenant isolation",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G19": {
+   "evidence": "start-up reconciliation to UNCERTAIN, NOT_EXECUTED vs UNKNOWN replies and no automatic retry are tested in Evolutions 7-8 (re-run here); exactly-once external effects are not achievable and are not claimed",
+   "limitations": "no idempotency keys toward external systems; a crash after the side effect and before the outcome record leaves UNCERTAIN for a person to resolve",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_08 -k 'restart or crash or lost'",
+   "scope": "local",
+   "status": "PARTIAL",
+   "title": "Recovery and idempotency semantics",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G20": {
+   "evidence": "Evolution 9 content for the Verification Center is prepared as a draft in this report directory but not published: publication needs the owner's authorization",
+   "limitations": "publish after authorization, then verify the served files against the manifest",
+   "mandatory_for_production": false,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Public Verification Center evidence integrity",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  },
+  "G21": {
+   "evidence": "source files recorded by SHA-256 in the manifest with the exact commit; package versions recorded; no SBOM generated for the gate; no signed provenance; bundle unsigned",
+   "limitations": "no SLSA level is claimed",
+   "mandatory_for_production": true,
+   "reproduce": "see EVOLUTION_9_SUPPLY_CHAIN_REPORT.md",
+   "scope": "local",
+   "status": "PARTIAL",
+   "title": "Supply-chain provenance",
+   "verified_at_utc": "2026-10-12T21:34:33Z",
+   "verified_commit": "3e9d1ce811c564d2ddab8ca39c696855bd48170e"
+  }
+ },
+ "local_gates_not_pass": [
+  "G03",
+  "G19",
+  "G21"
+ ],
+ "production_blockers": [
+  "G03",
+  "G11",
+  "G12",
+  "G14",
+  "G19",
+  "G21"
+ ],
+ "schema": "cain42.sovereign.evo09.release_gates.v1",
+ "source_revision": "3e9d1ce811c564d2ddab8ca39c696855bd48170e",
+ "statuses": [
+  "PASS",
+  "PARTIAL",
+  "BLOCKED",
+  "NOT_TESTED",
+  "NOT_APPLICABLE"
+ ],
+ "verdict": {
+  "independent_review": "INDEPENDENT_REVIEW_PENDING",
+  "local_engineering": "LOCAL_ENGINEERING_PARTIAL",
+  "note": "local gates describe this checkout on this host only; G03 is PARTIAL by design until the remaining routes are governed or disabled",
+  "production": "PRODUCTION_RELEASE_BLOCKED"
+ }
+}

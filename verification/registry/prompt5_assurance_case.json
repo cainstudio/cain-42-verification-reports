@@ -1,0 +1,49 @@
+{
+  "claims": [
+    {
+      "assumptions": [
+        "f=1 of n=4",
+        "in-process transport",
+        "finite campaign"
+      ],
+      "claim": "No two correct replicas commit conflicting values (tested scope)",
+      "evidence": "evidence/prompt5_real_engine_results.json",
+      "implementation": "platform-gateway/cain_pbft_engine_33.py",
+      "limitations": "not a proof; not production",
+      "result": "SUPPORTED_WITHIN_TESTED_SCOPE",
+      "test": "test_real_engine_byzantine.py"
+    },
+    {
+      "claim": "Invalid/placeholder signatures are rejected",
+      "implementation": "verify_e13.py / cain_action_proof_epoch6.py",
+      "result": "SUPPORTED_WITHIN_TESTED_SCOPE",
+      "test": "test_signature_regression.py"
+    },
+    {
+      "claim": "Rejected requests cause no execution effect",
+      "implementation": "MCPGate (mock)",
+      "limitations": "mock target, not production",
+      "result": "PARTIALLY_SUPPORTED",
+      "test": "test_e2e_enforcement.py / test_e2e_bypass.py"
+    },
+    {
+      "claim": "Production enforcement is bypass-resistant",
+      "limitations": "no isolated production adapter",
+      "result": "BLOCKED_BY_MISSING_EVIDENCE"
+    },
+    {
+      "claim": "Deployment exposure of historical defects",
+      "result": "BLOCKED_BY_MISSING_EVIDENCE"
+    },
+    {
+      "claim": "72h soak passed",
+      "result": "NOT_ASSESSED"
+    },
+    {
+      "claim": "Independent external reproduction",
+      "result": "NOT_IMPLEMENTED"
+    }
+  ],
+  "generated_at_utc": "2026-10-09T19:00:54Z",
+  "schema": "cain42.prompt5.assurance_case.v1"
+}

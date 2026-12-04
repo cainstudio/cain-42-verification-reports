@@ -1,0 +1,5 @@
+{
+  "source": "verification/registry/prompt5_catalog_dispositions.json",
+  "validator_output": "{\n  \"result\": \"VALID\",\n  \"denominator\": 8324,\n  \"totals\": {\n    \"TEST_REFERENCE_FOUND\": 6130,\n    \"IMPLEMENTATION_FOUND\": 888,\n    \"NOT_IMPLEMENTED\": 1306\n  },\n  \"totals_sum\": 8324,\n  \"critical_denominator\": 3346,\n  \"critical_totals\": {\n    \"TEST_REFERENCE_FOUND\": 2878,\n    \"IMPLEMENTATION_FOUND\": 468\n  },\n  \"critical_sum\": 3346,\n  \"problems\": []\n}\n",
+  "validator_rc": 0
+}

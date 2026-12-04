@@ -1,0 +1,276 @@
+{
+  "branch": "ironclad-prompt8-qualification",
+  "bundle_version": "7.0.0",
+  "evolution": 7,
+  "files": {
+    "ADVERSARIAL_RESULTS.md": {
+      "artifact_id": "E7-ART-60af8ad582",
+      "bytes": 28257,
+      "classification": "PUBLIC",
+      "sha256": "88415306ee69a7c76b70e61040ae21017a83fbbcd632a1d709b336a73e221adc"
+    },
+    "BASELINE_RECONCILIATION.md": {
+      "artifact_id": "E7-ART-d5a87b409a",
+      "bytes": 6679,
+      "classification": "PUBLIC",
+      "sha256": "bd954d50b9831cc0b07374d72d0687d227675601aa7a6a04f703ab36520ad434"
+    },
+    "ENFORCEMENT_COVERAGE.md": {
+      "artifact_id": "E7-ART-2b947672b4",
+      "bytes": 4749,
+      "classification": "PUBLIC",
+      "sha256": "8466aac6c5311a7f4f85ad900db39748bcbb68888b99e92c12ed8a303376257b"
+    },
+    "EVOLUTION_7_BENCHMARK_REPORT.md": {
+      "artifact_id": "E7-ART-a1058fd1b0",
+      "bytes": 2581,
+      "classification": "PUBLIC",
+      "sha256": "1afe3c495048da8aa1b591c520ca9dcf86f09adcc1e5c1bc00af6d20f4a5c202"
+    },
+    "EVOLUTION_7_IMPLEMENTATION_TO_CLAIM_GRAPH.json": {
+      "artifact_id": "E7-ART-4d5c234f10",
+      "bytes": 23203,
+      "classification": "PUBLIC",
+      "sha256": "cffaf899b374c6549e8155d130050827223920b41b7f772f345210525c0e3259"
+    },
+    "EVOLUTION_7_IP_INVENTION_LEDGER.md": {
+      "artifact_id": "E7-ART-23fa71503c",
+      "bytes": 9614,
+      "classification": "PUBLIC",
+      "sha256": "137f22b15a841081547183739550bc60ee25fb754a559cd2c5bb663e7715e1d0"
+    },
+    "EVOLUTION_7_MIGRATION_AND_ROLLBACK.md": {
+      "artifact_id": "E7-ART-964ff959bf",
+      "bytes": 2543,
+      "classification": "PUBLIC",
+      "sha256": "d2976b7fc997b92890d2e220359e047b68e6d0447504ef3bddda8e7715912fa4"
+    },
+    "EVOLUTION_7_SECURITY_GAP_REGISTER.json": {
+      "artifact_id": "E7-ART-0e94337414",
+      "bytes": 2359,
+      "classification": "PUBLIC",
+      "sha256": "20f634f8a2122b63a63520fe79594e880b16057eb64bc5d8f22a10311c2ec077"
+    },
+    "FINAL_REPORT.md": {
+      "artifact_id": "E7-ART-cad7ef3a8d",
+      "bytes": 10731,
+      "classification": "PUBLIC",
+      "sha256": "c0c228e49487d13d8da50adc26b330cc202d25ed38191fe23aed5964f4efb347"
+    },
+    "FORMAL_VERIFICATION.md": {
+      "artifact_id": "E7-ART-5cf3036d3b",
+      "bytes": 13533,
+      "classification": "PUBLIC",
+      "sha256": "1a64ab124f9bb05e7a5848fd25c011e8aff7d7736ede2bad158d43de14bdcd3e"
+    },
+    "IHVRK_REPRODUCTION.md": {
+      "artifact_id": "E7-ART-681924ac94",
+      "bytes": 5202,
+      "classification": "PUBLIC",
+      "sha256": "dbfab3c376712fc7cf98a355e8519483232098208f684d134672e1333a74ddea"
+    },
+    "JIT_PROTOCOL_REVIEW.md": {
+      "artifact_id": "E7-ART-128898ac64",
+      "bytes": 4435,
+      "classification": "PUBLIC",
+      "sha256": "168a956d4bac3280c2e1068fb21110166c7238b144ad718abedd74ed78a5070a"
+    },
+    "RELEASE_GATE.md": {
+      "artifact_id": "E7-ART-a1a56e5878",
+      "bytes": 4557,
+      "classification": "PUBLIC",
+      "sha256": "85d2ad9d700c9892f9a85531b69d6a0094520d39b56feff00b1151c4ec64053b"
+    },
+    "REPLAY_LEDGER_REVIEW.md": {
+      "artifact_id": "E7-ART-3da5f3fe9c",
+      "bytes": 3854,
+      "classification": "PUBLIC",
+      "sha256": "3cf1cf55a7fdd48abb8ea3d27943fda731d9ffae05987b096f8a1380ed40ae35"
+    },
+    "RESIDUAL_RISKS.md": {
+      "artifact_id": "E7-ART-82c0f1515e",
+      "bytes": 4069,
+      "classification": "PUBLIC",
+      "sha256": "d5da2003d941ab9df4e6bb1369c6b7ecca273f14440c5f05088c87dac63b953b"
+    },
+    "THREAT_MODEL.md": {
+      "artifact_id": "E7-ART-a2705f8432",
+      "bytes": 5375,
+      "classification": "PUBLIC",
+      "sha256": "2bb63d12ea010e2a175b56644acf0ce5f3288e5afbbd4f102d0cfaf15d057200"
+    },
+    "TRUST_MODEL.md": {
+      "artifact_id": "E7-ART-1d40b3d6ce",
+      "bytes": 2730,
+      "classification": "PUBLIC",
+      "sha256": "bac5f9ed0825d4729428a54942164c90b4765395c77a94ecfecc4ab51e8487cb"
+    },
+    "WORKER_ISOLATION_REVIEW.md": {
+      "artifact_id": "E7-ART-ea3bb0fc2d",
+      "bytes": 5389,
+      "classification": "PUBLIC",
+      "sha256": "f18c390473420528b8af3ac786e23d6cdcfacbc463fb8308e5164b5cfe39bb2d"
+    },
+    "baseline.json": {
+      "artifact_id": "E7-ART-aca6b74e85",
+      "bytes": 13070,
+      "classification": "PUBLIC",
+      "sha256": "32d6765f176d26e19455e1ebff622f8838775aa928f122d4af986d2856c61043"
+    },
+    "benchmark_results.json": {
+      "artifact_id": "E7-ART-41c7c9c242",
+      "bytes": 1722,
+      "classification": "PUBLIC",
+      "sha256": "75e45884566bb182ef86abe1982ead2f50df49c505b765f2af4583ade8ff42b1"
+    },
+    "claim_evidence_matrix.json": {
+      "artifact_id": "E7-ART-bff50ac042",
+      "bytes": 9555,
+      "classification": "PUBLIC",
+      "sha256": "234e8ed9925a7040fb22e57e53eafce8e4a5bdb0b5805794ba8bbdd9f91e68b3"
+    },
+    "classification.json": {
+      "artifact_id": "E7-ART-24c826929a",
+      "bytes": 1941,
+      "classification": "PUBLIC",
+      "sha256": "a3ca8b5f2cd997a8eead1b7fa9910635af47726a616055ccee848ef037d328df"
+    },
+    "cross_site_status.json": {
+      "artifact_id": "E7-ART-0aad566571",
+      "bytes": 293,
+      "classification": "PUBLIC",
+      "sha256": "ee980aae5c6a062a3c002f7fe2361d01917d172811fe3555b2d15d9fbcc142a5"
+    },
+    "enforcement_inventory.json": {
+      "artifact_id": "E7-ART-9043fb84d7",
+      "bytes": 5790,
+      "classification": "PUBLIC",
+      "sha256": "e2e8417c83164590558c70bc19f5a29f4f99c554617127e00aa7a52846a59944"
+    },
+    "environment.json": {
+      "artifact_id": "E7-ART-fdcb1e397f",
+      "bytes": 408,
+      "classification": "PUBLIC",
+      "sha256": "e529bb9e344fd3f0dfc1c25f2affc3294bc7b46643dff09a15aff6a31fac1074"
+    },
+    "evidence_index.json": {
+      "artifact_id": "E7-ART-2386c5c325",
+      "bytes": 9063,
+      "classification": "PUBLIC",
+      "sha256": "28742c3651829c5c76c0b156e59b3cbe4bdd335c4156645df38168f7faf8b5fc"
+    },
+    "formal_results.json": {
+      "artifact_id": "E7-ART-e1b8e18c31",
+      "bytes": 31990,
+      "classification": "PUBLIC",
+      "sha256": "b60dfffed099d883bd142d95da50c40b1caa4cc8cd82659de342450eb95c995a"
+    },
+    "mutation_results.json": {
+      "artifact_id": "E7-ART-42ad4d25be",
+      "bytes": 35189,
+      "classification": "PUBLIC",
+      "sha256": "cfb320eeb47d53d52fb3222bfd310261fb88ce5320dcad3fb5408fd0c39450be"
+    },
+    "production_path.json": {
+      "artifact_id": "E7-ART-8c6842c4db",
+      "bytes": 3453,
+      "classification": "PUBLIC",
+      "sha256": "9ec86879e0e01071a4bc2bf7a19b3bf76d727dfe3e91ae552c1b9399c65ff271"
+    },
+    "release_gate.json": {
+      "artifact_id": "E7-ART-c8972ecb1f",
+      "bytes": 5804,
+      "classification": "PUBLIC",
+      "sha256": "0cb9e7116fc162dd53cb44296c6f34acf43bd993586d9b49bf549efc9c6b540b"
+    },
+    "test_results.json": {
+      "artifact_id": "E7-ART-4b5772e1fd",
+      "bytes": 315453,
+      "classification": "PUBLIC",
+      "sha256": "b6b3fe3ccd39f074c4685f3ac761748a12d9e79f4c9279b73c0a78dec826ab9c"
+    },
+    "transcripts/01-pytest-evolution_07.txt": {
+      "artifact_id": "E7-ART-396fd98669",
+      "bytes": 60539,
+      "classification": "PUBLIC",
+      "sha256": "9d5be4274656f0bc05c0a2d8f2f6647b3f965509e6b04176eb11d53c2387f2ba"
+    },
+    "transcripts/02-pytest-talos_coder_product.txt": {
+      "artifact_id": "E7-ART-a6c625fc6d",
+      "bytes": 352,
+      "classification": "PUBLIC",
+      "sha256": "3082f14a0ffd812ded27bfd08f421ae8d856a0106587ecadfad9edc8f0dbab68"
+    },
+    "transcripts/03-pytest-regression_evolution_05_06.txt": {
+      "artifact_id": "E7-ART-2e48c85a87",
+      "bytes": 545,
+      "classification": "PUBLIC",
+      "sha256": "f76996ce7b9ad8666672acbf45c6ed32ff80ebf3f44520b90c1d5a47388581d3"
+    },
+    "transcripts/04-pytest-regression_evolution_02_04.txt": {
+      "artifact_id": "E7-ART-8626d27d7a",
+      "bytes": 503,
+      "classification": "PUBLIC",
+      "sha256": "4cc6b70d918ea037a4978cbc0a2c9e310d244452872b76d1ac4f358d98f862e6"
+    },
+    "transcripts/05-pytest-ihvrk_package.txt": {
+      "artifact_id": "E7-ART-4e5ca8bf7b",
+      "bytes": 616,
+      "classification": "PUBLIC",
+      "sha256": "4851c16883612cd8b124f40d37ed7121cd089debf88cd17ecbd5155453279433"
+    },
+    "transcripts/06-formal-models.txt": {
+      "artifact_id": "E7-ART-245896f646",
+      "bytes": 3116,
+      "classification": "PUBLIC",
+      "sha256": "1a05c5a253281b3e3a45b06ad33491b7fa23ddd4ac97b05e0eb55ff025e22fd6"
+    },
+    "transcripts/07-mutation.txt": {
+      "artifact_id": "E7-ART-dce003a3d0",
+      "bytes": 14739,
+      "classification": "PUBLIC",
+      "sha256": "c9f8df08e3bacd0ea13435148a60910f0f0c9b609c884bb5a9dfd94d99ffed5c"
+    },
+    "transcripts/08-benchmark.txt": {
+      "artifact_id": "E7-ART-12d4c17f00",
+      "bytes": 1733,
+      "classification": "PUBLIC",
+      "sha256": "cb75cd57c799a11a36472df1188599a042f393b8ea64b757b6d195b4dfdc2e6d"
+    },
+    "verify_evolution_07.py": {
+      "artifact_id": "E7-ART-e9b641b86f",
+      "bytes": 23169,
+      "classification": "PUBLIC",
+      "sha256": "563c50a78c54616b7209d59471165aa6600a2c887d0f62d4ab752b8ebc579c78"
+    }
+  },
+  "generated_at_epoch": 1791817234,
+  "related_kit": "auditor kit 8.3.1 (owner-signed; not modified or re-signed by this run)",
+  "release_gate": {
+    "local_development_gate": "PARTIAL",
+    "production_release_gate": "BLOCKED",
+    "verdict": "PARTIAL / PRODUCTION BLOCKED"
+  },
+  "run_id": "e7-20261012T144453Z-91ecf707",
+  "schema": "cain42.sovereign.evo07.manifest.v1",
+  "signature": {
+    "reason": "No release signing key is available to this pipeline and none was created: a self-generated key would have no trust root. Integrity is by SHA-256 only.",
+    "status": "UNSIGNED"
+  },
+  "source_revision": "310cf9920b6127e1e50977a17fdbb2cdc1c992d9",
+  "source_tree_digest": "bf41a3dab02f135dcd83cdbd2a204c20339328314d553d02caeccd98bd5b8fa4",
+  "tool_versions": {
+    "cryptography": "46.0.5",
+    "kernel": "7.0.0-38-generic",
+    "pytest": "9.0.2",
+    "python": "3.14.4",
+    "sqlite": "3.46.1",
+    "z3": "5.1.0"
+  },
+  "withdrawn_versions": [],
+  "working_tree": {
+    "clean": false,
+    "modified_tracked": 237,
+    "untracked": 134
+  }
+}

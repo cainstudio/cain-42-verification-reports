@@ -1,0 +1,13 @@
+2026-10-19T09:19:46Z 8088 governor-keystone 404
+2026-10-19T09:19:46Z 8098 governor-keystone 404
+2026-10-19T09:19:46Z 8088 approval-keystone 200
+2026-10-19T09:19:46Z 8098 approval-keystone 200
+2026-10-19T09:19:46Z 8088 broker-keystone 200
+2026-10-19T09:19:47Z 8098 broker-keystone 200
+2026-10-19T09:19:47Z 8088 keystone-ci 200
+2026-10-19T09:19:47Z 8098 keystone-ci 200
+2026-10-19T09:19:47Z 8088 codeguard-keystone 200
+2026-10-19T09:19:47Z 8098 codeguard-keystone 200
+session on 8088: 200
+40c charges alternating instances (agent cap 300c/30s): 8098:ALLOW 8088:ALLOW 8098:ALLOW 8088:ALLOW 8098:ALLOW 8088:ALLOW 8098:ALLOW 8088:TRIP 8098:DENY
+negative charge: DENY invalid_amount

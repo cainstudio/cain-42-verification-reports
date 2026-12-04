@@ -1,0 +1,39 @@
+{
+  "schema": "cain42.sovereign.evo04.cross_site_status.v1",
+  "run_id": "run-evo04-1791783464-d190f159",
+  "generated_at": "2026-10-12T05:37:44Z",
+  "kit_version": "8.3.1",
+  "kit_sha256": "7a42d69055a059207fbdc0f0f39c713507662cf707c737e6ad578694b0f222d6",
+  "sites": {
+    "cainstudio.online": {
+      "role": "Hosted AI Infrastructure Runtime & Managed Control Plane",
+      "verification_center_url": "https://cainstudio.online/verification-center/",
+      "kit_download_url": "https://cainstudio.online/evidence/auditor-kit/8.3.1/cain42-auditor-kit-8.3.1.zip",
+      "status": "ONLINE",
+      "withdrawn_830": true
+    },
+    "mcpgate.online": {
+      "role": "Self-Hosted Boundary Appliance & Verification Mirror",
+      "verification_center_url": "https://mcpgate.online/evidence/",
+      "kit_download_url": "https://mcpgate.online/evidence/auditor-kit/8.3.1/cain42-auditor-kit-8.3.1.zip",
+      "status": "ONLINE",
+      "withdrawn_830": true
+    },
+    "clawx.click": {
+      "role": "Independent Public Verification & Evidence Mirror",
+      "verification_center_url": "https://clawx.click/evidence/",
+      "kit_download_url": "https://clawx.click/evidence/auditor-kit/8.3.1/cain42-auditor-kit-8.3.1.zip",
+      "status": "ONLINE",
+      "withdrawn_830": true
+    }
+  },
+  "release_gate": {
+    "local_software_tests": "PASS",
+    "formal_model_checks": "PASS",
+    "kernel_containment": "PARTIAL",
+    "auditor_kit": "PASS",
+    "hosted_ci": "BLOCKED",
+    "production_deployment": "BLOCKED",
+    "overall_verdict": "BLOCKED"
+  }
+}

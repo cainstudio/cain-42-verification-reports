@@ -1,0 +1,63 @@
+{
+  "schema": "cain42.sovereign.evo04.baseline.v1",
+  "generated_at": "2026-10-12T05:20:00Z",
+  "source_provenance": {
+    "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+    "branch": "ironclad-prompt8-qualification",
+    "remotes": [],
+    "git_remote_status": "NONE_CONFIGURED",
+    "working_tree_clean": false,
+    "dirty_files_count": 213
+  },
+  "environment": {
+    "kernel": "Linux 7.0.0-38-generic",
+    "arch": "x86_64",
+    "landlock_abi": 8,
+    "active_lsms": "lockdown,capability,landlock,yama,apparmor,ima,evm",
+    "python": "3.14.4",
+    "cargo": "1.86.0"
+  },
+  "test_baseline": {
+    "test_evolution_3_mediated_launcher": {"passed": 9, "failed": 0, "skipped": 0, "exit_code": 0},
+    "test_sovereign_e3_landlock": {"passed": 11, "failed": 0, "skipped": 0, "exit_code": 0},
+    "test_sovereign_e3_resource_exhaustion": {"passed": 11, "failed": 0, "skipped": 0, "exit_code": 0},
+    "test_evolution_2_adversarial": {"passed": 17, "failed": 0, "skipped": 0, "exit_code": 0},
+    "ihvrk_tests": {"passed": 300, "failed": 0, "skipped": 0, "exit_code": 0},
+    "total_tests_passed": 348,
+    "total_tests_failed": 0
+  },
+  "ihvrk_baseline": {
+    "manifest_file_count": 68,
+    "standalone_verifier": "ihvrk/evidence/verify_ihvrk_evidence.py",
+    "verifier_result": "PASS",
+    "checks_passed": 9,
+    "checks_failed": 0,
+    "sample_ledger_verified": true,
+    "tampered_ledgers_rejected": 3
+  },
+  "live_endpoint_checks": {
+    "checked_at": "2026-10-12T05:07:04Z",
+    "domains": ["https://cainstudio.online", "https://mcpgate.online", "https://clawx.click"],
+    "endpoints": {
+      "cainstudio_verification_center": {"url": "https://cainstudio.online/verification-center/", "status": 200, "content_length": 41499},
+      "cainstudio_kit_830_zip": {"url": "https://cainstudio.online/evidence/auditor-kit/8.3.0/cain42-auditor-kit-8.3.0.zip", "status": 404},
+      "cainstudio_kit_830_withdrawn": {"url": "https://cainstudio.online/evidence/auditor-kit/8.3.0/WITHDRAWN.json", "status": 200, "content_length": 589},
+      "cainstudio_kit_831_zip": {"url": "https://cainstudio.online/evidence/auditor-kit/8.3.1/cain42-auditor-kit-8.3.1.zip", "status": 200, "content_length": 2448822, "sha256": "7a42d69055a059207fbdc0f0f39c713507662cf707c737e6ad578694b0f222d6"},
+      "mcpgate_kit_830_zip": {"url": "https://mcpgate.online/evidence/auditor-kit/8.3.0/cain42-auditor-kit-8.3.0.zip", "status": 404},
+      "mcpgate_kit_831_zip": {"url": "https://mcpgate.online/evidence/auditor-kit/8.3.1/cain42-auditor-kit-8.3.1.zip", "status": 200, "content_length": 2448822, "sha256": "7a42d69055a059207fbdc0f0f39c713507662cf707c737e6ad578694b0f222d6"},
+      "clawx_kit_830_zip": {"url": "https://clawx.click/evidence/auditor-kit/8.3.0/cain42-auditor-kit-8.3.0.zip", "status": 404},
+      "clawx_kit_831_zip": {"url": "https://clawx.click/evidence/auditor-kit/8.3.1/cain42-auditor-kit-8.3.1.zip", "status": 200, "content_length": 2448822, "sha256": "7a42d69055a059207fbdc0f0f39c713507662cf707c737e6ad578694b0f222d6"},
+      "cainstudio_health": {"url": "https://cainstudio.online/health", "status": 200},
+      "mcpgate_health": {"url": "https://mcpgate.online/health", "status": 200},
+      "clawx_health": {"url": "https://clawx.click/health", "status": 200}
+    }
+  },
+  "release_gate_dimensions": {
+    "local_software_tests": "PASS",
+    "kernel_containment": "PARTIAL",
+    "auditor_kit": "PASS",
+    "hosted_ci": "BLOCKED",
+    "production_deployment": "BLOCKED",
+    "overall_verdict": "BLOCKED"
+  }
+}

@@ -1,0 +1,866 @@
+{
+ "edges": [
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "caller:SO_PEERCRED uid of the proxy + MCPGate session",
+   "route": "R01",
+   "to": "decision:MCPGate policy, then CAIN JIT rule MCP-TOOL:<tool>:<tenant>"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "decision:MCPGate policy, then CAIN JIT rule MCP-TOOL:<tool>:<tenant>",
+   "route": "R01",
+   "to": "enforcement:TalosVerifyKernel.execute -> run_confined"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "enforcement:TalosVerifyKernel.execute -> run_confined",
+   "route": "R01",
+   "to": "effect:tool code execution"
+  },
+  {
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "caller:SO_PEERCRED uid",
+   "route": "R02",
+   "to": "decision:per-uid op set"
+  },
+  {
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "decision:per-uid op set",
+   "route": "R02",
+   "to": "enforcement:Gate.handle op tools_list"
+  },
+  {
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "enforcement:Gate.handle op tools_list",
+   "route": "R02",
+   "to": "effect:none (discovery)"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "caller:-",
+   "route": "R03",
+   "to": "decision:-"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "decision:-",
+   "route": "R03",
+   "to": "enforcement:StdioMCPProxy.run_talos"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "enforcement:StdioMCPProxy.run_talos",
+   "route": "R03",
+   "to": "effect:none (disabled methods)"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "IN_USE where `cain wrap` is used; not a hosted service",
+   "from": "caller:MCPGate session",
+   "route": "R04",
+   "to": "decision:MCPGate policy + capability"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "IN_USE where `cain wrap` is used; not a hosted service",
+   "from": "decision:MCPGate policy + capability",
+   "route": "R04",
+   "to": "enforcement:StdioMCPProxy.run (no TALOS)"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "IN_USE where `cain wrap` is used; not a hosted service",
+   "from": "enforcement:StdioMCPProxy.run (no TALOS)",
+   "route": "R04",
+   "to": "effect:child process tool execution"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE (MCPGate hosted path)",
+   "from": "caller:API key",
+   "route": "R05",
+   "to": "decision:MCPGate policy + capability"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE (MCPGate hosted path)",
+   "from": "decision:MCPGate policy + capability",
+   "route": "R05",
+   "to": "enforcement:mcp_proxy.handle_jsonrpc (remote host executes)"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE (MCPGate hosted path)",
+   "from": "enforcement:mcp_proxy.handle_jsonrpc (remote host executes)",
+   "route": "R05",
+   "to": "effect:remote tool execution"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE (Evolution 7), running the committed 310cf992 gate",
+   "from": "caller:SO_PEERCRED uid 1000 + owner hash",
+   "route": "R06",
+   "to": "decision:gate command allowlist + JIT TALOS-CODER-RUN"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE (Evolution 7), running the committed 310cf992 gate",
+   "from": "decision:gate command allowlist + JIT TALOS-CODER-RUN",
+   "route": "R06",
+   "to": "enforcement:TalosVerifyKernel.execute -> run_confined"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE (Evolution 7), running the committed 310cf992 gate",
+   "from": "enforcement:TalosVerifyKernel.execute -> run_confined",
+   "route": "R06",
+   "to": "effect:command execution"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "caller:SO_PEERCRED uid + owner hash",
+   "route": "R07",
+   "to": "decision:JIT FS-READ-SESSION / FS-WRITE-SESSION; optional if_match precondition (Evolution 9)"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "decision:JIT FS-READ-SESSION / FS-WRITE-SESSION; optional if_match precondition (Evolution 9)",
+   "route": "R07",
+   "to": "enforcement:TalosVerifyKernel.execute -> launcher FS_* payload"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "enforcement:TalosVerifyKernel.execute -> launcher FS_* payload",
+   "route": "R07",
+   "to": "effect:file read / write"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "caller:SO_PEERCRED uid granted 'python'",
+   "route": "R08",
+   "to": "decision:TALOS_GATE_ENABLE_CATALOG_PYTHON + JIT CATALOG-PYTHON-RUN"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "decision:TALOS_GATE_ENABLE_CATALOG_PYTHON + JIT CATALOG-PYTHON-RUN",
+   "route": "R08",
+   "to": "enforcement:TalosVerifyKernel.execute"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "enforcement:TalosVerifyKernel.execute",
+   "route": "R08",
+   "to": "effect:caller code execution"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_RUNNING (no cain-sandbox container on this host)",
+   "from": "caller:gateway API key -> tenant header",
+   "route": "R09",
+   "to": "decision:R08"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_RUNNING (no cain-sandbox container on this host)",
+   "from": "decision:R08",
+   "route": "R09",
+   "to": "enforcement:gate op python"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_RUNNING (no cain-sandbox container on this host)",
+   "from": "enforcement:gate op python",
+   "route": "R09",
+   "to": "effect:caller code execution"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE CONTAINER RUNS THE OLD IMAGE: UNPROTECTED in production until redeployed",
+   "from": "caller:gateway API key / ActionProof",
+   "route": "R10",
+   "to": "decision:R08"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE CONTAINER RUNS THE OLD IMAGE: UNPROTECTED in production until redeployed",
+   "from": "decision:R08",
+   "route": "R10",
+   "to": "enforcement:gate op python"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE CONTAINER RUNS THE OLD IMAGE: UNPROTECTED in production until redeployed",
+   "from": "enforcement:gate op python",
+   "route": "R10",
+   "to": "effect:caller code execution"
+  },
+  {
+   "classification": "DISABLED",
+   "deployed_state": "LIVE CONTAINER IS 19 h OLD (pre-11bfcf67): synthesis still runs in production behind the gateway API key: UNPROTECTED in production until redeployed",
+   "from": "caller:gateway API key",
+   "route": "R11",
+   "to": "decision:SPARSELOGIC_SYNTHESIS_ENABLED switch"
+  },
+  {
+   "classification": "DISABLED",
+   "deployed_state": "LIVE CONTAINER IS 19 h OLD (pre-11bfcf67): synthesis still runs in production behind the gateway API key: UNPROTECTED in production until redeployed",
+   "from": "decision:SPARSELOGIC_SYNTHESIS_ENABLED switch",
+   "route": "R11",
+   "to": "enforcement:main.synthesize (403 unless enabled)"
+  },
+  {
+   "classification": "DISABLED",
+   "deployed_state": "LIVE CONTAINER IS 19 h OLD (pre-11bfcf67): synthesis still runs in production behind the gateway API key: UNPROTECTED in production until redeployed",
+   "from": "enforcement:main.synthesize (403 unless enabled)",
+   "route": "R11",
+   "to": "effect:EDA tool execution on caller input"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE with the local executor (operator-only route; anonymous POST answers 403)",
+   "from": "caller:operator credential (frontier20 gate)",
+   "route": "R12",
+   "to": "decision:OpenShell agent policy, then (talos) gate SHELL_ALLOWED_PROGRAMS + JIT OPENSHELL-RUN"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE with the local executor (operator-only route; anonymous POST answers 403)",
+   "from": "decision:OpenShell agent policy, then (talos) gate SHELL_ALLOWED_PROGRAMS + JIT OPENSHELL-RUN",
+   "route": "R12",
+   "to": "enforcement:local: Popen in the gateway tree; talos: gate op shell -> TalosVerifyKernel.execute"
+  },
+  {
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE with the local executor (operator-only route; anonymous POST answers 403)",
+   "from": "enforcement:local: Popen in the gateway tree; talos: gate op shell -> TalosVerifyKernel.execute",
+   "route": "R12",
+   "to": "effect:command execution"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "caller:operator credential",
+   "route": "R13",
+   "to": "decision:route"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "decision:route",
+   "route": "R13",
+   "to": "enforcement:router"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "enforcement:router",
+   "route": "R13",
+   "to": "effect:verification run"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "caller:route-level",
+   "route": "R14",
+   "to": "decision:route"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "decision:route",
+   "route": "R14",
+   "to": "enforcement:_docker"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "enforcement:_docker",
+   "route": "R14",
+   "to": "effect:docker start/stop of lab nodes"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "caller:operator shell (CLI / tests only)",
+   "route": "R15",
+   "to": "decision:ref syntax check"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "decision:ref syntax check",
+   "route": "R15",
+   "to": "enforcement:load_version (no HTTP caller)"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "from": "enforcement:load_version (no HTTP caller)",
+   "route": "R15",
+   "to": "effect:repository code at a git ref executed in-process"
+  },
+  {
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "LIVE",
+   "from": "caller:API key",
+   "route": "R16",
+   "to": "decision:-"
+  },
+  {
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "LIVE",
+   "from": "decision:-",
+   "route": "R16",
+   "to": "enforcement:ast.parse only"
+  },
+  {
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "LIVE",
+   "from": "enforcement:ast.parse only",
+   "route": "R16",
+   "to": "effect:none (syntax check)"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "LIVE",
+   "from": "caller:API key + entitlement",
+   "route": "R17",
+   "to": "decision:per service"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "LIVE",
+   "from": "decision:per service",
+   "route": "R17",
+   "to": "enforcement:not traced one by one"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "LIVE",
+   "from": "enforcement:not traced one by one",
+   "route": "R17",
+   "to": "effect:per service"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "caller:unknown",
+   "route": "R18",
+   "to": "decision:unknown"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "decision:unknown",
+   "route": "R18",
+   "to": "enforcement:unknown"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "enforcement:unknown",
+   "route": "R18",
+   "to": "effect:unknown"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "caller:operator",
+   "route": "R19",
+   "to": "decision:own engines"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "decision:own engines",
+   "route": "R19",
+   "to": "enforcement:not traced"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "enforcement:not traced",
+   "route": "R19",
+   "to": "effect:kubectl / docker exec"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "caller:own",
+   "route": "R20",
+   "to": "decision:own"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "decision:own",
+   "route": "R20",
+   "to": "enforcement:not traced"
+  },
+  {
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "from": "enforcement:not traced",
+   "route": "R20",
+   "to": "effect:process execution"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "RUNNING",
+   "from": "caller:operator",
+   "route": "R21",
+   "to": "decision:-"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "RUNNING",
+   "from": "decision:-",
+   "route": "R21",
+   "to": "enforcement:systemd/cron"
+  },
+  {
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "RUNNING",
+   "from": "enforcement:systemd/cron",
+   "route": "R21",
+   "to": "effect:soak, cron, proofs"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "caller:see authorization",
+   "route": "R22",
+   "to": "decision:see authorization"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "decision:see authorization",
+   "route": "R22",
+   "to": "enforcement:see call_chain"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "from": "enforcement:see call_chain",
+   "route": "R22",
+   "to": "effect:see operation"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED (library only)",
+   "from": "caller:see authorization",
+   "route": "R23",
+   "to": "decision:see authorization"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED (library only)",
+   "from": "decision:see authorization",
+   "route": "R23",
+   "to": "enforcement:see call_chain"
+  },
+  {
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED (library only)",
+   "from": "enforcement:see call_chain",
+   "route": "R23",
+   "to": "effect:see operation"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "caller:-",
+   "kind": "caller",
+   "label": "-"
+  },
+  {
+   "id": "caller:API key",
+   "kind": "caller",
+   "label": "API key"
+  },
+  {
+   "id": "caller:API key + entitlement",
+   "kind": "caller",
+   "label": "API key + entitlement"
+  },
+  {
+   "id": "caller:MCPGate session",
+   "kind": "caller",
+   "label": "MCPGate session"
+  },
+  {
+   "id": "caller:SO_PEERCRED uid",
+   "kind": "caller",
+   "label": "SO_PEERCRED uid"
+  },
+  {
+   "id": "caller:SO_PEERCRED uid + owner hash",
+   "kind": "caller",
+   "label": "SO_PEERCRED uid + owner hash"
+  },
+  {
+   "id": "caller:SO_PEERCRED uid 1000 + owner hash",
+   "kind": "caller",
+   "label": "SO_PEERCRED uid 1000 + owner hash"
+  },
+  {
+   "id": "caller:SO_PEERCRED uid granted 'python'",
+   "kind": "caller",
+   "label": "SO_PEERCRED uid granted 'python'"
+  },
+  {
+   "id": "caller:SO_PEERCRED uid of the proxy + MCPGate session",
+   "kind": "caller",
+   "label": "SO_PEERCRED uid of the proxy + MCPGate session"
+  },
+  {
+   "id": "caller:gateway API key",
+   "kind": "caller",
+   "label": "gateway API key"
+  },
+  {
+   "id": "caller:gateway API key -> tenant header",
+   "kind": "caller",
+   "label": "gateway API key -> tenant header"
+  },
+  {
+   "id": "caller:gateway API key / ActionProof",
+   "kind": "caller",
+   "label": "gateway API key / ActionProof"
+  },
+  {
+   "id": "caller:operator",
+   "kind": "caller",
+   "label": "operator"
+  },
+  {
+   "id": "caller:operator credential",
+   "kind": "caller",
+   "label": "operator credential"
+  },
+  {
+   "id": "caller:operator credential (frontier20 gate)",
+   "kind": "caller",
+   "label": "operator credential (frontier20 gate)"
+  },
+  {
+   "id": "caller:operator shell (CLI / tests only)",
+   "kind": "caller",
+   "label": "operator shell (CLI / tests only)"
+  },
+  {
+   "id": "caller:own",
+   "kind": "caller",
+   "label": "own"
+  },
+  {
+   "id": "caller:route-level",
+   "kind": "caller",
+   "label": "route-level"
+  },
+  {
+   "id": "caller:see authorization",
+   "kind": "caller",
+   "label": "see authorization"
+  },
+  {
+   "id": "caller:unknown",
+   "kind": "caller",
+   "label": "unknown"
+  },
+  {
+   "id": "decision:-",
+   "kind": "decision",
+   "label": "-"
+  },
+  {
+   "id": "decision:JIT FS-READ-SESSION / FS-WRITE-SESSION; optional if_match precondition (Evolution 9)",
+   "kind": "decision",
+   "label": "JIT FS-READ-SESSION / FS-WRITE-SESSION; optional if_match precondition (Evolution 9)"
+  },
+  {
+   "id": "decision:MCPGate policy + capability",
+   "kind": "decision",
+   "label": "MCPGate policy + capability"
+  },
+  {
+   "id": "decision:MCPGate policy, then CAIN JIT rule MCP-TOOL:<tool>:<tenant>",
+   "kind": "decision",
+   "label": "MCPGate policy, then CAIN JIT rule MCP-TOOL:<tool>:<tenant>"
+  },
+  {
+   "id": "decision:OpenShell agent policy, then (talos) gate SHELL_ALLOWED_PROGRAMS + JIT OPENSHELL-RUN",
+   "kind": "decision",
+   "label": "OpenShell agent policy, then (talos) gate SHELL_ALLOWED_PROGRAMS + JIT OPENSHELL-RUN"
+  },
+  {
+   "id": "decision:R08",
+   "kind": "decision",
+   "label": "R08"
+  },
+  {
+   "id": "decision:SPARSELOGIC_SYNTHESIS_ENABLED switch",
+   "kind": "decision",
+   "label": "SPARSELOGIC_SYNTHESIS_ENABLED switch"
+  },
+  {
+   "id": "decision:TALOS_GATE_ENABLE_CATALOG_PYTHON + JIT CATALOG-PYTHON-RUN",
+   "kind": "decision",
+   "label": "TALOS_GATE_ENABLE_CATALOG_PYTHON + JIT CATALOG-PYTHON-RUN"
+  },
+  {
+   "id": "decision:gate command allowlist + JIT TALOS-CODER-RUN",
+   "kind": "decision",
+   "label": "gate command allowlist + JIT TALOS-CODER-RUN"
+  },
+  {
+   "id": "decision:own",
+   "kind": "decision",
+   "label": "own"
+  },
+  {
+   "id": "decision:own engines",
+   "kind": "decision",
+   "label": "own engines"
+  },
+  {
+   "id": "decision:per service",
+   "kind": "decision",
+   "label": "per service"
+  },
+  {
+   "id": "decision:per-uid op set",
+   "kind": "decision",
+   "label": "per-uid op set"
+  },
+  {
+   "id": "decision:ref syntax check",
+   "kind": "decision",
+   "label": "ref syntax check"
+  },
+  {
+   "id": "decision:route",
+   "kind": "decision",
+   "label": "route"
+  },
+  {
+   "id": "decision:see authorization",
+   "kind": "decision",
+   "label": "see authorization"
+  },
+  {
+   "id": "decision:unknown",
+   "kind": "decision",
+   "label": "unknown"
+  },
+  {
+   "id": "effect:EDA tool execution on caller input",
+   "kind": "effect",
+   "label": "EDA tool execution on caller input"
+  },
+  {
+   "id": "effect:caller code execution",
+   "kind": "effect",
+   "label": "caller code execution"
+  },
+  {
+   "id": "effect:child process tool execution",
+   "kind": "effect",
+   "label": "child process tool execution"
+  },
+  {
+   "id": "effect:command execution",
+   "kind": "effect",
+   "label": "command execution"
+  },
+  {
+   "id": "effect:docker start/stop of lab nodes",
+   "kind": "effect",
+   "label": "docker start/stop of lab nodes"
+  },
+  {
+   "id": "effect:file read / write",
+   "kind": "effect",
+   "label": "file read / write"
+  },
+  {
+   "id": "effect:kubectl / docker exec",
+   "kind": "effect",
+   "label": "kubectl / docker exec"
+  },
+  {
+   "id": "effect:none (disabled methods)",
+   "kind": "effect",
+   "label": "none (disabled methods)"
+  },
+  {
+   "id": "effect:none (discovery)",
+   "kind": "effect",
+   "label": "none (discovery)"
+  },
+  {
+   "id": "effect:none (syntax check)",
+   "kind": "effect",
+   "label": "none (syntax check)"
+  },
+  {
+   "id": "effect:per service",
+   "kind": "effect",
+   "label": "per service"
+  },
+  {
+   "id": "effect:process execution",
+   "kind": "effect",
+   "label": "process execution"
+  },
+  {
+   "id": "effect:remote tool execution",
+   "kind": "effect",
+   "label": "remote tool execution"
+  },
+  {
+   "id": "effect:repository code at a git ref executed in-process",
+   "kind": "effect",
+   "label": "repository code at a git ref executed in-process"
+  },
+  {
+   "id": "effect:see operation",
+   "kind": "effect",
+   "label": "see operation"
+  },
+  {
+   "id": "effect:soak, cron, proofs",
+   "kind": "effect",
+   "label": "soak, cron, proofs"
+  },
+  {
+   "id": "effect:tool code execution",
+   "kind": "effect",
+   "label": "tool code execution"
+  },
+  {
+   "id": "effect:unknown",
+   "kind": "effect",
+   "label": "unknown"
+  },
+  {
+   "id": "effect:verification run",
+   "kind": "effect",
+   "label": "verification run"
+  },
+  {
+   "id": "enforcement:Gate.handle op tools_list",
+   "kind": "enforcement",
+   "label": "Gate.handle op tools_list"
+  },
+  {
+   "id": "enforcement:StdioMCPProxy.run (no TALOS)",
+   "kind": "enforcement",
+   "label": "StdioMCPProxy.run (no TALOS)"
+  },
+  {
+   "id": "enforcement:StdioMCPProxy.run_talos",
+   "kind": "enforcement",
+   "label": "StdioMCPProxy.run_talos"
+  },
+  {
+   "id": "enforcement:TalosVerifyKernel.execute",
+   "kind": "enforcement",
+   "label": "TalosVerifyKernel.execute"
+  },
+  {
+   "id": "enforcement:TalosVerifyKernel.execute -> launcher FS_* payload",
+   "kind": "enforcement",
+   "label": "TalosVerifyKernel.execute -> launcher FS_* payload"
+  },
+  {
+   "id": "enforcement:TalosVerifyKernel.execute -> run_confined",
+   "kind": "enforcement",
+   "label": "TalosVerifyKernel.execute -> run_confined"
+  },
+  {
+   "id": "enforcement:_docker",
+   "kind": "enforcement",
+   "label": "_docker"
+  },
+  {
+   "id": "enforcement:ast.parse only",
+   "kind": "enforcement",
+   "label": "ast.parse only"
+  },
+  {
+   "id": "enforcement:gate op python",
+   "kind": "enforcement",
+   "label": "gate op python"
+  },
+  {
+   "id": "enforcement:load_version (no HTTP caller)",
+   "kind": "enforcement",
+   "label": "load_version (no HTTP caller)"
+  },
+  {
+   "id": "enforcement:local: Popen in the gateway tree; talos: gate op shell -> TalosVerifyKernel.execute",
+   "kind": "enforcement",
+   "label": "local: Popen in the gateway tree; talos: gate op shell -> TalosVerifyKernel.execute"
+  },
+  {
+   "id": "enforcement:main.synthesize (403 unless enabled)",
+   "kind": "enforcement",
+   "label": "main.synthesize (403 unless enabled)"
+  },
+  {
+   "id": "enforcement:mcp_proxy.handle_jsonrpc (remote host executes)",
+   "kind": "enforcement",
+   "label": "mcp_proxy.handle_jsonrpc (remote host executes)"
+  },
+  {
+   "id": "enforcement:not traced",
+   "kind": "enforcement",
+   "label": "not traced"
+  },
+  {
+   "id": "enforcement:not traced one by one",
+   "kind": "enforcement",
+   "label": "not traced one by one"
+  },
+  {
+   "id": "enforcement:router",
+   "kind": "enforcement",
+   "label": "router"
+  },
+  {
+   "id": "enforcement:see call_chain",
+   "kind": "enforcement",
+   "label": "see call_chain"
+  },
+  {
+   "id": "enforcement:systemd/cron",
+   "kind": "enforcement",
+   "label": "systemd/cron"
+  },
+  {
+   "id": "enforcement:unknown",
+   "kind": "enforcement",
+   "label": "unknown"
+  }
+ ],
+ "note": "derived from EVOLUTION_9_EXECUTION_ROUTE_REGISTRY.json; a route's edges carry its classification, so an ungoverned crossing is visible as such",
+ "schema": "cain42.sovereign.evo09.trust_boundary_graph.v1"
+}

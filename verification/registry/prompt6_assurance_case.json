@@ -1,0 +1,60 @@
+{
+  "schema": "cain42.prompt6.assurance_case.v1",
+  "generated_at_utc": "2026-10-09T18:40:00Z",
+  "claims": [
+    {
+      "id": "A-01", "text": "Correct replicas do not commit conflicting values at the same position (tested scope).",
+      "result": "SUPPORTED_WITHIN_TESTED_SCOPE", "provenance": "in_process_engine",
+      "assumptions": ["n=4, f=1, Q=3", "in-process transport", "finite campaign"],
+      "evidence": ["verification/evidence/prompt5_real_engine_results.json"],
+      "limitations": ["not socket transport", "not a proof", "not production"],
+      "independent_review": false, "numerator": 6, "denominator": 6
+    },
+    {
+      "id": "A-02", "text": "PBFT message authentication accepts a valid Ed25519 signature and rejects a tampered signature or wrong cluster over a real TCP socket.",
+      "result": "SUPPORTED_WITHIN_TESTED_SCOPE", "provenance": "socket_transport",
+      "assumptions": ["127.0.0.1 loopback", "single peer endpoint", "real PBFTMessage serialization/auth"],
+      "evidence": ["verification/evidence/prompt6_socket_transport.json"],
+      "limitations": ["transport-level only, not full consensus", "no multi-process cluster"],
+      "independent_review": false, "numerator": 3, "denominator": 3
+    },
+    {
+      "id": "A-03", "text": "Rejected requests cause no execution effect.",
+      "result": "PARTIALLY_SUPPORTED", "provenance": "mock",
+      "assumptions": ["mock effect counter"],
+      "evidence": ["verification/tests/test_e2e_enforcement.py", "verification/tests/test_e2e_bypass.py"],
+      "limitations": ["mock target, not production"],
+      "independent_review": false
+    },
+    {
+      "id": "A-04", "text": "Production enforcement is bypass-resistant.",
+      "result": "BLOCKED_BY_MISSING_EVIDENCE", "provenance": "none",
+      "assumptions": [], "evidence": [], "limitations": ["no isolated production adapter"],
+      "independent_review": false
+    },
+    {
+      "id": "A-05", "text": "Historical defects were not deployed.",
+      "result": "BLOCKED_BY_MISSING_EVIDENCE", "provenance": "none",
+      "assumptions": [], "evidence": ["verification/registry/prompt5_defect_exposure.json"],
+      "limitations": ["no deployment artifact linkage"], "independent_review": false
+    },
+    {
+      "id": "A-06", "text": "The 72-hour soak passed.",
+      "result": "NOT_ASSESSED", "provenance": "none", "assumptions": [], "evidence": [],
+      "limitations": ["soak running, not complete"], "independent_review": false
+    },
+    {
+      "id": "A-07", "text": "The kit has been independently reproduced by a separate person.",
+      "result": "NOT_IMPLEMENTED", "provenance": "none", "assumptions": [], "evidence": [],
+      "limitations": ["no external reviewer"], "independent_review": false
+    },
+    {
+      "id": "A-08", "text": "Catalog dispositions account for the full denominator.",
+      "result": "SUPPORTED_WITHIN_TESTED_SCOPE", "provenance": "source_review",
+      "assumptions": ["one primary disposition per record"],
+      "evidence": ["verification/registry/prompt5_catalog_dispositions.json"],
+      "limitations": ["existence is not working functionality"],
+      "independent_review": false, "numerator": 8324, "denominator": 8324
+    }
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "schema": "cain42.ironclad.security_test_results.v2",
+  "generated_at_utc": "2026-10-10T15:15:00Z",
+  "git_commit": "db444fc7647496d2cf13190ef350e3540123ac85",
+  "git_branch": "ironclad-prompt2",
+  "python_version": "3.14.4",
+  "environment": "Linux 7.0.0-34-generic x86_64",
+  "overall_status": "PASS",
+  "summary": {
+    "total_suites": 10,
+    "total_tests_executed": 212,
+    "passed": 212,
+    "failed": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "pass_rate_percentage": 100.0
+  },
+  "suites": [
+    {
+      "suite_id": "SUITE-01",
+      "name": "Phase 4 Execution Enforcement & Anti-Replay",
+      "command": "pytest tests/test_ironclad_phase4_enforcement.py -v",
+      "passed": 6,
+      "failed": 0,
+      "duration_seconds": 0.44,
+      "tests": [
+        "test_downstream_state_store_contract",
+        "test_jit_capability_token_lifecycle",
+        "test_replay_attack_rejected_fail_closed",
+        "test_tampered_signature_rejected_fail_closed",
+        "test_expired_capability_token_rejected_fail_closed",
+        "test_revoked_principal_and_scope_mismatch_rejected_fail_closed"
+      ]
+    },
+    {
+      "suite_id": "SUITE-02",
+      "name": "Human Verification Kit Adversarial Suite",
+      "command": "pytest tests/test_human_verification_kit_adversarial.py -v",
+      "passed": 7,
+      "failed": 0,
+      "duration_seconds": 0.42,
+      "tests": [
+        "test_baseline_verification_passes",
+        "test_missing_evidence_file_fails_closed",
+        "test_tampered_artifact_fails_closed",
+        "test_tampered_merkle_fixture_fails_closed",
+        "test_tampered_signature_fails_closed",
+        "test_arithmetic_count_mismatch_fails_closed",
+        "test_malformed_json_fails_closed"
+      ]
+    },
+    {
+      "suite_id": "SUITE-03",
+      "name": "Human Verification Kit Standalone Verification (Zero-Dep)",
+      "command": "python3 platform-gateway/frontend/evidence/verify/verify.py",
+      "passed": 29,
+      "failed": 0,
+      "duration_seconds": 0.035,
+      "tests": [
+        "Checks 1-18: Evidence artifact SHA-256 digests match manifest",
+        "Checks 19-20: Manifest self-consistency and schema",
+        "Checks 21-23: RFC 6962 Merkle inclusion proofs",
+        "Checks 24-25: RFC 6962 Merkle consistency proofs",
+        "Checks 26-27: PBFT Quorum Certificate schema and threshold signatures",
+        "Checks 28-29: Test count arithmetic consistency"
+      ]
+    },
+    {
+      "suite_id": "SUITE-04",
+      "name": "Release Archive Reproducibility Engine",
+      "command": "python3 verification/reproduce.py",
+      "passed": 1,
+      "failed": 0,
+      "duration_seconds": 0.05,
+      "details": {
+        "files_checked": 166,
+        "release_archives_verified": 8,
+        "unexpected_files": 0,
+        "digest_mismatches": 0
+      }
+    },
+    {
+      "suite_id": "SUITE-05",
+      "name": "Verification Kit Archive Adversarial Suite",
+      "command": "pytest verification/tests/test_kit_adversarial.py -v",
+      "passed": 6,
+      "failed": 0,
+      "duration_seconds": 0.08,
+      "tests": [
+        "test_tampered_digest_fails",
+        "test_missing_file_fails",
+        "test_tampered_merkle_proof_fails",
+        "test_tampered_signature_fails",
+        "test_arithmetic_distortion_fails",
+        "test_clean_environment_passes"
+      ]
+    },
+    {
+      "suite_id": "SUITE-06",
+      "name": "Baseline Ironclad Test Suite",
+      "command": "pytest verification/tests/ -q",
+      "passed": 68,
+      "failed": 0,
+      "duration_seconds": 0.38,
+      "tests_count": 68
+    },
+    {
+      "suite_id": "SUITE-07",
+      "name": "Action & Effect Contract Enforcement Suite",
+      "command": "pytest tests/test_ironclad.py -q",
+      "passed": 13,
+      "failed": 0,
+      "duration_seconds": 0.45,
+      "tests_count": 13
+    },
+    {
+      "suite_id": "SUITE-08",
+      "name": "ClawX Surface Verification Suite",
+      "command": "pytest tests/test_clawx_site.py -q",
+      "passed": 29,
+      "failed": 0,
+      "duration_seconds": 0.33,
+      "tests_count": 29
+    },
+    {
+      "suite_id": "SUITE-09",
+      "name": "CAIN-42 Truth Registry Parity Suite",
+      "command": "pytest tests/test_cain42_truth_registry.py -v",
+      "passed": 4,
+      "failed": 0,
+      "duration_seconds": 0.12,
+      "tests_count": 4
+    },
+    {
+      "suite_id": "SUITE-10",
+      "name": "CAIN-42 Public Truth Layer & Claims Audit Suite",
+      "command": "pytest tests/test_cain42_public_truth_layer.py -v",
+      "passed": 50,
+      "failed": 0,
+      "duration_seconds": 2.22,
+      "tests_count": 50
+    }
+  ],
+  "live_consensus_negative_security_checks": {
+    "target_cluster": "cain-mr-01",
+    "verified_sequence": 9855,
+    "tampered_signature_check": "BLOCKED_FAIL_CLOSED (InvalidSignature)",
+    "below_quorum_threshold_check": "BLOCKED_FAIL_CLOSED (InsufficientSignatures: 2 < 3)",
+    "unknown_signer_check": "BLOCKED_FAIL_CLOSED (SignerNotValidator)"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "CAIN-42 evidence record",
+  "type": "object",
+  "required": [
+    "path_or_url",
+    "sha256",
+    "evidence_category",
+    "producer"
+  ],
+  "properties": {
+    "path_or_url": {
+      "type": "string"
+    },
+    "sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "bytes": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "evidence_category": {
+      "type": "string"
+    },
+    "producer": {
+      "type": "string"
+    },
+    "limitations": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,101 @@
+{
+  "schema": "cain42.ironclad.remediation_graph.v1",
+  "generated_at_utc": "2026-10-10T13:56:16Z",
+  "items": [
+    {
+      "id": "REM-001",
+      "title": "Establish Independent Third-Party Reviewer Verification Pipeline",
+      "severity": "CRITICAL",
+      "category": "governance",
+      "description": "All published verification runs are currently operator-run or clean-room executed by the system itself. No independent third party has published an external reproduction report.",
+      "reproduction_procedure": "Inspect verification/registry/claims.json reviewer fields (all 'none' or 'operator-run').",
+      "owner_role": "Principal Verification Engineer",
+      "acceptance_test": "Complete end-to-end execution of verification kit by an external clean-room environment with signed third-party attestation.",
+      "evidence_artifact": "verification/reports/THIRD_PARTY_ATTESTATION.json",
+      "dependencies": [],
+      "release_gate_consequence": "Blocks GATE-6 (Independent Clean-Room Reproducibility)."
+    },
+    {
+      "id": "REM-002",
+      "title": "Resolve Live PBFT Consensus Divergence on cain-mr-01",
+      "severity": "CRITICAL",
+      "category": "consensus",
+      "description": "GET /api/v1/live-cluster/status reports agreement=false with node-2 quarantined, causing live hosted consensus to be in a degraded state.",
+      "reproduction_procedure": "curl -s https://cainstudio.online/api/v1/live-cluster/status | jq '{agreement: .agreement, nodes: [.nodes[].state]}'",
+      "owner_role": "Cluster Operations Lead",
+      "acceptance_test": "4/4 nodes reporting NORMAL state, agreement=true, identical commit_index across all regions.",
+      "evidence_artifact": "artifacts/consensus/LIVE_AGREEMENT_HEALTH.json",
+      "dependencies": [],
+      "release_gate_consequence": "Blocks GATE-1 (Byzantine Consensus Quorum Liveness)."
+    },
+    {
+      "id": "REM-003",
+      "title": "Reconcile Contradictory Public Claims Across Three Surfaces",
+      "severity": "HIGH",
+      "category": "documentation",
+      "description": "Public sites claim '4 servers in 4 regions' for cain-mr-01 when deploy record shows 3 hosts; claim 200/200 invariants when 0 execute against production code; claim 'soak passed' when live cluster drifted.",
+      "reproduction_procedure": "pytest tests/test_cain42_public_truth_layer.py",
+      "owner_role": "Platform Governance Lead",
+      "acceptance_test": "Zero banned or contradicted claims in test_cain42_public_truth_layer.py; full parity with CAIN42_TRUTH_REGISTRY.json.",
+      "evidence_artifact": "verification/registry/cain42-truth.json",
+      "dependencies": [
+        "REM-002"
+      ],
+      "release_gate_consequence": "Blocks GATE-7 (Public Truth & Documentation Parity)."
+    },
+    {
+      "id": "REM-004",
+      "title": "Enforce Strict Process Sandbox Isolation to Prevent MCPGate Bypasses",
+      "severity": "HIGH",
+      "category": "enforcement",
+      "description": "Agents calling raw os/subprocess utilities directly bypass MCPGate interception unless execution occurs inside an isolated sandbox.",
+      "reproduction_procedure": "pytest verification/tests/test_e2e_bypass.py",
+      "owner_role": "Security Systems Architect",
+      "acceptance_test": "All tool invocations outside MCPGate dropped by sandbox seccomp filter.",
+      "evidence_artifact": "cain/isolation/sandbox.py",
+      "dependencies": [],
+      "release_gate_consequence": "Blocks GATE-3 (Transparent Non-Bypassable Enforcement)."
+    },
+    {
+      "id": "REM-005",
+      "title": "Reconcile Monetization Catalog Stubs and Unimplemented Tiers",
+      "severity": "HIGH",
+      "category": "catalog",
+      "description": "1,306 monetization items are completely unimplemented; 6,130 items are test references only. Reconcile marketing claims with true implementation denominators.",
+      "reproduction_procedure": "python3 verification/scripts/validate_catalog.py",
+      "owner_role": "Commercial Strategy Lead",
+      "acceptance_test": "Catalog accurately partitions implemented products from prototypes and plans; public documentation discloses exact denominators.",
+      "evidence_artifact": "verification/ironclad/CATALOG_RECONCILIATION.json",
+      "dependencies": [
+        "REM-003"
+      ],
+      "release_gate_consequence": "Blocks GATE-7 (Public Truth & Documentation Parity)."
+    },
+    {
+      "id": "REM-006",
+      "title": "Correct Invention Atlas Discrepancy (-6 Delta)",
+      "severity": "MEDIUM",
+      "category": "ip",
+      "description": "Documentation references 1,686 mechanisms; current atlas JSON contains 1,680 mechanisms. Regenerate atlas or update documentation.",
+      "reproduction_procedure": "python3 scripts/ip/build_invention_atlas.py",
+      "owner_role": "IP Register Architect",
+      "acceptance_test": "Exact parity between doc counts and artifacts/ip/CAIN42_INVENTION_ATLAS.json.",
+      "evidence_artifact": "verification/ironclad/ATLAS_RECONCILIATION.json",
+      "dependencies": [],
+      "release_gate_consequence": "Blocks GATE-7 (Public Truth & Documentation Parity)."
+    },
+    {
+      "id": "REM-007",
+      "title": "Resolve Unexpected Files in reproduce.py Archive Verification",
+      "severity": "MEDIUM",
+      "category": "verification",
+      "description": "verification/reproduce.py fails because additional release archives were added to verification/releases/ after MANIFEST.json generation.",
+      "reproduction_procedure": "python3 verification/reproduce.py",
+      "owner_role": "Verification Infrastructure Lead",
+      "acceptance_test": "python3 verification/reproduce.py exits with 0 and zero unexpected files.",
+      "evidence_artifact": "verification/MANIFEST.json",
+      "dependencies": [],
+      "release_gate_consequence": "Blocks GATE-6 (Independent Clean-Room Reproducibility)."
+    }
+  ]
+}

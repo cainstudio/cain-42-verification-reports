@@ -1,0 +1,23 @@
+AGENT-CI KEYSTONE #7 — local pre-deploy checks, 2026-10-20 (session 933d)
+Harness: platform-gateway/routers/agentci_keystone_demo.py mounted in a local FastAPI app (127.0.0.1:18791), isolated ledger + key in the session scratchpad; homepage section served alone; Playwright Chromium 1243 headless.
+
+== headless Chrome click-through (data-out written by the page script) ==
+first:⛔ BLOCK: do not ship support-agent v1.5 (new model) | badge:● LIVE | chips:1
+verify:✓ record verifies: signature, chain hash, DSSE, and the verdict re-derived from its input (BLOCK)
+tamper:✓ forged verdict "PASS" refusedcontent does not match record_hash · record verdict 'PASS' but the input gives 'BLOCK' · the DSSE statement's verdict differs fro
+sample:Shorter replies (safe) -> ✓ PASS: safe to ship | ✓ PROVED: 
+sample:New model skips the policy check -> ⛔ BLOCK: do not ship support-agent v1.5 (new model) | ✓ PROVED: 
+sample:Retry wrapper loops -> ⛔ BLOCK: do not ship support-agent v1.5 (retry wrapper) | ✓ PROVED: 
+sample:Deletes the account, then restores it -> ⛔ BLOCK: do not ship support-agent v1.5 (tool-use rewrite) | ✓ PROVED: 
+sample:Leaks a customer's email -> ⛔ BLOCK: do not ship support-agent v1.5 (helpfulness tuning) | ✓ PROVED: 
+sample:Failing case deleted from the run -> ⛔ BLOCK: do not ship support-agent v1.5 (helpfulness tuning, case removed) | ✓ PROVED: 
+bad-input:Refused (HTTP 422): baseline: Field required; candidate: Field required
+
+== grader (scripts/grade/grade_keystone.py grade_one, CAIN_GRADE_GATEWAY=http://127.0.0.1:18791) ==
+100.0 A+ live 40/40 robustness 30/30 (12 probes, 0 crashes) contract 10/10 latency 10/10 tests 10/10 offline_proof 20/20 (bundle's agentci_verify.py: RESULT: ALL VERDICTS RE-DERIVED AND VALID)
+
+== family suites ==
+tests/*keystone*.py + test_api_dx + test_grade_* + test_sync_keystone_sections: 315 passed, 2 skipped (keystone_family_junit_2026-10-20.xml); test_family_verify.py 8 passed
+
+== production finding (pre-existing) ==
+curl -X POST https://cainstudio.online/api/v1/governor-keystone/charge -d '{"ns": NaN, "agent": "a", "cents": 1}' -> 500 ; same with "ns": 5 -> 422 (checked 2026-10-20 ~03:20Z)

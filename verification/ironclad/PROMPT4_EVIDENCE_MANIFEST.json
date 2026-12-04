@@ -1,0 +1,89 @@
+{
+  "schema": "cain42.ironclad.evidence_manifest.v4",
+  "generated_at_utc": "2026-10-10T16:30:00Z",
+  "git_commit": "a0b9bc53",
+  "git_branch": "ironclad-prompt4",
+  "file_count": 20,
+  "files": {
+    "deploy/multi-region/terraform/multicloud_mesh.tf": {
+      "sha256": "763e200535f0683bbfef8b2307864d69cdf5254df69f4ec1eaebc3d666cfdf80",
+      "bytes": 4644
+    },
+    "deploy/multi-region/validate_multicloud_config.py": {
+      "sha256": "3da4526f47eaf004a99f4893f21cb59f3b0b4a6b5bec2fa281dc81ecb49f3619",
+      "bytes": 3533
+    },
+    "scripts/ironclad/release_gate_engine.py": {
+      "sha256": "d6eb269f201f625b927f58f02289108555f072e3c6587d6ae490f970f7a91b75",
+      "bytes": 19587
+    },
+    "tests/test_ironclad_phase2_persistence_recovery.py": {
+      "sha256": "f46feab4def0450b09fbdf406340a5a0be26f2fc61be9d8413c30689cfcef2c7",
+      "bytes": 5400
+    },
+    "tests/test_release_gate_engine_adversarial.py": {
+      "sha256": "0a672eb8ec870fe6f353f11bbcb3cd156d795a975600b46a146e2fdc603d9d64",
+      "bytes": 7191
+    },
+    "verification/ironclad/PROMPT4_BASELINE_REPRODUCTION.md": {
+      "sha256": "2636cf35d17dde9485d16758bd63701fae0e0d781232d887f22aa7b2065cf9f0",
+      "bytes": 6282
+    },
+    "verification/ironclad/PROMPT4_DEPLOYMENT_RUNBOOK.md": {
+      "sha256": "6d4fbeee66d8f790181f9b6b065fca08842264e5872c490ac9d3dc6e0ee3e62a",
+      "bytes": 2669
+    },
+    "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/ISOLATION_RUNBOOK.md": {
+      "sha256": "bbca113530c8ad23e6776db9c826398e3138f5c16349c677ffe188ef8dc5f93e",
+      "bytes": 4911
+    },
+    "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/README.md": {
+      "sha256": "23cd400aa5763ad4b6c31013bad37d67d6493b284129ecdfabea90a1e8b8185d",
+      "bytes": 3362
+    },
+    "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/REVIEWER_CHECKLIST.md": {
+      "sha256": "9312311fa41e564208f0822b19e440dd40382901c6f8646a11061758bba24bfa",
+      "bytes": 6108
+    },
+    "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/REVIEW_ATTESTATION_TEMPLATE.md": {
+      "sha256": "6a2520898b83d040426fedabf7c6e241d83c323ce8f6934d177994dfb5b4a65d",
+      "bytes": 3644
+    },
+    "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/STATUS_DISCLOSURE.json": {
+      "sha256": "ec8673902e24f286dc4365f42046b71704ea01a4b201db52d657571ac58a5056",
+      "bytes": 1131
+    },
+    "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/THREAT_MODEL_AND_SECURITY_BOUNDARIES.md": {
+      "sha256": "2f823c9bcb68f68d969579d4a19b671fc3e56e3a7d150822af22cb258bf6c478",
+      "bytes": 5917
+    },
+    "verification/ironclad/PROMPT4_FAILURE_DOMAIN_AUDIT.md": {
+      "sha256": "164b9aaef18bbc43aeae7f3fde8172ba3ba50ca75a0b4086bafab4f1c5d58c6e",
+      "bytes": 5440
+    },
+    "verification/ironclad/PROMPT4_FINAL_REPORT.md": {
+      "sha256": "4f57425751102f0e3eb4cff24d9d68a81a0e16c9a1c50f2043ecd5446ac42d25",
+      "bytes": 11481
+    },
+    "verification/ironclad/PROMPT4_PUBLIC_CLAIM_AUDIT.md": {
+      "sha256": "60c8152c074404cf646f6c6aa44f122eadbdac1c6dee2eaec9ee01e83687f310",
+      "bytes": 4573
+    },
+    "verification/ironclad/PROMPT4_RELEASE_GATE_MATRIX.json": {
+      "sha256": "b51e0b1362da2b51ff0e2455556ba7e4a4df3da38b9e9d09f8fde5fd774660d7",
+      "bytes": 5948
+    },
+    "verification/ironclad/PROMPT4_REMAINING_BLOCKERS.md": {
+      "sha256": "497107378c35bc701ec16d2ba818059a21f8b5f4cbb7eb47bd1c3730d5a355ff",
+      "bytes": 7344
+    },
+    "verification/ironclad/PROMPT4_REMEDIATION_MATRIX.json": {
+      "sha256": "36e8865ccc4600cc99445a2370794839625974e7af6e794889d502cea094c852",
+      "bytes": 5946
+    },
+    "verification/ironclad/PROMPT4_SECURITY_AND_SUPPLY_CHAIN_AUDIT.md": {
+      "sha256": "97821ff238aa7f6d05c7fdde1995eeb2ef34f44aa37bb7eb0e0380e839742a0d",
+      "bytes": 3017
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": "cain42.sovereign.evo06.test_results.v1",
+  "run_id": "run-evo06-1791787132-d190f159",
+  "results": {
+    "tests/test_cain_extension_hypervisor.py": {
+      "target": "tests/test_cain_extension_hypervisor.py",
+      "exit_code": 0,
+      "duration_seconds": 4.03,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "output_summary": "============================== 11 passed in 2.73s ==============================",
+      "success": true
+    },
+    "tests/test_cain_plugin_sentinel.py": {
+      "target": "tests/test_cain_plugin_sentinel.py",
+      "exit_code": 0,
+      "duration_seconds": 2.772,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "output_summary": "============================== 7 passed in 1.43s ===============================",
+      "success": true
+    },
+    "tests/test_sovereign_sync_daemon.py": {
+      "target": "tests/test_sovereign_sync_daemon.py",
+      "exit_code": 0,
+      "duration_seconds": 2.522,
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "output_summary": "============================== 11 passed in 1.17s ==============================",
+      "success": true
+    },
+    "tests/test_sovereign_extension_adversarial.py": {
+      "target": "tests/test_sovereign_extension_adversarial.py",
+      "exit_code": 0,
+      "duration_seconds": 3.353,
+      "passed": 8,
+      "failed": 0,
+      "skipped": 0,
+      "output_summary": "============================== 8 passed in 2.02s ===============================",
+      "success": true
+    }
+  },
+  "total_passed": 37,
+  "total_failed": 0
+}

@@ -1,0 +1,108 @@
+{
+ "checks": [
+  {
+   "check": "schema",
+   "detail": "cain42.external_reproduction.v1",
+   "ok": true
+  },
+  {
+   "check": "nonce_length",
+   "detail": 25,
+   "ok": true
+  },
+  {
+   "check": "attestor_identity",
+   "detail": {
+    "email": true,
+    "name": true,
+    "organization": true
+   },
+   "ok": true
+  },
+  {
+   "check": "no_cain_code_imported",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "independence_statement",
+   "detail": 88,
+   "ok": true
+  },
+  {
+   "check": "project_affiliation_false",
+   "detail": true,
+   "ok": false
+  },
+  {
+   "check": "environment_complete",
+   "detail": {
+    "cryptography": true,
+    "os": true,
+    "python": true
+   },
+   "ok": true
+  },
+  {
+   "check": "merkle_root",
+   "detail": "63868034b46e901f2cec392cd25c22ab947516e594543e02155857a9c31c5ac9",
+   "ok": true
+  },
+  {
+   "check": "bundle_zip_sha256",
+   "detail": "484f4dfe54cc83de618f3ff420427afacacb5a3201ae3309590435336e63096f",
+   "ok": true
+  },
+  {
+   "check": "manifest_sha256",
+   "detail": "c0fa080c79d6a0af0289b351c2a8366f3fb3512e99189aa9d577565df6228f54",
+   "ok": true
+  },
+  {
+   "check": "file_count",
+   "detail": 240,
+   "ok": true
+  },
+  {
+   "check": "result_ok",
+   "detail": true,
+   "ok": true
+  },
+  {
+   "check": "checks_passed",
+   "detail": 55,
+   "ok": true
+  },
+  {
+   "check": "checks_total",
+   "detail": 55,
+   "ok": true
+  },
+  {
+   "check": "result_merkle",
+   "detail": "63868034b46e901f2cec392cd25c22ab947516e594543e02155857a9c31c5ac9",
+   "ok": true
+  },
+  {
+   "check": "timestamp_present",
+   "detail": "2026-11-17T00:00:00Z",
+   "ok": true
+  },
+  {
+   "check": "commands_present",
+   "detail": 4,
+   "ok": true
+  },
+  {
+   "check": "signature",
+   "detail": "",
+   "ok": true
+  }
+ ],
+ "checks_passed": 17,
+ "checks_total": 18,
+ "evidence_class": "INVALID",
+ "note": "A valid attestation means this named attestor signed this result. It does not make the attestor a certification body.",
+ "ok": false,
+ "schema": "cain42.external_reproduction.verification.v1"
+}

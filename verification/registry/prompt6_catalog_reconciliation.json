@@ -1,0 +1,26 @@
+{
+  "arithmetic": "888 + 6130 + 1306 = 8324",
+  "critical_denominator": 3346,
+  "critical_sum": 3346,
+  "critical_totals": {
+    "IMPLEMENTATION_FOUND": 468,
+    "TEST_REFERENCE_FOUND": 2878
+  },
+  "denominator": 8324,
+  "duplicate_ids": 0,
+  "generated_at_utc": "2026-10-09T19:16:23Z",
+  "prompt6_flag_resolution": {
+    "critical_change": "3,346 (Prompt 4 denominator) vs 2,878 (Prompt 5 TEST_REFERENCE_FOUND subset): 2,878 is one disposition, not the denominator; the critical denominator is 3,346 = 468+2,878",
+    "flagged": "'NOT_IMPLEMENTED: 1' and '306' could not account for 8324",
+    "resolution": "the figure was 1,306, not '1' and '306'; 888+6130+1306 = 8324 exactly"
+  },
+  "schema": "cain42.prompt6.catalog_reconciliation.v1",
+  "status_sum": 8324,
+  "status_totals": {
+    "IMPLEMENTATION_FOUND": 888,
+    "NOT_IMPLEMENTED": 1306,
+    "TEST_REFERENCE_FOUND": 6130
+  },
+  "unclassified": 0,
+  "unique_ids": 8324
+}

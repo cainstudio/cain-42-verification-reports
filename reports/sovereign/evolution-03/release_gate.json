@@ -1,0 +1,66 @@
+{
+  "schema": "cain42.sovereign.evo03.release_gate.v1",
+  "generated": "2026-10-12",
+  "dimensions": {
+    "production_deployment": {
+      "status": "BLOCKED",
+      "evidence": "eaf8d4fa has no production path (MCPGate runs nowhere in production, SDK not distributed); hosted /mcp lacks kernel enforcement; nothing deployed in Evolution 3"
+    },
+    "hosted_ci": {
+      "status": "BLOCKED",
+      "evidence": "no git remote; no hosted CI run exists. LOCAL clean checkout PASS (275) at bfe0637e"
+    },
+    "kernel_containment": {
+      "status": "PARTIAL",
+      "evidence": "stdio tool servers: Landlock (opt-in, measured) + seccomp; hosted tool bodies: none; Landlock not active in any production process"
+    },
+    "auditor_kit": {
+      "status": "PASS",
+      "evidence": "8.3.0 withdrawn (404 x3, WITHDRAWN.json x3), 8.3.1 served x3 = local bytes, cain42_verify PASS_INTEGRITY; preserved 8.3.0 bytes match; trust anchor operator-asserted (limitation, not failure)"
+    }
+  },
+  "mandatory_conditions": [
+    {
+      "condition": "reviewed allowlist fix deployed on the intended production path",
+      "met": false
+    },
+    {
+      "condition": "no supported execution route bypasses authorization or quarantine",
+      "met": false,
+      "why": "direct access to tool servers; hosted tool bodies unconfined"
+    },
+    {
+      "condition": "critical protected operations have the claimed enforcement boundary",
+      "met": false
+    },
+    {
+      "condition": "Landlock verified active in the actual production process",
+      "met": false,
+      "why": "not configured in production"
+    },
+    {
+      "condition": "required security tests executed by a real CI provider",
+      "met": false
+    },
+    {
+      "condition": "no required test fails or is silently skipped",
+      "met": true,
+      "why": "LOCAL: 0 failed, 0 skipped"
+    },
+    {
+      "condition": "kit confidentiality remediation complete",
+      "met": true
+    },
+    {
+      "condition": "artifact provenance/hashes/signatures verifiable",
+      "met": true
+    },
+    {
+      "condition": "proof-stage and key-management risks not misrepresented",
+      "met": true
+    }
+  ],
+  "verdict": "BLOCKED",
+  "local_development_gate": "PASS",
+  "why": "Three of four dimensions are BLOCKED or PARTIAL; five mandatory conditions are unmet."
+}

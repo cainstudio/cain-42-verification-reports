@@ -1,0 +1,36 @@
+{
+ "exit_code": 0,
+ "files_verified": 28,
+ "meaning": "integrity and consistency checked; recorded test results are ASSERTIONS, not re-run here",
+ "mode": "integrity",
+ "recorded": {
+  "evolution_08_tests": 57,
+  "formal": "21/21",
+  "gates": {
+   "G01": "PASS",
+   "G02": "PASS",
+   "G03": "PARTIAL",
+   "G04": "PASS",
+   "G05": "PASS",
+   "G06": "PASS",
+   "G07": "PASS",
+   "G08": "PASS",
+   "G09": "PASS",
+   "G10": "BLOCKED",
+   "G11": "BLOCKED",
+   "G12": "BLOCKED",
+   "G13": "NOT_REQUIRED",
+   "G14": "BLOCKED"
+  },
+  "mutation": {
+   "KILLED": 36
+  },
+  "tests": {
+   "evolution_07_regression": "471/471",
+   "evolution_08": "57/57",
+   "mcp_proxy_regression": "104/104"
+  }
+ },
+ "verdict": "PASS",
+ "verifier": "verify_evolution_08.py"
+}

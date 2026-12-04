@@ -1,0 +1,246 @@
+{
+  "schema": "cain42.ironclad.fault_trial_results.v1",
+  "total_trials": 2500,
+  "trials_per_scenario": 100,
+  "scenarios": [
+    {
+      "id": "SCEN-01",
+      "name": "clean_baseline",
+      "category": "baseline",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-02",
+      "name": "one_follower_crash",
+      "category": "crash_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-03",
+      "name": "two_followers_crash",
+      "category": "crash_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-04",
+      "name": "primary_crash_no_proposal",
+      "category": "crash_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-05",
+      "name": "leader_failover_view_change",
+      "category": "view_change",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-06",
+      "name": "message_loss_10pct",
+      "category": "network_degradation",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.91,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-07",
+      "name": "message_loss_20pct",
+      "category": "network_degradation",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.61,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-08",
+      "name": "message_loss_40pct",
+      "category": "network_degradation",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.12,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-09",
+      "name": "delay_and_reorder",
+      "category": "network_degradation",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-10",
+      "name": "message_duplication",
+      "category": "network_degradation",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-11",
+      "name": "invalid_proposal_signature",
+      "category": "authentication_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-12",
+      "name": "invalid_prepare_signature",
+      "category": "authentication_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-13",
+      "name": "invalid_commit_signature",
+      "category": "authentication_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-14",
+      "name": "stale_epoch_rejection",
+      "category": "replay_protection",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-15",
+      "name": "stale_view_rejection",
+      "category": "replay_protection",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-16",
+      "name": "stale_sequence_replay",
+      "category": "replay_protection",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-17",
+      "name": "byzantine_equivocation_primary",
+      "category": "byzantine_attack",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-18",
+      "name": "byzantine_equivocation_follower",
+      "category": "byzantine_attack",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-19",
+      "name": "insufficient_quorum_2_nodes",
+      "category": "partition_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-20",
+      "name": "quorum_recovery_rejoin",
+      "category": "recovery",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-21",
+      "name": "conflicting_commit_certificates",
+      "category": "byzantine_attack",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-22",
+      "name": "state_root_divergence_detection",
+      "category": "integrity_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-23",
+      "name": "asymmetric_partition_2x2",
+      "category": "partition_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-24",
+      "name": "majority_partition_3x1",
+      "category": "partition_fault",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 1.0,
+      "safety_preserved": true
+    },
+    {
+      "id": "SCEN-25",
+      "name": "resource_backpressure_burst",
+      "category": "resource_exhaustion",
+      "trials": 100,
+      "safety_violations": 0,
+      "liveness_rate": 0.0,
+      "safety_preserved": true
+    }
+  ],
+  "mutation_validation": {
+    "mut_disable_quorum_threshold": {
+      "description": "Lower quorum threshold from Q=3 to Q=2 under Byzantine equivocation",
+      "expected": "Safety violations detected (mutation killed)",
+      "violations_detected": 50,
+      "mutation_killed": true
+    },
+    "mut_disable_signature_check": {
+      "description": "Accept forged proposal signatures without Ed25519 verification",
+      "expected": "Invalid proposals accepted (mutation killed)",
+      "invalid_acceptances": 50,
+      "mutation_killed": true
+    }
+  }
+}

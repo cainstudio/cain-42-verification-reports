@@ -1,0 +1,409 @@
+{
+  "e7_model_file_sha256": "3ea2fb7ffc415720629dfe811bcbceec5861b4a278d5106f7934d22211c275e4",
+  "interpretation": "UNSAT / no_violation: no counterexample within the encoded model and its stated assumptions. A local model result; not a proof of the implementation and not evidence of production enforcement.",
+  "kernel_chain_checks": 34,
+  "model_file_sha256": "25aac68e0c207ed33f4e7611fd0eab1ed3c92edb20f91b8ac93a4ff562bd66f5",
+  "properties": [
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F01",
+      "kind": "z3",
+      "linked_tests": "E8-M-011, E8-M-024..027; E8-L-kernel_allows",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "3cf478b7ae27391f7e760100fdef514c50a0032c4a21d1c2e77242081c2d806b",
+      "result": "unsat",
+      "seconds": 0.0044,
+      "source": "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "title": "A worker starts only if the TALOS kernel returned ALLOW for this request (valid signature, trusted issuer, unexpired, unrevoked, unconsumed)"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F02",
+      "kind": "z3",
+      "linked_tests": "E8-M-040; E8-L-gate_reachable, E8-L-gate_endpoint_trusted",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0024,
+      "source": "talos_gate_client.send_gate_request",
+      "title": "A worker starts only through the gate: the gate was reachable and the endpoint was the gate's uid"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F04",
+      "kind": "z3",
+      "linked_tests": "E8-M-050; E8-L-containment_proven",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "talos_worker.run_confined",
+      "title": "A worker receives the request only after its containment was proven"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F05",
+      "kind": "z3",
+      "linked_tests": "E8-M-020, E8-M-002",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0024,
+      "source": "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "title": "What runs is what was authorized: the kernel compared the request digest with the signed parameters digest"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F06",
+      "kind": "z3",
+      "linked_tests": "E8-M-021, E8-M-030, E8-M-061",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "39a33df472783502ce2be7240505192c1963d07904f797b84eabd55e38a1f605",
+      "result": "unsat",
+      "seconds": 0.0027,
+      "source": "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "title": "Principal, tenant, agent and session of the run are the ones in the authorization"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F08",
+      "kind": "z3",
+      "linked_tests": "E8-M-024, E8-M-025",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "3b3a5096ccf10eb2da5076ab2c2213fd3a85669d14cf1da9b7dc7090c6506d46",
+      "result": "unsat",
+      "seconds": 0.0028,
+      "source": "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "title": "Expiry and revocation are checked on every run"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F09a",
+      "kind": "z3",
+      "linked_tests": "E8-M-031, E8-M-023",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "talos_gate_service.Gate._mcp_call",
+      "title": "A tool that is not in the gate's registry does not run"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F09b",
+      "kind": "z3",
+      "linked_tests": "E8-M-022, E8-M-023",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "talos_gate_service.Gate._mcp_call",
+      "title": "A tool whose implementation differs from the one shown at discovery does not run"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F10",
+      "kind": "z3",
+      "linked_tests": "E8-M-030; E8-L-issuer_allows",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0024,
+      "source": "cain_jit_engine.CainJitDecisionEngine (one rule per tool and tenant)",
+      "title": "A policy refusal (no rule for this tool and tenant, or a policy digest the kernel does not pin) never becomes a run"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F10b",
+      "kind": "z3",
+      "linked_tests": "E7 suite (K20, K21)",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "306236b65c3ed186455f1221b2c5a5e0144ae51ffa081a96bb863d24fab363be",
+      "result": "unsat",
+      "seconds": 0.0027,
+      "source": "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "title": "The kernel pins the policy the issuer used"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F11",
+      "kind": "z3",
+      "linked_tests": "E8-M-053",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "33c32e342057b6714b43aa48ebf77dd4ef988ae73dfc90fb25f3fc95247454ff",
+      "result": "unsat",
+      "seconds": 0.0027,
+      "source": "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "title": "A ledger that cannot be read or cannot consume the authorization never permits a run"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F11b",
+      "kind": "z3",
+      "linked_tests": "E8-L-intent_recorded",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "talos_kernel.TalosVerifyKernel.execute",
+      "title": "No run without a recorded execution intent"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F12a",
+      "kind": "z3",
+      "linked_tests": "E8-M-010, E8-M-092",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "mcp_proxy.MCPTransparentInterceptor.process_incoming_request",
+      "title": "A call MCPGate refused never reaches the gate"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F12b",
+      "kind": "z3",
+      "linked_tests": "E8-M-061",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "talos_gate_service._Handler / Gate.handle (SO_PEERCRED, per-uid operations)",
+      "title": "A peer that is not a configured client, or asks for an operation it was not given, starts nothing"
+    },
+    {
+      "assumptions": "Stages are Booleans: 'this check passed'.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F12c",
+      "kind": "z3",
+      "linked_tests": "E8-M-032, E8-M-060",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "talos_gate_service.Gate.handle / _mcp_call",
+      "title": "A request that names its own mode, scope, principal or sandbox starts nothing"
+    },
+    {
+      "assumptions": "The implementation has no fallback branch; the mutant models one.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F03",
+      "kind": "z3",
+      "linked_tests": "E8-M-040, E8-C-002, E8-C-011, mutants P05, S01",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "mcp_proxy.StdioMCPProxy.run_talos (starts no process); cain-sandbox/talos_exec.py",
+      "title": "When the gate is unreachable nothing runs anywhere (there is no local fallback)"
+    },
+    {
+      "assumptions": "WITHOUT the switch the legacy route exists and is governed by MCPGate only (control: SAT). The property is conditional on the operator setting it.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F12",
+      "kind": "z3",
+      "linked_tests": "E8-M-041, mutant P03",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "e9729697bd79e924e8cc8e53da7ba0159eca3bfd5e57a5f6f74f7c1a16bc1c8b",
+      "result": "unsat",
+      "seconds": 0.0028,
+      "source": "mcp_proxy.StdioMCPProxy.run",
+      "title": "With CAIN_STDIO_REQUIRE_TALOS set, every run of a tool is a run through the TALOS route; the child-process route starts nothing"
+    },
+    {
+      "assumptions": "",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F13a",
+      "kind": "z3",
+      "linked_tests": "E8-M-051, mutants D01, D02",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "186b474b54c09554fb7cb1b7b29573d797d36d42e8b2356011478ed1693bf234",
+      "result": "unsat",
+      "seconds": 0.0029,
+      "source": "mcp_talos_dispatch.TalosGateDispatcher.response_for",
+      "title": "A successful result is reported only when a worker ran, its reply arrived and the tool succeeded"
+    },
+    {
+      "assumptions": "",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F13b",
+      "kind": "z3",
+      "linked_tests": "E8-M-054, mutant D05",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "fcbcf165908dd18a9e49f7ff27810176db8e9f63b4352213741664245224f8aa",
+      "result": "unsat",
+      "seconds": 0.0023,
+      "source": "mcp_talos_dispatch.TalosGateDispatcher.response_for",
+      "title": "The response says the outcome was recorded only when the ledger recorded it"
+    },
+    {
+      "assumptions": "'dispatched' = every stage up to the trusted endpoint passed, so the request left the client.",
+      "control_sat": "sat",
+      "holds": true,
+      "id": "E8-F13c",
+      "kind": "z3",
+      "linked_tests": "E8-M-052, mutant D04",
+      "mutant_expected": "sat",
+      "mutant_result": "sat",
+      "query_sha256": "04e9dc030c5d0ac26b85e4ea267ed97fcecf8e8b20ac45c1e719b18824c13876",
+      "result": "unsat",
+      "seconds": 0.0036,
+      "source": "mcp_talos_dispatch.TalosGateDispatcher.response_for",
+      "title": "The response says NOT_EXECUTED only when no worker started; a lost reply is reported as UNKNOWN"
+    },
+    {
+      "assumptions": "SQLite BEGIN IMMEDIATE gives the atomicity the model assumes; one ledger file on one host. Multi-host presenters are outside the model (gate G10).",
+      "control_sat": "sat",
+      "exhaustive": true,
+      "holds": true,
+      "id": "E8-F07",
+      "kind": "explicit-state",
+      "linked_tests": "E8-M-026, E8-M-027 (8 threads against the real ledger)",
+      "mutant_expected": "violation_found",
+      "mutant_result": "violation_found",
+      "result": "no_violation",
+      "source": "talos_ledger.TalosDurableLedger.consume_authorization_atomic",
+      "states_explored": 28,
+      "title": "One authorization starts at most one worker, with 2, 3 or 4 concurrent presenters (check-and-consume is one ledger transaction)"
+    }
+  ],
+  "python": "3.14.4",
+  "route": [
+    [
+      "frame_is_json",
+      "mcp_proxy.StdioMCPProxy.run_talos",
+      "PARSE_ERROR"
+    ],
+    [
+      "single_object",
+      "mcp_proxy.StdioMCPProxy.run_talos",
+      "INVALID_REQUEST"
+    ],
+    [
+      "has_request_id",
+      "mcp_proxy.StdioMCPProxy.run_talos",
+      "NO_RESPONSE"
+    ],
+    [
+      "mcpgate_allows",
+      "mcp_proxy.MCPTransparentInterceptor.process_incoming_request",
+      "MCPGATE_DENIED"
+    ],
+    [
+      "mcpgate_capability_consumed",
+      "mcp_proxy.MCPTransparentInterceptor.consume_jit_capability",
+      "MCPGATE_DENIED"
+    ],
+    [
+      "gate_reachable",
+      "talos_gate_client.send_gate_request",
+      "GATE_REFUSED"
+    ],
+    [
+      "gate_endpoint_trusted",
+      "talos_gate_client.send_gate_request (SO_PEERCRED)",
+      "GATE_REFUSED"
+    ],
+    [
+      "peer_permitted",
+      "talos_gate_service._Handler / Gate.handle (SO_PEERCRED, per-uid operations)",
+      "GATE_REFUSED"
+    ],
+    [
+      "request_schema",
+      "talos_gate_service.Gate.handle / _mcp_call",
+      "GATE_REFUSED"
+    ],
+    [
+      "tool_registered",
+      "talos_gate_service.Gate._mcp_call",
+      "GATE_REFUSED"
+    ],
+    [
+      "implementation_pinned",
+      "talos_gate_service.Gate._mcp_call",
+      "GATE_REFUSED"
+    ],
+    [
+      "issuer_allows",
+      "cain_jit_engine.CainJitDecisionEngine (one rule per tool and tenant)",
+      "GATE_REFUSED"
+    ],
+    [
+      "kernel_allows",
+      "talos_kernel.TalosVerifyKernel.execute (the Evolution 7 chain)",
+      "GATE_REFUSED"
+    ],
+    [
+      "intent_recorded",
+      "talos_kernel.TalosVerifyKernel.execute",
+      "GATE_REFUSED"
+    ],
+    [
+      "containment_proven",
+      "talos_worker.run_confined",
+      "GATE_REFUSED"
+    ]
+  ],
+  "schema": "cain42.sovereign.evo08.formal.v1",
+  "seconds": 0.089,
+  "solver": "z3 5.1.0",
+  "summary": {
+    "holding": 21,
+    "not_holding": [],
+    "total": 21
+  }
+}

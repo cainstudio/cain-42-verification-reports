@@ -1,0 +1,110 @@
+{
+  "schema": "cain42.ironclad.prompt2.live_consensus_evidence.v1",
+  "timestamp_utc": "2026-10-10T15:02:45Z",
+  "cluster_id": "cain-mr-01",
+  "status_endpoint": "https://cainstudio.online/api/v1/live-cluster/status",
+  "health_endpoint": "https://cainstudio.online/api/v1/live-cluster/health",
+  "qc_endpoint": "https://cainstudio.online/api/v1/live-cluster/qc/9855",
+  "cluster_status": {
+    "cluster_id": "cain-mr-01",
+    "git_commit": "6047ff1d2bc736538bed109ee8cf5f09c1d17174",
+    "image_id": "sha256:3270c399fe89c79ed642bcad389ad4f83fb5b9d499d464c561fa8d0a9718c92a",
+    "deployed_at": "2026-09-26T18:21:54Z",
+    "n": 4,
+    "f": 1,
+    "quorum": 3,
+    "replicas_reachable": 4,
+    "agreement": {
+      "same_height": true,
+      "same_state": true,
+      "same_view": true
+    },
+    "replicas": [
+      {
+        "node_id": "cain-mr-node-1",
+        "region": "atl",
+        "reachable": true,
+        "gateway_rtt_ms": 60.7,
+        "view": 16,
+        "commit_index": 10434,
+        "application_state_hash": "f20efbd1f4a8c65242e57c218fa13eaaafce9fc57b6d80bb32d552ecf0e59b74",
+        "configuration_hash": "51eb143f53b9e31506f7ecc1dd562a9120f56fe7b60f1b5b7338afadb06a3dd4",
+        "quorum_state": "HEALTHY",
+        "can_reach_quorum": true,
+        "quarantined": [],
+        "safe_mode": null
+      },
+      {
+        "node_id": "cain-mr-node-2",
+        "region": "lax",
+        "reachable": true,
+        "gateway_rtt_ms": 149.7,
+        "view": 16,
+        "commit_index": 10434,
+        "application_state_hash": "f20efbd1f4a8c65242e57c218fa13eaaafce9fc57b6d80bb32d552ecf0e59b74",
+        "configuration_hash": "51eb143f53b9e31506f7ecc1dd562a9120f56fe7b60f1b5b7338afadb06a3dd4",
+        "quorum_state": "HEALTHY",
+        "can_reach_quorum": true,
+        "quarantined": [],
+        "safe_mode": null
+      },
+      {
+        "node_id": "cain-mr-node-3",
+        "region": "lax",
+        "reachable": true,
+        "gateway_rtt_ms": 141.6,
+        "view": 16,
+        "commit_index": 10434,
+        "application_state_hash": "f20efbd1f4a8c65242e57c218fa13eaaafce9fc57b6d80bb32d552ecf0e59b74",
+        "configuration_hash": "51eb143f53b9e31506f7ecc1dd562a9120f56fe7b60f1b5b7338afadb06a3dd4",
+        "quorum_state": "HEALTHY",
+        "can_reach_quorum": true,
+        "quarantined": [],
+        "safe_mode": null
+      },
+      {
+        "node_id": "cain-mr-node-4",
+        "region": "mia",
+        "reachable": true,
+        "gateway_rtt_ms": 68.2,
+        "view": 16,
+        "commit_index": 10434,
+        "application_state_hash": "f20efbd1f4a8c65242e57c218fa13eaaafce9fc57b6d80bb32d552ecf0e59b74",
+        "configuration_hash": "51eb143f53b9e31506f7ecc1dd562a9120f56fe7b60f1b5b7338afadb06a3dd4",
+        "quorum_state": "HEALTHY",
+        "can_reach_quorum": true,
+        "quarantined": [],
+        "safe_mode": null
+      }
+    ],
+    "measured_at": "2026-10-10T15:02:40Z"
+  },
+  "cluster_health": {
+    "cluster_id": "cain-mr-01",
+    "verdict": "HEALTHY",
+    "reasons": [],
+    "replicas_reachable": 4,
+    "quorum": 3,
+    "height": 10434,
+    "measured_at": "2026-10-10T15:02:41Z"
+  },
+  "verified_sequence": 9855,
+  "qc_verification": {
+    "commit_qc_valid": true,
+    "commit_qc_detail": "",
+    "prepare_qc_valid": true,
+    "prepare_qc_detail": "",
+    "signers": [
+      "cain-mr-node-1",
+      "cain-mr-node-3",
+      "cain-mr-node-4"
+    ],
+    "signer_count": 3,
+    "quorum_threshold": 3,
+    "total_nodes": 4
+  },
+  "historical_context": {
+    "oct_9_incident": "Node-2 was quarantined on 2026-10-09 during proof-000533 view-change drill, causing temporary agreement=false.",
+    "recovery_milestone": "Between proof-000553 and proof-000577, cluster recovered to healthy agreement. Current agreement=true across all 4 replicas (view=14, commit_index >= 10147)."
+  }
+}

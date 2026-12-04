@@ -1,0 +1,25 @@
+{
+ "limits": "same host, same Python and packages as the original run; mutation and benchmarks not repeated",
+ "manifest_check_exit": 0,
+ "netns_interfaces": "lo",
+ "network_isolated": true,
+ "procedure": "git archive -> empty dir; manifest verified first; re-run under `unshare --net` with env -i (PATH, HOME, LANG only) and python3 -I",
+ "reproduce_exit": 0,
+ "reproduction": {
+  "formal_exit": 0,
+  "formal_tail": [
+   "12/12 properties hold (z3 5.1.0, 0.091s)"
+  ],
+  "mismatches": [],
+  "ok": true,
+  "passed_rerun": 69,
+  "pytest_exit": 0,
+  "tests_recorded": 69,
+  "tests_rerun": 69
+ },
+ "reran": "tests/sovereign/evolution_09 + verification/sovereign/e9_governance_receipts_z3.py",
+ "schema": "cain42.sovereign.evo09.cleanroom.v1",
+ "seconds": 25,
+ "source_commit": "cb2b0456c85b51d1c2dcfa1c365915c29918a38d",
+ "verdict": "PASS"
+}

@@ -1,0 +1,14 @@
+{
+  "schema": "cain42.sovereign.evo06.test_results.v1",
+  "generated_at": "2026-10-12T06:54:30Z",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "sovereign_tests_passed": 174,
+  "sovereign_tests_failed": 0,
+  "ihvrk_tests_passed": 300,
+  "total_passed": 474,
+  "total_failed": 0,
+  "formal_invariants_unsat": 18,
+  "control_case_sat": 1,
+  "sensitivity_mutants_sat": 18,
+  "state_machine_mutations_killed": 8
+}

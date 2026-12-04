@@ -1,0 +1,59 @@
+{
+ "draft": true,
+ "files": [
+  {
+   "kind": "report",
+   "path": "EVOLUTION_9_EXECUTIVE_REPORT.md"
+  },
+  {
+   "kind": "data",
+   "path": "EVOLUTION_9_RELEASE_GATES.json"
+  },
+  {
+   "kind": "data",
+   "path": "EVOLUTION_9_IHVRK_MANIFEST.json"
+  },
+  {
+   "kind": "report",
+   "path": "IHVRK_README.md"
+  },
+  {
+   "kind": "data",
+   "path": "IHVRK_VERIFY.py"
+  },
+  {
+   "kind": "data",
+   "path": "receipt_samples.json"
+  },
+  {
+   "kind": "data",
+   "path": "EVOLUTION_9_FORMAL_RESULTS.json"
+  },
+  {
+   "kind": "data",
+   "path": "EVOLUTION_9_ADVERSARIAL_RESULTS.json"
+  },
+  {
+   "kind": "report",
+   "path": "EVOLUTION_9_LIMITATIONS_AND_RESIDUAL_RISKS.md"
+  }
+ ],
+ "publication": "NOT PUBLISHED: needs the owner's authorization (Evolution 9 prompt, section 10.5)",
+ "schema": "cain42.kit_evidence_slot.v1",
+ "slot": "sovereign-evolution-09",
+ "source_commit": "3e9d1ce8",
+ "status_labels": {
+  "ADVERSARIAL_AND_MUTATION": "PASS",
+  "CI_SERVICE_RUN": "BLOCKED",
+  "CLEAN_ROOM_REPRODUCED_SAME_HOST": "PASS",
+  "DEPLOYED": "BLOCKED",
+  "ENFORCEMENT_PATH_PARITY": "PARTIAL",
+  "FORMALLY_CHECKED_WITH_STATED_ASSUMPTIONS": "PASS",
+  "IMPLEMENTED_AND_TESTED": "PASS",
+  "INDEPENDENT_REVIEW": "BLOCKED",
+  "MULTI_HOST": "BLOCKED",
+  "SIGNED": "NO"
+ },
+ "summary": "Every decision the TALOS gate issues now comes with a signed receipt that is not, and cannot be used as, an authorization. A file write can name the content it was authorised against and fails if that content changed. A policy change written by a model is data until approvers sign it; high-impact rules always need a human approval. Locally tested and reproduced on one host; not deployed, no independent review.",
+ "title": "Sovereign Evolution 9: signed decision receipts, write preconditions, governed policy change"
+}

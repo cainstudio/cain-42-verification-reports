@@ -1,0 +1,71 @@
+{
+  "schema": "cain42.ironclad.release_gates.v2",
+  "generated_at_utc": "2026-10-10T15:19:00Z",
+  "git_commit": "db444fc7647496d2cf13190ef350e3540123ac85",
+  "git_branch": "ironclad-prompt2",
+  "overall_gate_status": "RELEASE_GATE_BLOCKED",
+  "production_ready": false,
+  "production_readiness_statement": "CAIN-42 is explicitly NOT declared production ready. While Byzantine consensus quorum liveness, non-bypassable execution enforcement, release archive reproducibility, and public truth layer claims are verified to pass in the tested scope, release is blocked by GATE-2 (single-provider concentration and shared host placement on cain-mr-01) and GATE-6 (external third-party clean-room audit attestation remains an open dependency).",
+  "gates": [
+    {
+      "id": "GATE-1",
+      "name": "Byzantine Fault Tolerant Consensus Quorum Liveness",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "cain-mr-01 is operational at height 10147+, view 14, 4/4 nodes normal, agreement=true. Live commit_qc and prepare_qc for seq 9855 mathematically verified with Ed25519 threshold signatures; negative attack vectors fail-closed.",
+      "blocking_issues": [],
+      "required_evidence": "verification/ironclad/PROMPT2_LIVE_CONSENSUS_EVIDENCE.json"
+    },
+    {
+      "id": "GATE-2",
+      "name": "Multi-Region Geographic Isolation & Failure Domain Resilience",
+      "status": "BLOCKED",
+      "reason": "cain-mr-01 placement shares a physical host (vultr-lax-1) between Node-2 and Node-3 across only 3 hosts. Single host failure halts consensus. cain-mr-02 has 4 regions but is 100% concentrated on a single provider (Vultr). Multi-cloud deployment (AWS/GCP/Azure) is not provisioned.",
+      "blocking_issues": [
+        "REM-003"
+      ],
+      "required_evidence": "verification/ironclad/PROMPT2_FAILURE_DOMAIN_REPORT.md"
+    },
+    {
+      "id": "GATE-3",
+      "name": "Transparent Non-Bypassable Enforcement",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "Downstream state store contract strictly requires valid action authorization; replay attacks fail-closed with 0 second effect; revoked principals and scope mismatches blocked.",
+      "blocking_issues": [],
+      "required_evidence": "tests/test_ironclad_phase4_enforcement.py"
+    },
+    {
+      "id": "GATE-4",
+      "name": "Ephemeral Action Capability Tokens",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "Single-use JIT action capability tokens with nonce-based replay defense, microsecond TTL expiration, and Ed25519 signature verification pass all negative attack vectors in test_ironclad_phase4_enforcement.py.",
+      "blocking_issues": [],
+      "required_evidence": "tests/test_ironclad_phase4_enforcement.py"
+    },
+    {
+      "id": "GATE-5",
+      "name": "RFC 6962 Merkle Proof Integrity & WORM Audit Storage",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "8/8 RFC 6962 Merkle inclusion and consistency proof fixtures pass; tampered proof fixtures fail-closed cleanly.",
+      "blocking_issues": [],
+      "required_evidence": "platform-gateway/frontend/evidence/verify/merkle_fixtures.json"
+    },
+    {
+      "id": "GATE-6",
+      "name": "Independent Clean-Room Reproducibility",
+      "status": "BLOCKED",
+      "reason": "The local verification engine (verify.py) and reproduction script (reproduce.py) execute cleanly with zero errors in 0.035s and pass all 7 adversarial tests. However, formal independent third-party clean-room attestation signed by an external human entity is not yet conducted.",
+      "blocking_issues": [
+        "REM-001"
+      ],
+      "required_evidence": "verification/reports/THIRD_PARTY_ATTESTATION.json"
+    },
+    {
+      "id": "GATE-7",
+      "name": "Public Truth & Documentation Parity",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "All 50 tests in test_cain42_public_truth_layer.py and 4 tests in test_cain42_truth_registry.py pass (100%). Banned statutory claims ('court-admissible') removed; un-negated 'certified' claims neutralized; URL anchor handling resolved; 14 exposed IP files relocated; invention atlas reconciled to 1,680 records.",
+      "blocking_issues": [],
+      "required_evidence": "verification/ironclad/PROMPT2_TRUTH_AND_ATLAS_REPORT.md"
+    }
+  ]
+}

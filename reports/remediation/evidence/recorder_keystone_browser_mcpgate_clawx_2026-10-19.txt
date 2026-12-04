@@ -1,0 +1,12 @@
+Headless Chromium, 2026-10-19 ~21:00Z, real homepages https://mcpgate.online/ and https://clawx.click/ served through a local
+pass-through proxy that keeps each site's Content-Security-Policy header and injects one check script (same origin).
+Section #recorder-keystone, demo calls /api/v1/recorder-keystone on each site's own origin.
+
+mcpgate.online: seal = Sealed · 7 events | events = 7 | badge = ● LIVE | layout = grid
+  verify = ✓ verifies: 7 events, Merkle root matches, seal signature valid
+  tamper = ✗ rejected: first broken event #5: content does not match its hash
+  prove  = ✓ included: the event's hash and the audit path reproduce the signed root
+clawx.click (self-hosted clawx-site/recorder-keystone-demo.{js,css}): seal = Sealed · 7 events | events = 7 | badge = ● LIVE | layout = grid
+  verify = ✓ verifies: 7 events, Merkle root matches, seal signature valid
+  tamper = ✗ rejected: first broken event #5: content does not match its hash
+  prove  = ✓ included: the event's hash and the audit path reproduce the signed root

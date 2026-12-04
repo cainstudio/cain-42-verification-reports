@@ -1,0 +1,71 @@
+{
+  "config": {
+    "n": 2000,
+    "sandbox_n": 100,
+    "warmup": "50 issues, 5 sandbox runs",
+    "workload": "`true` (boundary cost only)"
+  },
+  "errors": {
+    "consume_durable_ledger": 0,
+    "end_to_end_execute_true": 0,
+    "sandbox_true": 0,
+    "verify_excluding_ledger": 0
+  },
+  "generated_at_epoch": 1791816714,
+  "host": {
+    "cpus": 6,
+    "cryptography": "46.0.5",
+    "load_average_at_start": [
+      11.44482421875,
+      11.3349609375,
+      7.48681640625
+    ],
+    "machine": "x86_64",
+    "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "python": "3.14.4"
+  },
+  "kind": "local microbenchmarks and local end-to-end; single thread; not production",
+  "results": {
+    "consume_durable_ledger": {
+      "mean_us": 520.4,
+      "n": 2000,
+      "p50_us": 517.1,
+      "p90_us": 549.6,
+      "p99_us": 585.0,
+      "throughput_per_s_single_thread": 1921.5
+    },
+    "end_to_end_execute_true": {
+      "mean_us": 65753.2,
+      "n": 100,
+      "p50_us": 65298.0,
+      "p90_us": 68372.2,
+      "p99_us": 81372.0,
+      "throughput_per_s_single_thread": 15.2
+    },
+    "issue": {
+      "mean_us": 238.3,
+      "n": 2000,
+      "p50_us": 235.0,
+      "p90_us": 250.9,
+      "p99_us": 295.3,
+      "throughput_per_s_single_thread": 4197.3
+    },
+    "sandbox_true": {
+      "mean_us": 62612.7,
+      "n": 100,
+      "p50_us": 62528.8,
+      "p90_us": 64942.5,
+      "p99_us": 68638.0,
+      "throughput_per_s_single_thread": 16.0
+    },
+    "verify_excluding_ledger": {
+      "mean_us": 225.0,
+      "n": 2000,
+      "p50_us": 221.1,
+      "p90_us": 233.9,
+      "p99_us": 256.5,
+      "throughput_per_s_single_thread": 4444.9
+    }
+  },
+  "schema": "cain42.sovereign.evo07.benchmark.v1"
+}

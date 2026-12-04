@@ -1,0 +1,19 @@
+2026-10-19T14:13:04Z
+== :8088
+no key, customer tenant  -> 401
+bad key, customer tenant -> 401
+no key, decision-intel   -> 401
+no key, GET di/{id}      -> 401
+demo tenant still open   -> 422
+demo counterfactual-intelligence -> ok [200, 200]
+demo causal-intelligence -> ok [200, 200]
+demo attestation -> ok [200, 200, 200]
+== :8098
+no key, customer tenant  -> 401
+bad key, customer tenant -> 401
+no key, decision-intel   -> 401
+no key, GET di/{id}      -> 401
+demo tenant still open   -> 422
+demo counterfactual-intelligence -> ok [200, 200]
+demo causal-intelligence -> ok [200, 200]
+demo attestation -> ok [200, 200, 200]

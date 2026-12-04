@@ -1,0 +1,8 @@
+repo: /root/cain-studio-platform
+remote: 
+branch: main
+commit: 5538002f2ca37d478907cf0efba186896163df18
+dirty_files: 1796
+tags: 33
+python: Python 3.14.4
+cryptography: 46.0.5

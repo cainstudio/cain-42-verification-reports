@@ -1,0 +1,67 @@
+{
+  "schema": "cain42.verification.products.v1",
+  "generated_at_utc": "2026-10-09T17:51:15Z",
+  "note": "bounded set of named product families; the 8,000+ catalog entries are not enumerated here",
+  "products": [
+    {
+      "id": "P-STUDIO",
+      "name": "CAIN Studio",
+      "domain": "cainstudio.online",
+      "status": "live (operator-attested)"
+    },
+    {
+      "id": "P-MCPGATE",
+      "name": "MCPGate",
+      "domain": "mcpgate.online",
+      "status": "live (same backend as Studio)"
+    },
+    {
+      "id": "P-CLAWX",
+      "name": "ClawX",
+      "domain": "clawx.click",
+      "status": "static site + API proxy"
+    },
+    {
+      "id": "P-GUARD",
+      "name": "CAIN Guard",
+      "domain": "SDK",
+      "status": "wheel in dist/; PyPI contradicted"
+    },
+    {
+      "id": "P-KERNEL",
+      "name": "Trust Runtime Kernel",
+      "domain": "cain_trust_kernel.py",
+      "status": "source present"
+    },
+    {
+      "id": "P-QUORUM",
+      "name": "QuorumSeal",
+      "domain": "cain_quorumseal.py",
+      "status": "source present"
+    },
+    {
+      "id": "P-SENTINEL",
+      "name": "Sentinel",
+      "domain": "cain_sentinel.py",
+      "status": "service running (operator)"
+    },
+    {
+      "id": "P-FRONTIER",
+      "name": "Frontier / Cluster 14",
+      "domain": "scripts/cluster14",
+      "status": "0/200 invariants live"
+    },
+    {
+      "id": "P-COMPLY",
+      "name": "Comply",
+      "domain": "cain_compliance*",
+      "status": "source present"
+    },
+    {
+      "id": "P-PASSPORT",
+      "name": "Trajectory Passport",
+      "domain": "cain_passport.py",
+      "status": "source present"
+    }
+  ]
+}

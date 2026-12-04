@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: hypothesis-6.169.0, timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 301 items
+
+ihvrk/tests/adversarial/test_attacks.py ................................ [ 10%]
+...................................                                      [ 22%]
+ihvrk/tests/adversarial/test_ledger_tamper.py ..............             [ 26%]
+ihvrk/tests/formal/test_solver.py ...................................... [ 39%]
+.......                                                                  [ 41%]
+ihvrk/tests/integration/test_flow.py ...........                         [ 45%]
+ihvrk/tests/recovery/test_recovery.py ..........                         [ 48%]
+ihvrk/tests/runtime/test_gatekeeper.py ......................            [ 56%]
+ihvrk/tests/unit/test_canonical.py ...............................       [ 66%]
+ihvrk/tests/unit/test_policy.py ........................................ [ 79%]
+........................                                                 [ 87%]
+ihvrk/tests/unit/test_schemas.py ....                                    [ 89%]
+ihvrk/tests/unit/test_signatures.py ............................         [ 98%]
+ihvrk/tests/unit/test_state_machine.py .....                             [100%]
+
+- generated xml file: /root/cain-studio-platform/reports/remediation/evidence/sovereign42_phase2/ihvrk_junit.xml -
+======================== 301 passed in 61.96s (0:01:01) ========================

@@ -1,0 +1,56 @@
+{
+  "schema": "cain42.ironclad.prompt2_evidence_manifest.v1",
+  "generated_at_utc": "2026-10-10T15:21:00Z",
+  "git_commit": "db444fc7647496d2cf13190ef350e3540123ac85",
+  "git_branch": "ironclad-prompt2",
+  "files": {
+    "BASELINE_PRESERVATION_RECORD.json": {
+      "sha256": "4bd94aecb1caacc9b39a40986eb13c25f0ba7c37760ed5312a0c068adbc5a1a8",
+      "bytes": 8038
+    },
+    "PROMPT2_LIVE_CONSENSUS_EVIDENCE.json": {
+      "sha256": "3b9d272d1ce7ae0b37b49df510158303bf200278c3889316d3e3d85cfaa83cfa",
+      "bytes": 3814
+    },
+    "PROMPT2_FAILURE_DOMAIN_REPORT.md": {
+      "sha256": "02bab51c5147c69607cdd0781a2466c67614a2ba9747818dee410dfbe3893de5",
+      "bytes": 5142
+    },
+    "PROMPT2_HUMAN_VERIFICATION_KIT_REPORT.md": {
+      "sha256": "9d6c46904cb1e04206b0435f8a7d274cad1f47364685ea2ead72ffef80450af8",
+      "bytes": 8457
+    },
+    "PROMPT2_ARCHIVE_REPRODUCIBILITY.json": {
+      "sha256": "29ce9e860aad34bce7d308a2549dd809721d85dbad06c01533ec88b30bce7a70",
+      "bytes": 3912
+    },
+    "PROMPT2_TRUTH_AND_ATLAS_REPORT.md": {
+      "sha256": "c710a41216ec8d5c0f638e1b15f77fca3fa78400426a60fe574a8fb685bc4098",
+      "bytes": 8449
+    },
+    "PROMPT2_SECURITY_TEST_RESULTS.json": {
+      "sha256": "147340b50f4b4ca9dec45a8d3127b27213fcc92fb1a058c9edb69b6b8cac5abd",
+      "bytes": 4928
+    },
+    "PROMPT2_ISSUE_CLOSURE_MATRIX.csv": {
+      "sha256": "49e8986a65a68485020826bb04c9a6d556f09e69b2e3a40b6c3210540dd81269",
+      "bytes": 3150
+    },
+    "PROMPT2_REMEDIATION_GRAPH.json": {
+      "sha256": "859a6a535ba06e0196408f52b117674005ce2513af0c422b1f9c3fccc12dca8c",
+      "bytes": 7170
+    },
+    "PROMPT2_RELEASE_GATES.json": {
+      "sha256": "3ffab45cbf2d6e60d97a067e328f6e887d04b171b6d05c4a5e80781381d63bd6",
+      "bytes": 4235
+    },
+    "PROMPT2_CLAIM_EVIDENCE_MATRIX.csv": {
+      "sha256": "7d606bf86c6fd850c2f27dc5f2a9c4baa5342030e37a429f8abea8c5cd6bc231",
+      "bytes": 4340
+    },
+    "PROMPT2_REMEDIATION_REPORT.md": {
+      "sha256": "e9097e313df0457e23d3c09891438c18503035c570533007f7f5fca1d8779d47",
+      "bytes": 14121
+    }
+  }
+}

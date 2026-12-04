@@ -1,0 +1,33 @@
+{
+  "all_tests": {
+    "rc": 0,
+    "tail": [
+      "============================== 33 passed in 0.83s =============================="
+    ]
+  },
+  "e2e_enforcement": {
+    "rc": 0,
+    "tail": [
+      "============================== 10 passed in 0.24s =============================="
+    ]
+  },
+  "generated_at_utc": "2026-10-09T18:25:02Z",
+  "mutation": {
+    "rc": 0,
+    "summary": [
+      "{",
+      "  \"attempted\": 6,",
+      "  \"killed\": 5,",
+      "  \"survived\": 1,",
+      "  \"unevaluated\": 0",
+      "}"
+    ]
+  },
+  "schema": "cain42.prompt3.test_results.v1",
+  "signature_regression": {
+    "rc": 0,
+    "tail": [
+      "============================== 15 passed in 0.24s =============================="
+    ]
+  }
+}

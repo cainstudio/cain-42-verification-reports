@@ -1,0 +1,90 @@
+{
+  "schema": "cain42.ironclad.evidence_manifest.v6",
+  "published_utc": "2026-10-10T17:45:00Z",
+  "system_identity": {
+    "name": "CAIN-42 Trust Fabric Runtime",
+    "git_commit": "6ffbe2e06c1fed431832267c8b58e8f12665797d",
+    "git_commit_short": "6ffbe2e0",
+    "git_branch": "ironclad-prompt6",
+    "overall_verdict": "RELEASE_GATE_BLOCKED",
+    "production_ready": false,
+    "blocked_gates": [
+      "GATE-2",
+      "GATE-6"
+    ]
+  },
+  "evidence_files": {
+    "verification/ironclad/IRONCLAD_PROMPT6_BASELINE.md": {
+      "bytes": 7576,
+      "sha256": "0174e56e0930069af04767b7a1d946d0406978583b560a6cfe69f1a7aeee4d11"
+    },
+    "verification/ironclad/IRONCLAD_PROMPT6_GATE2_INFRASTRUCTURE_EVIDENCE.md": {
+      "bytes": 6859,
+      "sha256": "47537ea172c07d1aec8705a6aee63c443203a4848b602a66e370a5ce20698a15"
+    },
+    "verification/ironclad/GATE2_BLOCKER_REPORT.md": {
+      "bytes": 3362,
+      "sha256": "d9d11b1173ac523b65aaa0e27634537891bc4fd6f359740cf438d71618145242"
+    },
+    "verification/ironclad/IRONCLAD_PROMPT6_GATE6_INDEPENDENT_AUDIT_STATUS.md": {
+      "bytes": 3786,
+      "sha256": "6e400fff0ea79f193fa6a4987ba3de5c994d58cd01e8abfc96c295aa662d8df7"
+    },
+    "verification/ironclad/GATE6_BLOCKER_REPORT.md": {
+      "bytes": 3217,
+      "sha256": "f49ed455a7954a1037cc1e548ad65b6cc4f8c09e6dfc0607ab8aae3c37be3afa"
+    },
+    "verification/ironclad/IRONCLAD_PROMPT6_GATE_MATRIX.json": {
+      "bytes": 9391,
+      "sha256": "5ff0cdf2e0da3ea955781f7642346a9ab6d117184ce124879db25606f5e23199"
+    },
+    "verification/ironclad/IRONCLAD_PROMPT6_PUBLIC_DEPLOYMENT_VERIFICATION.md": {
+      "bytes": 6650,
+      "sha256": "0f4b3fa5282eb530cb5c946e33f4a1f99348d28dd987e59a56b8e97d47009319"
+    },
+    "verification/ironclad/IRONCLAD_PROMPT6_ENTERPRISE_READINESS_GAP_REGISTER.md": {
+      "bytes": 10203,
+      "sha256": "72366a6750ae831a8c1ecc2bd8e14d3fdee438fd5599cb71cb4f0fd9c74ca32b"
+    },
+    "verification/ironclad/IRONCLAD_PROMPT6_ADVERSARIAL_TEST_REPORT.md": {
+      "bytes": 8910,
+      "sha256": "54aadd89a12227d895ae16c86d80d1bb038b0850189bd7f4c5633279875932de"
+    },
+    "tests/test_prompt6_verifier_adversarial.py": {
+      "bytes": 13721,
+      "sha256": "8b69f40f765d69baa8d99a0b558bff71e5c656feddd802d4c1eef91a329bd00d"
+    },
+    "tests/test_human_verification_kit_prompt5_adversarial.py": {
+      "bytes": 13084,
+      "sha256": "48606aefa26fdcf92907a2e1a74bab4d816a232d953d9e015e2ca13b9fda0ca1"
+    },
+    "platform-gateway/frontend/evidence/verify/cain42-verify.zip": {
+      "bytes": 21717,
+      "sha256": "521509b263fa3fdded2cb0d35aa99a0c8909647dbd6505a9b6023380bb8e61ae"
+    },
+    "platform-gateway/frontend/evidence/verify/manifest.json": {
+      "bytes": 2714,
+      "sha256": "c4174bbce44faa7d03dfe7c135fcb89ef7ef4f73ff9188c47e00b4687c69b9c1"
+    },
+    "platform-gateway/frontend/evidence/verify/release_gate_policy.json": {
+      "bytes": 6816,
+      "sha256": "9a142c7d2994f3bd0bc6d1f5d12f214a92d5a9605044ec07f1067ca60869caaf"
+    },
+    "platform-gateway/frontend/evidence/verify/certificate.json": {
+      "bytes": 3864,
+      "sha256": "9a50fee34af9c823674c0287e7b3415a590f699fe53af3945994b80282dde673"
+    },
+    "platform-gateway/frontend/evidence/verify/merkle_fixtures.json": {
+      "bytes": 3794,
+      "sha256": "c660a8f13a08dffc6cb7255b34341ab3c674c0f70952e5cb876bb9ac524fda8d"
+    },
+    "verification/ironclad/PROMPT6_EXTERNAL_REVIEW_PACKAGE/README.md": {
+      "bytes": 3824,
+      "sha256": "db40cffb0504c06c10309467d24afea2d1b8532f39d498a5375674acc334abee"
+    },
+    "verification/ironclad/PROMPT6_EXTERNAL_REVIEW_PACKAGE/STATUS_DISCLOSURE.json": {
+      "bytes": 1205,
+      "sha256": "320816b6aefddae583b3b993fafbd5ac819f297ebaa967eeb09674cb744a71bc"
+    }
+  }
+}

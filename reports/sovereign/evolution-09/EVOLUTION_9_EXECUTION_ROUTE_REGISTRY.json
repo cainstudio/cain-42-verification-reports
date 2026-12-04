@@ -1,0 +1,1514 @@
+{
+ "classifications": [
+  "ENFORCED",
+  "PARTIALLY_ENFORCED",
+  "UNPROTECTED",
+  "READ_ONLY_VERIFIED",
+  "DISABLED",
+  "NOT_TESTED",
+  "OUT_OF_SCOPE_WITH_JUSTIFICATION"
+ ],
+ "route_counts": {
+  "DISABLED": 1,
+  "ENFORCED": 9,
+  "NOT_TESTED": 4,
+  "OUT_OF_SCOPE_WITH_JUSTIFICATION": 4,
+  "PARTIALLY_ENFORCED": 3,
+  "READ_ONLY_VERIFIED": 2
+ },
+ "routes": [
+  {
+   "alternate_route": "R04 (same class, no gate configured); closed by CAIN_STDIO_REQUIRE_TALOS=1",
+   "authorization": "MCPGate decision + single-use capability, then CAIN JIT envelope bound to the program text",
+   "call_chain": [
+    "StdioMCPProxy.run_talos",
+    "MCPTransparentInterceptor.process_incoming_request",
+    "MCPTransparentInterceptor.consume_jit_capability",
+    "mcp_talos_dispatch.TalosGateDispatcher.call_tool",
+    "talos_gate_client.send_gate_request (unix socket, SO_PEERCRED)",
+    "talos_gate_service._Handler._serve",
+    "Gate.handle -> Gate._mcp_call -> Gate._execute",
+    "CainJitDecisionEngine.issue_authorization_envelope",
+    "TalosVerifyKernel.execute",
+    "talos_worker.run_confined",
+    "talos_sandbox_launcher"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "effect_category": "tool code execution",
+   "enforcement_point": "TalosVerifyKernel.execute -> run_confined",
+   "entry_point": "cain/mcp_proxy.py StdioMCPProxy.run -> run_talos (talos_gate= or CAIN_STDIO_TALOS_GATE)",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R01",
+   "name": "MCP stdio tools/call, TALOS mode",
+   "operation": "run a registered tool implementation with caller arguments",
+   "owner": "MCPGate stdio + TALOS gate",
+   "policy_path": "MCPGate policy, then CAIN JIT rule MCP-TOOL:<tool>:<tenant>",
+   "remediation": "none in source; deploy a gate with a tool registry and a client uid for the proxy",
+   "required_identity": "SO_PEERCRED uid of the proxy + MCPGate session",
+   "side_effect": "whatever the tool does inside the worker sandbox (private scratch directory, no network)",
+   "talos_v3": true,
+   "target": "mcp.tool/<name>@<impl sha256>",
+   "tenant_boundary": "tenant grant per tool in the gate registry",
+   "tests": [
+    "E8-M-001..092",
+    "E8-L (15 stages)",
+    "E8-P-001..003"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "none",
+   "authorization": "per-uid operation set at the gate; tenant filter on the list",
+   "call_chain": [
+    "TalosGateDispatcher.initialize | tools_list",
+    "Gate.handle op tools_list"
+   ],
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "NOT_DEPLOYED",
+   "effect_category": "none (discovery)",
+   "enforcement_point": "Gate.handle op tools_list",
+   "entry_point": "StdioMCPProxy.run_talos",
+   "evidence_path": "none (read only)",
+   "id": "R02",
+   "name": "MCP stdio initialize / ping / tools/list, TALOS mode",
+   "operation": "handshake and discovery",
+   "owner": "TALOS gate",
+   "policy_path": "per-uid op set",
+   "remediation": "none",
+   "required_identity": "SO_PEERCRED uid",
+   "side_effect": "none: nothing is issued, consumed or run",
+   "talos_v3": false,
+   "target": "gate tool registry (read)",
+   "tenant_boundary": "tenant filter on the list",
+   "tests": [
+    "E8-P-001",
+    "E8-P-003"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "none",
+   "authorization": "n/a",
+   "call_chain": [
+    "StdioMCPProxy.run_talos (answers -32601 / -32600 / nothing)"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "effect_category": "none (disabled methods)",
+   "enforcement_point": "StdioMCPProxy.run_talos",
+   "entry_point": "StdioMCPProxy.run_talos",
+   "evidence_path": "-",
+   "id": "R03",
+   "name": "MCP stdio resources/*, prompts/*, vendor methods, notifications, batches, TALOS mode",
+   "operation": "none offered",
+   "owner": "MCPGate stdio",
+   "policy_path": "-",
+   "remediation": "none",
+   "required_identity": "-",
+   "side_effect": "none (disabled: the server does not advertise or implement them)",
+   "talos_v3": false,
+   "target": "-",
+   "tenant_boundary": "-",
+   "tests": [
+    "E8-P-002"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "this IS the alternate route to R01",
+   "authorization": "MCPGate decision + single-use capability (Sovereign Evolutions 1-3)",
+   "call_chain": [
+    "StdioMCPProxy.run",
+    "process_incoming_request",
+    "consume_jit_capability",
+    "subprocess.Popen(downstream_cmd) once per session",
+    "line forwarded to the child's stdin"
+   ],
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "IN_USE where `cain wrap` is used; not a hosted service",
+   "effect_category": "child process tool execution",
+   "enforcement_point": "StdioMCPProxy.run (no TALOS)",
+   "entry_point": "StdioMCPProxy.run; callers platform-gateway/cain_cli.py (cain wrap), platform-gateway/cain_universal_wrapper.py",
+   "evidence_path": "MCPGate decision log",
+   "id": "R04",
+   "name": "MCP stdio, legacy child tool server (no gate configured)",
+   "operation": "any tool the child server implements",
+   "owner": "MCPGate stdio (legacy)",
+   "policy_path": "MCPGate policy + capability",
+   "remediation": "set CAIN_STDIO_REQUIRE_TALOS=1 (run() then refuses to start a child); move each wrapped server's tools into the gate registry",
+   "required_identity": "MCPGate session",
+   "side_effect": "unbounded by CAIN except by the optional seccomp / Landlock profile on the child",
+   "talos_v3": false,
+   "target": "child process",
+   "tenant_boundary": "MCPGate tenant",
+   "tests": [
+    "E8-M-041 (refusal with the switch)",
+    "tests/test_sovereign_e2_*.py, tests/test_sovereign_e3_*.py (the legacy controls)"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "the remote server is reachable directly by anyone who has its URL and credentials",
+   "authorization": "MCPGate decision + capability; revocation re-checked while the call runs",
+   "call_chain": [
+    "handle_jsonrpc",
+    "process_incoming_request",
+    "consume_jit_capability",
+    "httpx POST to downstream_url",
+    "mid-flight revocation checks"
+   ],
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE (MCPGate hosted path)",
+   "effect_category": "remote tool execution",
+   "enforcement_point": "mcp_proxy.handle_jsonrpc (remote host executes)",
+   "entry_point": "cain/mcp_proxy.py create_mcp_proxy_app POST /mcp, /jsonrpc",
+   "evidence_path": "MCPGate decision log",
+   "id": "R05",
+   "name": "MCP HTTP/SSE reverse proxy to a remote MCP server",
+   "operation": "any tool the remote server implements",
+   "owner": "MCPGate HTTP",
+   "policy_path": "MCPGate policy + capability",
+   "remediation": "not migratable to a local worker: the execution is remote. Needs receiver-side verification of the CAIN authorization (F2 receiver receipts) on the remote server",
+   "required_identity": "API key",
+   "side_effect": "occurs on a host CAIN does not control",
+   "talos_v3": false,
+   "target": "remote MCP server",
+   "tenant_boundary": "MCPGate tenant",
+   "tests": [
+    "tests/test_mcp_proxy_*.py, tests/test_mcpgate_*.py"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "none found (container starts no process: E7-G-008)",
+   "authorization": "CAIN command policy + JIT envelope bound to argv",
+   "call_chain": [
+    "daemon/tools/run_command.py",
+    "daemon/talos_gate_client.run_governed",
+    "Gate.handle op run",
+    "TalosVerifyKernel.execute",
+    "run_confined"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE (Evolution 7), running the committed 310cf992 gate",
+   "effect_category": "command execution",
+   "enforcement_point": "TalosVerifyKernel.execute -> run_confined",
+   "entry_point": "gateway /talos-coder/... -> talos-coder container",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R06",
+   "name": "talos-coder commands (run_command tool, lint/test checks, POST /check)",
+   "operation": "argv from a fixed allowlist",
+   "owner": "talos-coder + TALOS gate",
+   "policy_path": "gate command allowlist + JIT TALOS-CODER-RUN",
+   "remediation": "none",
+   "required_identity": "SO_PEERCRED uid 1000 + owner hash",
+   "side_effect": "reads one session directory, writes a private scratch directory",
+   "talos_v3": true,
+   "target": "talos-coder.session",
+   "tenant_boundary": "session directory per owner",
+   "tests": [
+    "E7-G-001..008"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "none",
+   "authorization": "JIT rule limited to <sessions root>/<12 hex>/..., envelope bound to path and content",
+   "call_chain": [
+    "Gate.handle",
+    "Gate._session_path",
+    "Gate._run_fs",
+    "TalosVerifyKernel.execute",
+    "run_confined"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "effect_category": "file read / write",
+   "enforcement_point": "TalosVerifyKernel.execute -> launcher FS_* payload",
+   "entry_point": "talos_gate_service Gate.handle",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R07",
+   "name": "gate file operations (op fs_read / fs_write)",
+   "operation": "read or write one file",
+   "owner": "TALOS gate",
+   "policy_path": "JIT FS-READ-SESSION / FS-WRITE-SESSION; optional if_match precondition (Evolution 9)",
+   "remediation": "none in source. Evolution 9 added the if_match precondition (TOCTOU on content)",
+   "required_identity": "SO_PEERCRED uid + owner hash",
+   "side_effect": "file read / write inside that directory",
+   "talos_v3": true,
+   "target": "a path inside one session directory",
+   "tenant_boundary": "one session directory",
+   "tests": [
+    "E8-M-070",
+    "E9-T-001..006"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "none",
+   "authorization": "off unless TALOS_GATE_ENABLE_CATALOG_PYTHON=1 (then a JIT rule exists); per-uid operation set",
+   "call_chain": [
+    "Gate.handle",
+    "Gate._execute",
+    "TalosVerifyKernel.execute",
+    "run_confined"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "effect_category": "caller code execution",
+   "enforcement_point": "TalosVerifyKernel.execute",
+   "entry_point": "talos_gate_service Gate.handle",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R08",
+   "name": "gate caller-supplied Python (op python)",
+   "operation": "run code supplied by the calling service",
+   "owner": "TALOS gate",
+   "policy_path": "TALOS_GATE_ENABLE_CATALOG_PYTHON + JIT CATALOG-PYTHON-RUN",
+   "remediation": "none",
+   "required_identity": "SO_PEERCRED uid granted 'python'",
+   "side_effect": "inside the worker sandbox only",
+   "talos_v3": true,
+   "target": "catalog.sandbox/eval",
+   "tenant_boundary": "tenant in principal",
+   "tests": [
+    "E8-M-070",
+    "E8-C-001",
+    "E8-C-002"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "CAIN_CODE_EXECUTION=local restores in-container execution (explicit operator choice, PARTIALLY_ENFORCED: container + rlimits)",
+   "authorization": "R08; tenant header set by the gateway",
+   "call_chain": [
+    "execute",
+    "talos_exec.run_python",
+    "gate op python (R08)"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_RUNNING (no cain-sandbox container on this host)",
+   "effect_category": "caller code execution",
+   "enforcement_point": "gate op python",
+   "entry_point": "cain-sandbox/main.py execute",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R09",
+   "name": "cain-sandbox POST /v1/execute",
+   "operation": "run submitted Python",
+   "owner": "cain-sandbox catalog service",
+   "policy_path": "R08",
+   "remediation": "none in source",
+   "required_identity": "gateway API key -> tenant header",
+   "side_effect": "inside the worker sandbox",
+   "talos_v3": true,
+   "target": "TALOS worker",
+   "tenant_boundary": "tenant header",
+   "tests": [
+    "E8-C-001",
+    "E8-C-002",
+    "E8-C-003"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "CAIN_CODE_EXECUTION=local (explicit)",
+   "authorization": "R08. Before Evolution 8 the WebSocket run had no authorization step and both ran the code in the container",
+   "call_chain": [
+    "_stream_execute_entrypoint",
+    "talos_exec.run_python",
+    "gate op python (R08)"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "LIVE CONTAINER RUNS THE OLD IMAGE: UNPROTECTED in production until redeployed",
+   "effect_category": "caller code execution",
+   "enforcement_point": "gate op python",
+   "entry_point": "cain-microservices/visual-ide/main.py run_agent_endpoint, websocket_run_agent",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R10",
+   "name": "visual-ide agent run (POST and WebSocket)",
+   "operation": "run a project's Python entrypoint",
+   "owner": "visual-ide catalog service",
+   "policy_path": "R08",
+   "remediation": "rebuild and redeploy cain-cat-visual-ide with the gate socket mounted; give it its own uid (it shares uid 1000 with talos-coder)",
+   "required_identity": "gateway API key / ActionProof",
+   "side_effect": "inside the worker sandbox",
+   "talos_v3": true,
+   "target": "TALOS worker",
+   "tenant_boundary": "project owner",
+   "tests": [
+    "E8-C-010",
+    "E8-C-011"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "POST /synthesize answers 403 unless SPARSELOGIC_SYNTHESIS_ENABLED=1 (commit 11bfcf67)",
+   "call_chain": [
+    "synthesize",
+    "FPGASynthesizer.synthesize",
+    "subprocess.run([yosys, -s, script]) / nextpnr / pack"
+   ],
+   "classification": "DISABLED",
+   "deployed_state": "LIVE CONTAINER IS 19 h OLD (pre-11bfcf67): synthesis still runs in production behind the gateway API key: UNPROTECTED in production until redeployed",
+   "effect_category": "EDA tool execution on caller input",
+   "enforcement_point": "main.synthesize (403 unless enabled)",
+   "entry_point": "cain-microservices/sparselogic-compiler/src/sparselogic_compiler/main.py",
+   "evidence_path": "service log",
+   "id": "R11",
+   "name": "sparselogic-compiler POST /synthesize",
+   "operation": "run yosys, nextpnr and a packer on caller-supplied Verilog",
+   "owner": "sparselogic-compiler catalog service",
+   "policy_path": "SPARSELOGIC_SYNTHESIS_ENABLED switch",
+   "remediation": "rebuild and redeploy the container (the live one predates the switch); to re-enable, run the toolchain in the TALOS worker first",
+   "required_identity": "gateway API key",
+   "side_effect": "tool execution with caller-controlled input files in the container",
+   "talos_v3": false,
+   "target": "the service container",
+   "tenant_boundary": "none",
+   "tests": [
+    "cain-microservices/sparselogic-compiler/tests/test_beta_withdrawal.py (PYTHONPATH=src)"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "the default executor (local) IS the ungoverned alternative until an operator sets talos",
+   "authorization": "default CAIN_OPENSHELL_EXECUTOR=local: OpenShell policy + rlimits + no_new_privs + uid nobody in the gateway tree. With CAIN_OPENSHELL_EXECUTOR=talos: the same policy, then the gate's own allowlist, a signed envelope, the worker sandbox and a receipt; =disabled runs nothing. No fallback between them",
+   "call_chain": [
+    "execute_sandboxed_command",
+    "binary vetting",
+    "subprocess.Popen in the gateway process tree"
+   ],
+   "classification": "PARTIALLY_ENFORCED",
+   "deployed_state": "LIVE with the local executor (operator-only route; anonymous POST answers 403)",
+   "effect_category": "command execution",
+   "enforcement_point": "local: Popen in the gateway tree; talos: gate op shell -> TalosVerifyKernel.execute",
+   "entry_point": "platform-gateway/cain_openshell_gateway.py execute_sandboxed_command",
+   "evidence_path": "openshell_executions table; with talos also the gate ledger + receipt",
+   "id": "R12",
+   "name": "gateway /fabric/openshell/execute-sandboxed",
+   "operation": "run a vetted binary with caller arguments",
+   "owner": "platform-gateway OpenShell",
+   "policy_path": "OpenShell agent policy, then (talos) gate SHELL_ALLOWED_PROGRAMS + JIT OPENSHELL-RUN",
+   "remediation": "owner decision: set CAIN_OPENSHELL_EXECUTOR=talos (or disabled) on the gateway units and redeploy; then make talos the default",
+   "required_identity": "operator credential (frontier20 gate)",
+   "side_effect": "process on the gateway host under rlimits and a scratch cwd",
+   "talos_v3": "only with CAIN_OPENSHELL_EXECUTOR=talos",
+   "target": "gateway host",
+   "tenant_boundary": "agent policy row",
+   "tests": [
+    "E9-O-001..004",
+    "tests/test_openshell_command_vetting.py (local executor)"
+   ],
+   "worker_boundary": "only with talos"
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "operator credential",
+   "call_chain": [
+    "require_operator",
+    "subprocess.Popen([python, WORKER])"
+   ],
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "effect_category": "verification run",
+   "enforcement_point": "router",
+   "entry_point": "platform-gateway/routers/continuum_verify.py run",
+   "evidence_path": "-",
+   "id": "R13",
+   "justification": "the command line is a constant and the route needs an operator credential (D-S17-05); no agent or tenant input reaches the process",
+   "name": "gateway /fabric/continuum/verify/run",
+   "operation": "start a fixed verification worker",
+   "owner": "platform-gateway",
+   "policy_path": "route",
+   "remediation": "none required: fixed argv, operator-only",
+   "required_identity": "operator credential",
+   "side_effect": "a fixed script runs; no caller-controlled argument",
+   "talos_v3": false,
+   "target": "gateway host",
+   "tenant_boundary": "-",
+   "tests": [],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "route-level",
+   "call_chain": [
+    "_docker(action in {stop,start}, i in 1..N)",
+    "subprocess.run([docker, action, fixed name])"
+   ],
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "effect_category": "docker start/stop of lab nodes",
+   "enforcement_point": "_docker",
+   "entry_point": "platform-gateway/cain_lab_public.py _docker",
+   "evidence_path": "-",
+   "id": "R14",
+   "justification": "argv is built from a two-value action and an index into a fixed name list",
+   "name": "gateway lab controls (docker stop/start of lab nodes)",
+   "operation": "stop or start one of N named lab containers",
+   "owner": "platform-gateway lab",
+   "policy_path": "route",
+   "remediation": "none required",
+   "required_identity": "route-level",
+   "side_effect": "container stop/start",
+   "talos_v3": false,
+   "target": "lab containers",
+   "tenant_boundary": "-",
+   "tests": [],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "route-level; ref syntax checked",
+   "call_chain": [
+    "load_version(ref)",
+    "git show ref:path",
+    "exec(compile(source))"
+   ],
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "LIVE",
+   "effect_category": "repository code at a git ref executed in-process",
+   "enforcement_point": "load_version (no HTTP caller)",
+   "entry_point": "platform-gateway/routers/contracts.py -> cain_governance_differential.load_version",
+   "evidence_path": "report",
+   "id": "R15",
+   "justification": "no HTTP route reaches load_version (static test E9-S-001; the request model has no version field). Callers are tests and scripts/build_evolution4_bundle.py, run by an operator who can already run repository code. Option-shaped refs are refused",
+   "name": "gateway governance differential (run repository code from a git ref)",
+   "operation": "load decide()/gate() from a caller-named git ref and run them in the gateway process",
+   "owner": "platform-gateway governance differential",
+   "policy_path": "ref syntax check",
+   "remediation": "trace who can call it; pin an allowlist of refs or run it in the worker",
+   "required_identity": "operator shell (CLI / tests only)",
+   "side_effect": "repository code from any reachable ref runs in-process",
+   "talos_v3": false,
+   "target": "gateway process",
+   "tenant_boundary": "-",
+   "tests": [
+    "E9-S-001",
+    "tests/test_governance_differential.py::test_bad_refs_are_refused"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "gateway",
+   "call_chain": [
+    "compile(subject, '<subject>', 'exec', dont_inherit=True)"
+   ],
+   "classification": "READ_ONLY_VERIFIED",
+   "deployed_state": "LIVE",
+   "effect_category": "none (syntax check)",
+   "enforcement_point": "ast.parse only",
+   "entry_point": "cain-microservices/veritasengine/main.py",
+   "evidence_path": "-",
+   "id": "R16",
+   "name": "veritasengine python_syntax check",
+   "operation": "compile caller text to check syntax",
+   "owner": "veritasengine",
+   "policy_path": "-",
+   "remediation": "none",
+   "required_identity": "API key",
+   "side_effect": "none: the code object is discarded, never executed (source inspection)",
+   "talos_v3": false,
+   "target": "-",
+   "tenant_boundary": "-",
+   "tests": [
+    "source inspection only"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "gateway API key + entitlement",
+   "call_chain": [
+    "auth + entitlement",
+    "HTTP to 127.0.0.1:<port> of one container"
+   ],
+   "classification": "NOT_TESTED",
+   "deployed_state": "LIVE",
+   "effect_category": "per service",
+   "enforcement_point": "not traced one by one",
+   "entry_point": "platform-gateway/main.py catalog proxy",
+   "evidence_path": "-",
+   "id": "R17",
+   "name": "gateway catalog proxy /{slug}/... to the other catalog containers",
+   "operation": "whatever each service implements",
+   "owner": "platform-gateway catalog proxy",
+   "policy_path": "per service",
+   "remediation": "per-service review. The static scan finds process or dynamic-code sinks in catalog service source only in R09, R10, R11, R16; the handlers of the remaining services were not read one by one",
+   "required_identity": "API key + entitlement",
+   "side_effect": "state in each container's own volume; outbound HTTP where a service makes it",
+   "talos_v3": false,
+   "target": "about 100 containers",
+   "tenant_boundary": "per service",
+   "tests": [
+    "scripts/sovereign/route_inventory_e8.py (static)"
+   ],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "unknown",
+   "call_chain": [
+    "subprocess.Popen / run"
+   ],
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "effect_category": "unknown",
+   "enforcement_point": "unknown",
+   "entry_point": "cain/cain_extension_hypervisor.py, cain/cain_mediated_launcher.py, cain/cain_plugin_sentinel.py, ...",
+   "evidence_path": "-",
+   "id": "R18",
+   "name": "modules written by other agents and not tracked in git (extension hypervisor, mediated launcher, plugin sentinel, desktop bridge, failover daemon)",
+   "operation": "launch extensions and helper processes",
+   "owner": "unreviewed modules from another agent",
+   "policy_path": "unknown",
+   "remediation": "owner decision: review and route through the gate, or delete; they are untracked files nobody in this evolution wrote",
+   "required_identity": "unknown",
+   "side_effect": "process start",
+   "talos_v3": false,
+   "target": "host",
+   "tenant_boundary": "unknown",
+   "tests": [],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "their own engines (not traced)",
+   "call_chain": [
+    "subprocess.run([kubectl|docker, ...])"
+   ],
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "effect_category": "kubectl / docker exec",
+   "enforcement_point": "not traced",
+   "entry_point": "cain/causality/adapters.py, cain/convergence/adapters.py",
+   "evidence_path": "-",
+   "id": "R19",
+   "name": "infrastructure adapters (kubectl, docker exec psql) in cain/causality and cain/convergence",
+   "operation": "apply manifests, run SQL in a container",
+   "owner": "infrastructure adapters",
+   "policy_path": "own engines",
+   "remediation": "trace callers; these need network and credentials the worker sandbox does not have, so they need a different enforcement profile",
+   "required_identity": "operator",
+   "side_effect": "infrastructure changes",
+   "talos_v3": false,
+   "target": "cluster / database",
+   "tenant_boundary": "-",
+   "tests": [],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "parallel to the TALOS worker",
+   "authorization": "their own (Evolutions 5-6)",
+   "call_chain": [
+    "subprocess.run / Popen with their own confinement"
+   ],
+   "classification": "NOT_TESTED",
+   "deployed_state": "UNKNOWN",
+   "effect_category": "process execution",
+   "enforcement_point": "not traced",
+   "entry_point": "cain/isolation/sandbox.py, cain45/confine.py",
+   "evidence_path": "-",
+   "id": "R20",
+   "name": "other sandboxes (cain/isolation/sandbox.py, cain45/confine.py, cain/execution_integrity/*)",
+   "operation": "run a workload under an older confinement design",
+   "owner": "older sandboxes",
+   "policy_path": "own",
+   "remediation": "replace with TalosVerifyKernel.execute or retire",
+   "required_identity": "own",
+   "side_effect": "process start",
+   "talos_v3": false,
+   "target": "host",
+   "tenant_boundary": "-",
+   "tests": [],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "-",
+   "authorization": "operator",
+   "call_chain": [
+    "started by the operator / systemd / cron"
+   ],
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "deployed_state": "RUNNING",
+   "effect_category": "soak, cron, proofs",
+   "enforcement_point": "systemd/cron",
+   "entry_point": "scripts/cain42_bft/multi_region_soak.py, platform-gateway/cain_adversarial_worker_daemon.py, cron",
+   "evidence_path": "job logs",
+   "id": "R21",
+   "justification": "started by the operator with operator authority; they take no agent or tenant input. Not individually traced beyond that",
+   "name": "background jobs on this host (72h soak, adversarial worker daemon, cron, hourly proof)",
+   "operation": "fixed maintenance and test programs",
+   "owner": "host background jobs",
+   "policy_path": "-",
+   "remediation": "none required",
+   "required_identity": "operator",
+   "side_effect": "their own files",
+   "talos_v3": false,
+   "target": "host",
+   "tenant_boundary": "-",
+   "tests": [],
+   "worker_boundary": false
+  },
+  {
+   "alternate_route": "R12 local executor",
+   "authorization": "per-uid op set + gate allowlist + JIT rule OPENSHELL-RUN, envelope bound to argv",
+   "call_chain": [
+    "Gate.handle",
+    "shell_decision",
+    "Gate._execute",
+    "CainJitDecisionEngine.issue_authorization_envelope",
+    "TalosVerifyKernel.execute",
+    "run_confined"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED",
+   "effect_category": "see operation",
+   "enforcement_point": "see call_chain",
+   "entry_point": "talos_gate_service Gate.handle op shell (client: talos_gate_client.run_shell)",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R22",
+   "name": "gate op shell (OpenShell commands, Evolution 9)",
+   "operation": "argv from SHELL_ALLOWED_PROGRAMS, no path arguments",
+   "owner": "Evolution 9",
+   "policy_path": "see authorization",
+   "remediation": "none in source",
+   "required_identity": "see authorization",
+   "side_effect": "inside an empty private scratch directory; no reads outside the runtime; no network",
+   "talos_v3": true,
+   "target": "openshell.sandbox",
+   "tenant_boundary": "see authorization",
+   "tests": [
+    "E9-O-001",
+    "E9-O-003",
+    "E9-O-004"
+   ],
+   "worker_boundary": true
+  },
+  {
+   "alternate_route": "editing the gate's code-built rules (a code change, reviewed as code)",
+   "authorization": "threshold of distinct trusted approver signatures over the exact candidate, proposer excluded, mandatory invariants at activation and at load",
+   "call_chain": [
+    "parse_proposal",
+    "apply_proposal",
+    "invariant_violations",
+    "counted_approvers",
+    "activate",
+    "verify_bundle",
+    "engine_from_bundle"
+   ],
+   "classification": "ENFORCED",
+   "deployed_state": "NOT_DEPLOYED (library only)",
+   "effect_category": "see operation",
+   "enforcement_point": "see call_chain",
+   "entry_point": "cain/talos/talos_policy_governance.py parse_proposal -> apply_proposal -> activate -> engine_from_bundle",
+   "evidence_path": "TALOS ledger (intent row + hash-chained audit) + signed decision receipt (Evolution 9)",
+   "id": "R23",
+   "name": "policy-change proposals (Evolution 9)",
+   "operation": "change the JIT rule set",
+   "owner": "Evolution 9",
+   "policy_path": "see authorization",
+   "remediation": "owner decision on wiring a bundle loader into the gate",
+   "required_identity": "see authorization",
+   "side_effect": "none until an approved bundle is loaded; no production loader exists (the gate builds its rules in code)",
+   "talos_v3": false,
+   "target": "CainJitDecisionEngine rules",
+   "tenant_boundary": "see authorization",
+   "tests": [
+    "E9-G-001..014"
+   ],
+   "worker_boundary": false
+  }
+ ],
+ "routes_blocking_G03": [
+  "R04",
+  "R05",
+  "R12",
+  "R17",
+  "R18",
+  "R19",
+  "R20"
+ ],
+ "schema": "cain42.sovereign.evo09.route_registry.v1",
+ "static_scan": {
+  "files_with_process_or_dynamic_code_sinks": 1069,
+  "limits": "static and Python-only: reflection, C extensions, shell scripts, Rust (cain-native-enforcer) and code inside container images that is not in this repository are not seen. Network egress (HTTP clients, model-provider adapters) and browser automation are not sinks in this scan and were not inventoried; no playwright/selenium import exists in serving code (grep).",
+  "out_of_scope": {
+   "area_justifications": {
+    ".claude": "other sessions' git worktrees",
+    "artifacts": "evidence artifacts",
+    "auditor-kit": "verifier kit",
+    "benchmarks": "benchmarks",
+    "build": "build output (copy of cain/)",
+    "cainstudio-homepage": "site build tooling",
+    "deploy": "operator-run deployment tooling",
+    "docs": "documentation examples",
+    "examples": "examples",
+    "ihvrk": "verifier kit",
+    "private": "operator-only material",
+    "public-verifiers": "verifier kit",
+    "quarantine": "quarantined, not loaded",
+    "reports": "evidence artifacts",
+    "review-attachment": "review material",
+    "scripts": "operator-run tooling",
+    "sdk": "client SDK (runs in the customer's process)",
+    "tests": "tests",
+    "tools": "operator-run tooling",
+    "verification": "formal models"
+   },
+   "by_area": {
+    ".claude": 355,
+    "artifacts": 1,
+    "auditor-kit": 5,
+    "build": 34,
+    "cain": 1,
+    "cainstudio-homepage": 1,
+    "deploy": 4,
+    "docs": 4,
+    "examples": 1,
+    "ihvrk": 4,
+    "multi-agent-failure-tracer": 1,
+    "platform-gateway": 8,
+    "private": 13,
+    "public-verifiers": 1,
+    "quarantine": 7,
+    "reports": 2,
+    "review-attachment": 1,
+    "scripts": 338,
+    "sdk": 3,
+    "tests": 168,
+    "tools": 16,
+    "verification": 4
+   },
+   "classification": "OUT_OF_SCOPE_WITH_JUSTIFICATION",
+   "count": 972
+  },
+  "python_files_with_any_sink": 1221,
+  "tool": "scripts/sovereign/route_inventory_e8.py (AST: process start, dynamic exec/eval/compile, loaders)",
+  "traced_to_a_route": [
+   {
+    "file": "cain-microservices/sparselogic-compiler/src/sparselogic_compiler/synthesis.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R11",
+    "sinks": 5
+   },
+   {
+    "file": "cain-microservices/veritasengine/main.py",
+    "kinds": [
+     "CODE_DYNAMIC"
+    ],
+    "route": "R16",
+    "sinks": 1
+   },
+   {
+    "file": "cain-microservices/visual-ide/main.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R10",
+    "sinks": 1
+   },
+   {
+    "file": "cain-sandbox/main.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R09",
+    "sinks": 1
+   },
+   {
+    "file": "cain/cain_extension_hypervisor.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R18",
+    "sinks": 2
+   },
+   {
+    "file": "cain/cain_mediated_launcher.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R18",
+    "sinks": 1
+   },
+   {
+    "file": "cain/cain_openshell_gateway.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R12",
+    "sinks": 1
+   },
+   {
+    "file": "cain/cain_plugin_sentinel.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R18",
+    "sinks": 9
+   },
+   {
+    "file": "cain/causality/adapters.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R19",
+    "sinks": 7
+   },
+   {
+    "file": "cain/convergence/adapters.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R19",
+    "sinks": 6
+   },
+   {
+    "file": "cain/execution_integrity/fs_boundary.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R20",
+    "sinks": 1
+   },
+   {
+    "file": "cain/execution_integrity/network_boundary.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R20",
+    "sinks": 1
+   },
+   {
+    "file": "cain/isolation/sandbox.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R20",
+    "sinks": 1
+   },
+   {
+    "file": "cain/mcp_proxy.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R04",
+    "sinks": 1
+   },
+   {
+    "file": "cain/substrate/cain_universal_wrapper.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R04",
+    "sinks": 2
+   },
+   {
+    "file": "cain/talos/talos_sandbox_launcher.py",
+    "kinds": [
+     "CODE_DYNAMIC",
+     "PROCESS"
+    ],
+    "route": "R01",
+    "sinks": 5
+   },
+   {
+    "file": "cain/talos/talos_worker.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R01",
+    "sinks": 1
+   },
+   {
+    "file": "cain/universal_wrapper.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R04",
+    "sinks": 2
+   },
+   {
+    "file": "cain45/confine.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R20",
+    "sinks": 1
+   },
+   {
+    "file": "platform-gateway/cain_governance_differential.py",
+    "kinds": [
+     "CODE_DYNAMIC",
+     "PROCESS"
+    ],
+    "route": "R15",
+    "sinks": 6
+   },
+   {
+    "file": "platform-gateway/cain_lab_public.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R14",
+    "sinks": 2
+   },
+   {
+    "file": "platform-gateway/cain_openshell_gateway.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R12",
+    "sinks": 1
+   },
+   {
+    "file": "platform-gateway/cain_universal_wrapper.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R04",
+    "sinks": 2
+   },
+   {
+    "file": "platform-gateway/routers/continuum_verify.py",
+    "kinds": [
+     "PROCESS"
+    ],
+    "route": "R13",
+    "sinks": 1
+   }
+  ],
+  "untraced_in_code_a_service_could_load": {
+   "classification": "NOT_TESTED",
+   "count": 73,
+   "files": [
+    {
+     "file": "cain/cain_cli.py",
+     "kinds": [
+      "CODE_LITERAL",
+      "LOADER",
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/cain_hardware_sentry.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/cain_kernel_enforcement.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/cain_pqc_attestation.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/cli_tools.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "cain/customer_cli.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/ebpf_enforcer.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/frontier/cluster.py",
+     "kinds": [
+      "PROCESS_SHELL"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/frontier/discovery.py",
+     "kinds": [
+      "PROCESS_SHELL"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/gov42/demo.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/govmission/acceptance.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/govruntime/netcluster.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/launchpad/deploy.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/launchpad/faultlab.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/launchpad/release.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/launchpad/soaklab.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/launchpad/update.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/launchpad/updatelab.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 4
+    },
+    {
+     "file": "cain/mission_control/recovery_lab.py",
+     "kinds": [
+      "CODE_DYNAMIC",
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "cain/mission_control/recovery_lab_mutations.py",
+     "kinds": [
+      "CODE_DYNAMIC"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/omniscience/evolution_v2.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/reality/observers.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "cain/reality/sensor_trust.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/runtime/mutation.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/adversarial_engine.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "cain/substrate/cain_autonomy_cli_18.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_cli.py",
+     "kinds": [
+      "CODE_LITERAL",
+      "LOADER",
+      "PROCESS"
+     ],
+     "sinks": 4
+    },
+    {
+     "file": "cain/substrate/cain_conformance_23.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "cain/substrate/cain_deployment_provenance.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_drift_detector.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_formal_verifier.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_kernel_enforcement.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_pqc.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_provenance_manifest.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "cain/substrate/cain_rfc3161.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/cain_site_profiles.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cain/substrate/main.py",
+     "kinds": [
+      "CODE_DYNAMIC"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "clawx-site/evidence/cain42-convergence-fabric/cain_42_provenance_verifier.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "clawx/control_plane/cli.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "clawx/control_plane/evolution.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "clawx/security_invariants.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "cli/cain_gate.py",
+     "kinds": [
+      "PROCESS_SHELL"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/adversarial_engine.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "platform-gateway/cain42_epoch10_evidence_builder.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_42_provenance_verifier.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_agi_experiment_suite.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_autonomy_cli_18.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_claim_auditor_19.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_claim_auditor_20.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_claim_auditor_22.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_cli.py",
+     "kinds": [
+      "CODE_LITERAL",
+      "LOADER",
+      "PROCESS"
+     ],
+     "sinks": 4
+    },
+    {
+     "file": "platform-gateway/cain_conformance_23.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "platform-gateway/cain_deployment_provenance.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_drift_detector.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_e37_e38_lab_public.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_epoch10_public.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_evidence_bundle.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "platform-gateway/cain_formal_verifier.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_governance_attestation.py",
+     "kinds": [
+      "LOADER",
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_governance_conformance.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "platform-gateway/cain_hardware_sentry.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 2
+    },
+    {
+     "file": "platform-gateway/cain_kernel_enforcement.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_pqc.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_pqc_attestation.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_provenance_manifest.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 3
+    },
+    {
+     "file": "platform-gateway/cain_rfc3161.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_site_profiles.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/cain_supply_chain_provenance_42.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/frontend/evidence/verification-pack/verify_all.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/frontend/proof/bundle/cain42-convergence-fabric/cain_42_provenance_verifier.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/main.py",
+     "kinds": [
+      "CODE_DYNAMIC"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/tools/cain18_mutation_harness.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    },
+    {
+     "file": "platform-gateway/tools/cain_agi_mutation_harness.py",
+     "kinds": [
+      "PROCESS"
+     ],
+     "sinks": 1
+    }
+   ],
+   "note": "a sink in these files was found by the scan and nobody traced who can reach it. Many are command-line tools and one-off labs that live beside serving code; that is a guess until traced."
+  }
+ },
+ "what_enforced_means": "the final side effect of the route cannot occur without TalosVerifyKernel.execute returning ALLOW for that exact request and the worker proving its sandbox; shown by tests that observe the side effect, not by the presence of a helper call"
+}

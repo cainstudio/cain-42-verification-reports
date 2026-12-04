@@ -1,0 +1,150 @@
+{
+ "branch": "ironclad-prompt8-qualification",
+ "gates": {
+  "G01": {
+   "evidence": "Evolution 8 suite: 57 passed / 0 failed / 0 errors / 0 skipped; Evolution 7 suite: 471 passed / 0 failed / 0 errors / 0 skipped; MCP proxy regression: 104 passed / 0 failed / 0 errors / 0 skipped",
+   "limitations": "one host, one Python version, run as root; counts come from junit XML",
+   "mandatory_for_production": true,
+   "reproduce": "python3 scripts/sovereign/evidence_pipeline_e8.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Local test integrity"
+  },
+  "G02": {
+   "evidence": "required scenarios 1-22 each with at least one passing test that checks the side effect: 22/22; scenario -> tests: {'1': ['E8-M-001', 'E8-M-002'], '2': ['E8-M-010', 'E8-M-011', 'E8-M-092'], '3': ['E8-M-020'], '4': ['E8-M-021'], '5': ['E8-M-022', 'E8-M-023'], '6': ['E8-M-024'], '7': ['E8-M-025'], '8': ['E8-M-026'], '9': ['E8-M-030'], '10': ['E8-M-031'], '11': ['E8-M-032'], '12': ['E8-M-040'], '13': ['E8-M-050'], '14': ['E8-M-051'], '15': ['E8-M-052'], '16': ['E8-M-060', 'E8-M-061'], '17': ['E8-M-041'], '18': ['E8-C-001', 'E8-C-002', 'E8-C-003', 'E8-C-010', 'E8-C-011', 'E8-C-020', 'E8-M-070'], '19': ['E8-M-071'], '20': ['E8-M-053', 'E8-M-054'], '21': ['E8-M-027'], '22': ['E8-M-080'], 'gate': ['E8-M-090', 'E8-M-091'], 'formal': ['E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L', 'E8-L-ok'], 'protocol': ['E8-P-001', 'E8-P-002', 'E8-P-003']}; mutation: {'KILLED': 36} of 36 source mutants",
+   "limitations": "the 22 scenarios are the minimum plan, not a coverage measure; fixtures are harmless tools in a temporary gate, not real tool servers",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_08",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Adversarial coverage"
+  },
+  "G03": {
+   "evidence": "traced routes: {'ENFORCED': 7, 'READ_ONLY_VERIFIED': 2, 'PARTIALLY_ENFORCED': 3, 'UNPROTECTED': 1, 'OUT_OF_SCOPE_WITH_JUSTIFICATION': 3, 'NOT_TESTED': 5}; not enforced or not tested: ['R04', 'R05', 'R11', 'R12', 'R15', 'R17', 'R18', 'R19', 'R20']; files with an execution sink that nobody traced: 73",
+   "limitations": "PASS requires every in-scope route ENFORCED or disabled with side-effect tests. It is not: R04, R05, R12 are governed by MCPGate/openshell only, R11 is unprotected, R15 and R17-R20 are untraced",
+   "mandatory_for_production": true,
+   "reproduce": "python3 scripts/sovereign/route_inventory_e8.py; see EVOLUTION_8_EXECUTION_ROUTE_REGISTRY.json",
+   "scope": "local",
+   "status": "PARTIAL",
+   "title": "Enforcement-path parity"
+  },
+  "G04": {
+   "evidence": "Evolution 7 isolation tests: 30/30 passed; Evolution 8 containment-handshake and hostile-tool tests passed: True",
+   "limitations": "a process sandbox (namespaces, Landlock, seccomp, capability drop) on this kernel; not a VM; no cgroup limits; a kernel exploit or a compromised root defeats it",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_07/test_e7_worker_isolation.py tests/sovereign/evolution_08 -k 'containment or hostile'",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Worker isolation"
+  },
+  "G05": {
+   "evidence": "Evolution 7 ledger tests: 20/20 passed; Evolution 8 replay, concurrent replay, ledger-failure and restart tests passed: True",
+   "limitations": "one SQLite file on one host. The restart test builds a new gate object over the same ledger in one test process and attributes open rows to a dead pid; it is not a kill -9 of a running service",
+   "mandatory_for_production": true,
+   "reproduce": "python3 -m pytest tests/sovereign/evolution_07/test_e7_ledger.py tests/sovereign/evolution_08 -k 'replay or ledger or evidence or restart'",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Replay and ledger integrity"
+  },
+  "G06": {
+   "evidence": "21/21 model properties hold, each with a SAT control and a detected mutant (z3 5.1.0); implementation link tests: 18/18 passed",
+   "limitations": "a model of the route's decision structure. Stages are Booleans; it does not prove the Python, the kernel, Landlock, seccomp, SQLite or Ed25519, and says nothing about routes outside the registry",
+   "mandatory_for_production": false,
+   "reproduce": "python3 verification/sovereign/e8_enforcement_route_z3.py; python3 -m pytest tests/sovereign/evolution_08/test_e8_formal_link.py",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Formal assurance"
+  },
+  "G07": {
+   "evidence": "measured with every control on, 200 samples each, 0 errors: gate call p50 67.474 ms / p90 74.655 ms / p99 138.255 ms (14.33/s sequential); MCP stdio tools/call through TALOS mean 79.676 ms; legacy child route mean 0.833 ms",
+   "limitations": "PASS means measured without errors and reported; no latency target is defined. Synthetic, sequential, on a shared production host; not a deployment measurement and not comparable with the Evolution 7 figures (different operation: a pytest run there, a one-line tool here)",
+   "mandatory_for_production": false,
+   "reproduce": "python3 scripts/sovereign/benchmark_e8.py --json OUT",
+   "scope": "local",
+   "status": "PASS",
+   "title": "End-to-end performance"
+  },
+  "G08": {
+   "evidence": "verify_evolution_08.py --reproduce on an export of commit cfc3c5a19386 in an empty directory: verdict PASS, exit 0; re-ran tests/sovereign/evolution_08 and verification/sovereign/e8_enforcement_route_z3.py",
+   "limitations": "same host, same Python and packages as the original run: reproducible locally, not independently. Mutation and benchmark runs are not repeated in the clean room by default",
+   "mandatory_for_production": true,
+   "reproduce": "scripts/sovereign/cleanroom_e8.sh",
+   "scope": "local",
+   "status": "PASS",
+   "title": "IHVRK clean-room reproducibility"
+  },
+  "G09": {
+   "evidence": "31 evidence files scanned for 5 secret patterns: 0 hits; manifest hashes are checked by verify_evolution_08.py",
+   "limitations": "pattern-based scan; the bundle is not signed (no release key was used in this evolution)",
+   "mandatory_for_production": true,
+   "reproduce": "python3 scripts/sovereign/verify_evolution_08.py --dir reports/sovereign/evolution-08",
+   "scope": "local",
+   "status": "PASS",
+   "title": "Evidence integrity and secret scanning"
+  },
+  "G10": {
+   "evidence": "the replay ledger is one SQLite file on one host; a second gate on another host would not see consumed nonces. No coordination design exists or was tested",
+   "limitations": "needs a designed and tested shared or partitioned nonce authority",
+   "mandatory_for_production": false,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Multi-host coordination"
+  },
+  "G11": {
+   "evidence": "this repository has no remote (git remote -v is empty); no hosted workflow ran. .github/workflows exists but nothing executed it",
+   "limitations": "needs a remote and an actual workflow run",
+   "mandatory_for_production": true,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Hosted CI"
+  },
+  "G12": {
+   "evidence": "the Evolution 8 source reached the live gateway as a side effect of a peer session's deploy of commit cfc3c5a1 (deploy/20261012T185122Z, cb45acae; that session reports the owner approved it); it is inert there: TALOS mode needs talos_gate / CAIN_STDIO_TALOS_GATE, which is not configured, and the hosted HTTP proxy path is unchanged. The live gate (cain-talos-gate.service) runs the Evolution 7 code and serves only talos-coder commands; no gate tool registry is installed; the live cain-cat-visual-ide container still runs submitted code in the container; MCPGate's hosted path does not cross the gate",
+   "limitations": "needs an authorized deployment, then evidence from live traffic and the live ledger",
+   "mandatory_for_production": true,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Production execution-path enforcement"
+  },
+  "G13": {
+   "evidence": "Evolution 8 makes no hardware-attestation claim; the worker is a software sandbox",
+   "limitations": "becomes mandatory the moment a TEE or hardware root of trust is claimed",
+   "mandatory_for_production": false,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "NOT_REQUIRED",
+   "title": "Hardware attestation"
+  },
+  "G14": {
+   "evidence": "no person outside the project has reviewed this work. The auditor kit exists; producing it is not a review",
+   "limitations": "needs a qualified independent reviewer",
+   "mandatory_for_production": true,
+   "reproduce": "-",
+   "scope": "production",
+   "status": "BLOCKED",
+   "title": "Independent human review"
+  }
+ },
+ "local_gates_not_pass": [
+  "G03"
+ ],
+ "production_blockers": [
+  "G03",
+  "G11",
+  "G12",
+  "G14"
+ ],
+ "schema": "cain42.sovereign.evo08.release_gates.v1",
+ "source_revision": "4f03908bb47a210ea1c40ddd50a880719e56caeb",
+ "statuses": [
+  "PASS",
+  "PARTIAL",
+  "BLOCKED",
+  "NOT_TESTED",
+  "NOT_REQUIRED"
+ ],
+ "verdict": "NOT PRODUCTION-READY. Local gates describe this checkout on this host only."
+}

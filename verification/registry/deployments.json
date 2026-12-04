@@ -1,0 +1,49 @@
+{
+  "schema": "cain42.verification.deployments.v1",
+  "generated_at_utc": "2026-10-09T17:51:15Z",
+  "deployments": [
+    {
+      "id": "D-MR01",
+      "cluster_id": "cain-mr-01",
+      "replicas": 4,
+      "hosts": 3,
+      "regions": [
+        "atl",
+        "lax",
+        "mia"
+      ],
+      "provider": "vultr",
+      "commit": "6047ff1d",
+      "image_digest": "sha256:3270c399fe89c79ed642bcad389ad4f83fb5b9d499d464c561fa8d0a9718c92a",
+      "state_2026_10_09": "DEGRADED (agreement false, node-2 quarantined)",
+      "placement_evidence": "operator-attested, host IPs redacted"
+    },
+    {
+      "id": "D-MR02",
+      "cluster_id": "cain-mr-02",
+      "replicas": 4,
+      "hosts": 4,
+      "regions": [
+        "atl",
+        "lax",
+        "mia",
+        "sjc"
+      ],
+      "provider": "vultr",
+      "commit": "6047ff1d",
+      "image_digest": "sha256:3270c399fe89c79ed642bcad389ad4f83fb5b9d499d464c561fa8d0a9718c92a",
+      "state_2026_10_09": "operator-attested, not measured here",
+      "placement_evidence": "operator-attested"
+    },
+    {
+      "id": "D-SITES",
+      "sites": [
+        "cainstudio.online",
+        "mcpgate.online",
+        "clawx.click"
+      ],
+      "ip": "45.76.60.231",
+      "note": "one host; cainstudio+mcpgate share one backend; clawx static + proxy"
+    }
+  ]
+}

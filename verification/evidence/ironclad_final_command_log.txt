@@ -1,0 +1,153 @@
+# Ironclad final command log
+# 2026-10-09T19:46:39Z commit 679344a4620c876c598b28c9aa2c16bec7b04b13
+
+$ git rev-parse HEAD
+exit=0
+679344a4620c876c598b28c9aa2c16bec7b04b13
+
+
+$ /usr/bin/python3 -m pytest verification/tests -q
+exit=0
+============================= test session starts ==============================
+platform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0
+rootdir: /root/cain-studio-platform
+configfile: pytest.ini
+plugins: timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 68 items
+
+verification/tests/test_byzantine_faults.py .....                        [  7%]
+verification/tests/test_e2e_bypass.py .......                            [ 17%]
+verification/tests/test_e2e_enforcement.py ..........                    [ 32%]
+verification/tests/test_isolated_cluster.py ...                          [ 36%]
+verification/tests/test_kit_adversarial.py ......                        [ 45%]
+verification/tests/test_real_engine_byzantine.py ...                     [ 50%]
+verification/tests/test_security_invariants.py ..........                [ 64%]
+verification/tests/test_signature_regression.py ...............          [ 86%]
+verification/tests/test_socket_transport.py .                            [ 88%]
+verification/tests/test_verification_infra.py ........                   [100%]
+
+============================= 68 passed in 12.20s ==============================
+
+
+$ /usr/bin/python3 verification/harness/isolated_cluster/driver.py 1
+exit=0
+{
+  "transport": "TCP loopback sockets, 4 separate processes",
+  "n": 4,
+  "f": 1,
+  "quorum": 3,
+  "scenarios": {
+    "clean": {
+      "trials": 1,
+      "safety_ok": true,
+      "commits": {
+        "node-1": 1,
+        "node-2": 1,
+        "node-3": 1,
+        "node-4": 1
+      },
+      "distinct_state_roots": [
+        "c6b7bc6a2ec453de7d65bc6926a28b0ae06f721d7e47f22a70d47eb7acb1ddce"
+      ],
+      "views": {
+        "node-1": {
+          "node_id": "node-1",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "c6b7bc6a2ec453de7d65bc6926a28b0ae06f721d7e47f22a70d47eb7acb1ddce"
+        },
+        "node-2": {
+          "node_id": "node-2",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "c6b7bc6a2ec453de7d65bc6926a28b0ae06f721d7e47f22a70d47eb7acb1ddce"
+        },
+        "node-3": {
+          "node_id": "node-3",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "c6b7bc6a2ec453de7d65bc6926a28b0ae06f721d7e47f22a70d47eb7acb1ddce"
+        },
+        "node-4": {
+          "node_id": "node-4",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "c6b7bc6a2ec453de7d65bc6926a28b0ae06f721d7e47f22a70d47eb7acb1ddce"
+        }
+      },
+      "errors": []
+    },
+    "one_follower_crashed": {
+      "trials": 1,
+      "safety_ok": true,
+      "commits": {
+        "node-1": 1,
+        "node-2": 1,
+        "node-3": 1
+      },
+      "distinct_state_roots": [
+        "07459580e39f89e9baad00fe1df80d12482bedd9b819567d6cb6302c84dba569"
+      ],
+      "views": {
+        "node-1": {
+          "node_id": "node-1",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "07459580e39f89e9baad00fe1df80d12482bedd9b819567d6cb6302c84dba569"
+        },
+        "node-2": {
+          "node_id": "node-2",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "07459580e39f89e9baad00fe1df80d12482bedd9b819567d6cb6302c84dba569"
+        },
+        "node-3": {
+          "node_id": "node-3",
+          "commit_index": 1,
+          "view": 0,
+          "application_state_hash": "07459580e39f89e9baad00fe1df80d12482bedd9b819567d6cb6302c84dba569"
+        }
+      },
+      "errors": []
+    },
+    "two_followers_crashed": {
+      "trials": 1,
+      "safety_ok": true,
+      "commits": {
+        "node-1": 0,
+        "node-2": 0
+      },
+      "distinct_state_roots": null,
+      "views": {
+        "node-1
+
+$ /usr/bin/python3 verification/scripts/validate_catalog.py
+exit=0
+{
+  "result": "VALID",
+  "denominator": 8324,
+  "totals": {
+    "TEST_REFERENCE_FOUND": 6130,
+    "IMPLEMENTATION_FOUND": 888,
+    "NOT_IMPLEMENTED": 1306
+  },
+  "totals_sum": 8324,
+  "critical_denominator": 3346,
+  "critical_totals": {
+    "TEST_REFERENCE_FOUND": 2878,
+    "IMPLEMENTATION_FOUND": 468
+  },
+  "critical_sum": 3346,
+  "problems": []
+}
+
+
+$ /usr/bin/python3 verification/scripts/validate_assurance.py
+exit=0
+{
+  "result": "VALID",
+  "claims": 8,
+  "problems": []
+}
+

@@ -1,0 +1,109 @@
+{
+  "schema": "cain42.sovereign.evo06.release_gate.v1",
+  "generated_at": "2026-10-12T06:55:03Z",
+  "evolution": 6,
+  "mission": "OPERATION ABSOLUTE SOVEREIGN",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "git_branch": "ironclad-prompt8-qualification",
+  "local_development_gate": "PASS",
+  "verdict": "BLOCKED",
+  "verdict_reason": "Production release BLOCKED: No Git remote for hosted CI; live production customer traffic path not proven to traverse MCPGate boundary.",
+  "dimensions": {
+    "local_software_tests": {
+      "status": "PASS",
+      "evidence": "8 passed, 0 failed across local suites"
+    },
+    "formal_model_checks": {
+      "status": "PASS",
+      "evidence": "18/18 Z3 invariants UNSAT, control SAT, sensitivity mutants SAT"
+    },
+    "kernel_containment": {
+      "status": "PASS",
+      "evidence": "Linux Landlock LSM ABI 8 enforced for child worker processes; untrusted execution moved out of gateway."
+    },
+    "auditor_kit": {
+      "status": "PASS",
+      "evidence": "IHVRK 8.3.1 standalone verifier passes 9/9 checks across 68 files; Kit 8.3.0 confirmed 404 withdrawn."
+    },
+    "hosted_ci": {
+      "status": "BLOCKED",
+      "evidence": "No Git remote repository configured in local checkout."
+    },
+    "production_deployment": {
+      "status": "BLOCKED",
+      "evidence": "MCPGate boundary is not proven to handle live customer production traffic."
+    },
+    "cross_site_consistency": {
+      "status": "PASS",
+      "evidence": "All three public domains host identical manifest and checksums."
+    },
+    "independent_human_review": {
+      "status": "BLOCKED",
+      "evidence": "Third-party auditor sign-off pending."
+    }
+  },
+  "mandatory_conditions": [
+    {
+      "id": "COND-01",
+      "description": "All local test suites pass (0 failures)",
+      "met": true
+    },
+    {
+      "id": "COND-02",
+      "description": "All 18 Z3 formal invariants proved UNSAT (control SAT)",
+      "met": true
+    },
+    {
+      "id": "COND-03",
+      "description": "Local customer database isolated (zero test data)",
+      "met": true
+    },
+    {
+      "id": "COND-04",
+      "description": "IHVRK bundle 8.3.1 passes all standalone checks",
+      "met": true
+    },
+    {
+      "id": "COND-05",
+      "description": "Hosted CI executed on clean remote runner",
+      "met": false
+    },
+    {
+      "id": "COND-06",
+      "description": "Production customer traffic proven through MCPGate",
+      "met": false
+    },
+    {
+      "id": "COND-07",
+      "description": "Physical safety claims backed by hardware interlocks",
+      "met": false
+    },
+    {
+      "id": "COND-08",
+      "description": "Independent human review signed off",
+      "met": false
+    }
+  ],
+  "unmet_conditions": [
+    {
+      "id": "COND-05",
+      "description": "Hosted CI executed on clean remote runner",
+      "met": false
+    },
+    {
+      "id": "COND-06",
+      "description": "Production customer traffic proven through MCPGate",
+      "met": false
+    },
+    {
+      "id": "COND-07",
+      "description": "Physical safety claims backed by hardware interlocks",
+      "met": false
+    },
+    {
+      "id": "COND-08",
+      "description": "Independent human review signed off",
+      "met": false
+    }
+  ]
+}

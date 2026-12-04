@@ -1,0 +1,19 @@
+== data-err
+None
+== data-log
+✓ Try to delegate a WIDER credential (/customers/)
+HTTP 403 · attenuation_widens · 10 ms
+path /customers/ is not inside the parent's path /refunds
+✓ Change the body ({"order":"A-1042","amount_cents":250000})
+HTTP 403 · body_changed · 10 ms
+the request body differs from the one the credential was minted for
+✓ Replay the same credential
+HTTP 403 · replayed · 10 ms
+this credential was already used
+✓ Call the API with it
+HTTP 200 · 10 ms
+{"refund":"accepted (demo: no money moves)","request_sha256":"94898d210c42242fa37cebc5941c7294d6beb2600e00675f271d3b8155485414"}
+✓ Ask CAIN for a credential: POST /refunds
+HTTP 200 · ALLOW · 78 ms
+covered by grant g-support-refund
+LIVE 1

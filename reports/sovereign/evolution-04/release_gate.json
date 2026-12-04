@@ -1,0 +1,80 @@
+{
+  "schema": "cain42.sovereign.evo04.release_gate.v1",
+  "run_id": "run-evo04-1791783464-d190f159",
+  "generated_at": "2026-10-12T05:37:44Z",
+  "dimensions": {
+    "local_software_tests": {
+      "status": "PASS",
+      "evidence": "368 passed across Evolution 2/3/4 (68 passed) and IHVRK (300 passed) suites (0 failed)"
+    },
+    "formal_model_checks": {
+      "status": "PASS",
+      "evidence": "Z3 SMT solver: control SAT, 15 invariants UNSAT; TLC: NO_ERROR"
+    },
+    "kernel_containment": {
+      "status": "PARTIAL",
+      "evidence": "Landlock ABI 8 + seccomp on stdio & mediated launcher; gateway hosted tools in-process unconfined"
+    },
+    "auditor_kit": {
+      "status": "PASS",
+      "evidence": "8.3.0 withdrawn (404 x3), 8.3.1 served (200 x3, sha256 verified), cain42_verify PASS_INTEGRITY"
+    },
+    "hosted_ci": {
+      "status": "BLOCKED",
+      "evidence": "git remote empty; no hosted CI provider has executed this repository"
+    },
+    "production_deployment": {
+      "status": "BLOCKED",
+      "evidence": "MCPGate has no active customer routing; hosted gateway executes in-process"
+    },
+    "cross_site_consistency": {
+      "status": "PASS",
+      "evidence": "All 3 domains serve identical Kit 8.3.1 and withdrawn 8.3.0 notices"
+    },
+    "independent_human_review": {
+      "status": "BLOCKED",
+      "evidence": "Developer-run evidence and self-audit; no external third-party human review"
+    }
+  },
+  "mandatory_conditions": [
+    {
+      "condition": "local regression and adversarial suites pass 100%",
+      "met": true
+    },
+    {
+      "condition": "formal model invariants proved UNSAT under stated assumptions",
+      "met": true
+    },
+    {
+      "condition": "auditor kit confidentiality remediation complete",
+      "met": true
+    },
+    {
+      "condition": "cross-site evidence hashes match byte-for-byte",
+      "met": true
+    },
+    {
+      "condition": "hosted CI executed by a real remote provider",
+      "met": false,
+      "why": "No Git remote configured"
+    },
+    {
+      "condition": "all production tool execution paths have kernel LSM confinement",
+      "met": false,
+      "why": "Gateway hosted tools run in-process"
+    },
+    {
+      "condition": "live customer traffic proven to traverse MCPGate boundary",
+      "met": false,
+      "why": "No production routing for MCPGate"
+    },
+    {
+      "condition": "independent third-party human security audit completed",
+      "met": false,
+      "why": "Not yet conducted"
+    }
+  ],
+  "verdict": "BLOCKED",
+  "local_development_gate": "PASS",
+  "summary": "Local software development gate is PASS (368 tests passed). Overall production release gate remains strictly BLOCKED due to unconfined hosted tool execution, absence of hosted CI, and lack of live production MCPGate routing."
+}

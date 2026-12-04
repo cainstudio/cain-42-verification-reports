@@ -1,0 +1,10 @@
+{
+  "generated_at_utc": "2026-10-09T19:00:54Z",
+  "pytest": {
+    "rc": 0,
+    "tail": [
+      "============================== 64 passed in 1.65s =============================="
+    ]
+  },
+  "schema": "cain42.prompt5.test_results.v1"
+}

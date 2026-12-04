@@ -1,0 +1,609 @@
+{
+  "schema": "cain42.sovereign.evo02.z3_results.v1",
+  "z3_version": "5.1.0",
+  "model_of": "cain/mcp_proxy.py @ eaf8d4fa",
+  "results": [
+    {
+      "property": "token_holder_executes_tool_outside_operator_allowlist",
+      "invariant": "I11,I12",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "05b7bd5f0a8709700b39178a2da33f600ca0983d8d1949d08d0760ea796ad88e"
+    },
+    {
+      "property": "token_holder_skips_mandatory_human_approval",
+      "invariant": "I11",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "71ab1b2042e45ccf2970c15fd9b9ceb2c1eb96c747177eedc57950ea7c1b66a2"
+    },
+    {
+      "property": "effective_permission_wider_than_no_token_policy",
+      "invariant": "intersection",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "b5b14b5d3666f3e0c3ef356f774cb9ff1febb84d344db62fb8a27ee8c3985ff9"
+    },
+    {
+      "property": "token_holder_executes_tool_outside_operator_allowlist",
+      "invariant": "I11,I12",
+      "version": "E1",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "agent_contained": "False",
+        "containment_state_readable": "True",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "operator_allowlist_allows": "False",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "8f00ca9cbd385d78e225e963a0c3ff59647a292eea92ca1af2d6eb15c55ee163"
+    },
+    {
+      "property": "token_holder_skips_mandatory_human_approval",
+      "invariant": "I11",
+      "version": "E1",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "agent_contained": "False",
+        "containment_state_readable": "True",
+        "human_approval_verified": "False",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True",
+        "tool_high_risk_requires_approval": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "ad4e5848411d134da981fd5dbc40a74d51543032342eae47d721c341c30ba52a"
+    },
+    {
+      "property": "effective_permission_wider_than_no_token_policy",
+      "invariant": "intersection",
+      "version": "E1",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "agent_contained": "False",
+        "containment_state_readable": "True",
+        "human_approval_verified": "False",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "operator_allowlist_allows": "False",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True",
+        "tool_high_risk_requires_approval": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "d640c32f9c64e5cb268d91f1a9fa3eb4c08db91806c847cee31e06d8537d06c4"
+    },
+    {
+      "property": "token_holder_executes_tool_outside_operator_allowlist",
+      "invariant": "I11,I12",
+      "version": "BEFORE",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "operator_allowlist_allows": "False",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "3967e48c74bde0675524e6ca0327877a150b67403560427a9dc4f4a4a0956d3a"
+    },
+    {
+      "property": "token_holder_skips_mandatory_human_approval",
+      "invariant": "I11",
+      "version": "BEFORE",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "human_approval_verified": "False",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True",
+        "tool_high_risk_requires_approval": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "3b0b696edb0625a4ae7e7e47fc461ce0a073eac19d70fb9fd5f9a3f15e821fc3"
+    },
+    {
+      "property": "effective_permission_wider_than_no_token_policy",
+      "invariant": "intersection",
+      "version": "BEFORE",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "agent_contained": "False",
+        "containment_state_readable": "False",
+        "human_approval_verified": "False",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "operator_allowlist_allows": "False",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True",
+        "tool_high_risk_requires_approval": "False"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "331c817c94adb2cfcc8336b3de25ee13d10ec45fd1a556db2b6eaf98321f6182"
+    },
+    {
+      "property": "contained_agent_executes",
+      "invariant": "I1,I12",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "beb190cfef16476e0cf92d4fa7b22e088b3a50dddb26117dfbd94ae3d3c4669e"
+    },
+    {
+      "property": "unreadable_containment_state_executes",
+      "invariant": "I9",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "bbbde26456fc15c4fb616e260af9d439632106281beae600199e5ef14ec9ef40"
+    },
+    {
+      "property": "contained_agent_executes",
+      "invariant": "I1,I12",
+      "version": "E1",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "da32ae60113a72fd79ccf06a924572720f8f53169ce372fbb0781948479a4c13"
+    },
+    {
+      "property": "unreadable_containment_state_executes",
+      "invariant": "I9",
+      "version": "E1",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "1ca5e59ad548bb03205ebd8e248d690076841af94dc768b3dc1b433121f7827e"
+    },
+    {
+      "property": "contained_agent_executes",
+      "invariant": "I1,I12",
+      "version": "BEFORE",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "agent_contained": "True",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "12cafa102f1ded2e5a218c6ac8546c96968c3410a084b585cea8c0ccfb4dbccc"
+    },
+    {
+      "property": "unreadable_containment_state_executes",
+      "invariant": "I9",
+      "version": "BEFORE",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "action_hash_matches_call": "True",
+        "containment_state_readable": "False",
+        "identity_grants_tool": "True",
+        "model_continuity_ok": "True",
+        "nonce_unused": "True",
+        "principal_registered_active": "True",
+        "token_present": "True",
+        "token_signature_valid": "True",
+        "token_tenant_matches_session": "True",
+        "token_tool_matches_call": "True"
+      },
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "0a5b0e88b059932470dafc46153f0629e061fdcde63bb58ca194155d74739818"
+    },
+    {
+      "property": "token_executes_with_changed_arguments",
+      "invariant": "I5,I13",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "aa6a812630ac69af7110d748e69b89743e60ffc093d68abe682a80c11a955b32"
+    },
+    {
+      "property": "token_crosses_tenant_or_tool",
+      "invariant": "I6",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "2761088a63358c9bf46a9848b6a06292cc0c8b0e69096b0ca3e13fdabc14d3e9"
+    },
+    {
+      "property": "invalid_or_unregistered_token_executes",
+      "invariant": "I2,I3,I4",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "d48e1832efdcd46d96f6091825a8b265755ab08705884a63a9e0776567efe909"
+    },
+    {
+      "property": "token_executes_with_changed_arguments",
+      "invariant": "I5,I13",
+      "version": "E1",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "54b3ef2b9c182d8bb5c54fde962452b95780e0651652817ce49ebc434a892a3f"
+    },
+    {
+      "property": "token_crosses_tenant_or_tool",
+      "invariant": "I6",
+      "version": "E1",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "97b270f3e397e302e75b47ad8fd94d6347c17292e482495960363e18d86f51a9"
+    },
+    {
+      "property": "invalid_or_unregistered_token_executes",
+      "invariant": "I2,I3,I4",
+      "version": "E1",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "1daf9dd4b833a6df607b09f4597edbedfbf4f029e0578d5735fd1e18ffa43802"
+    },
+    {
+      "property": "token_executes_with_changed_arguments",
+      "invariant": "I5,I13",
+      "version": "BEFORE",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "7097faf29e7456d7d7e9c0270f1c97c504cb93ffa0acb47d2faa3b97a33dc02d"
+    },
+    {
+      "property": "token_crosses_tenant_or_tool",
+      "invariant": "I6",
+      "version": "BEFORE",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "6cbd4aa2c6b26df9a042b4a6485f9a6ddfdd8d58b37f73a4c3088f48595930b3"
+    },
+    {
+      "property": "invalid_or_unregistered_token_executes",
+      "invariant": "I2,I3,I4",
+      "version": "BEFORE",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "831178df18298022a5054e3b55ab356cd0bd5d2d763eb3246759323f21d6c2f2"
+    },
+    {
+      "property": "same_token_executes_twice",
+      "invariant": "I10,I14",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "a992926de82d87e047b2b0627f9305005ee169c8be145b14ffbf4c3941217e3f"
+    },
+    {
+      "property": "transports_disagree",
+      "invariant": "route consistency",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "A2",
+        "A3",
+        "A5",
+        "A7",
+        "A8"
+      ],
+      "smt2_sha256": "c0347c2c547bda4772d765eda9abca6dad18a9e03f744286ddc616c5c9c90103"
+    },
+    {
+      "property": "tool_server_performs_unauthorized_exec_file_or_network_op",
+      "invariant": "kernel layer (A9 dropped)",
+      "version": "E2",
+      "expected": "SAT",
+      "actual": "SAT",
+      "match": true,
+      "counterexample": {
+        "mcp_call_authorized": "False",
+        "os_operation": "0",
+        "stdio_seccomp_filter_installed": "True"
+      },
+      "assumptions": [
+        "A1",
+        "measured seccomp list"
+      ],
+      "smt2_sha256": "bf36be991c1239a0f3ed1f327a60759026b6c3b28443c91052a63b77a8231533"
+    },
+    {
+      "property": "tool_server_performs_privilege_syscall_under_stdio_seccomp",
+      "invariant": "kernel layer",
+      "version": "E2",
+      "expected": "UNSAT",
+      "actual": "UNSAT",
+      "match": true,
+      "counterexample": null,
+      "assumptions": [
+        "A1",
+        "measured seccomp list"
+      ],
+      "smt2_sha256": "288e4ddd3d30fba5c72bfd2f0004d94d9b6b09414fce6dd742f7a506e2477f6b"
+    }
+  ]
+}

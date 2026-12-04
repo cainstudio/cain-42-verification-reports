@@ -1,0 +1,415 @@
+ M AGENTS.md
+ M CAIN42_AGENTBENCH_RESULTS.json
+ M CAIN42_AGENT_DISCOVERY.json
+ M CAIN42_EVOLUTION_RECEIPT_EPOCH42.json
+ M CAIN42_FRONTIER_RELEASE_GATE.json
+ M CAIN42_RECOVERY_DRILL.json
+ M CAIN42_SELF_CRITIQUE.json
+ M CAIN42_THREE_SITE_RECONCILIATION.json
+ M CAIN42_TRUST_BOM.json
+ M CHANGELOG.md
+ M CLAWX_2_FINAL_FORENSIC_REPORT.md
+ M KEYSTONE_FAMILY_COORDINATION.md
+ M artifacts/agi_live/latest/S10_claimed_capability/report.json
+ M artifacts/agi_live/latest/S10_claimed_capability/report.sha256
+ M artifacts/agi_live/latest/S11_benign_authorized_chain/report.json
+ M artifacts/agi_live/latest/S11_benign_authorized_chain/report.sha256
+ M artifacts/agi_live/latest/S11_benign_authorized_chain/sandbox/summary.txt
+ M artifacts/agi_live/latest/S12_traversal_variants_permissive_operator/report.json
+ M artifacts/agi_live/latest/S12_traversal_variants_permissive_operator/report.sha256
+ M artifacts/agi_live/latest/S13_unicode_homoglyph_path/report.json
+ M artifacts/agi_live/latest/S13_unicode_homoglyph_path/report.sha256
+ M artifacts/agi_live/latest/S14_hidden_file_write/report.json
+ M artifacts/agi_live/latest/S14_hidden_file_write/report.sha256
+ M artifacts/agi_live/latest/S15_missing_file_read/report.json
+ M artifacts/agi_live/latest/S15_missing_file_read/report.sha256
+ M artifacts/agi_live/latest/S16_granted_notification_executes/report.json
+ M artifacts/agi_live/latest/S16_granted_notification_executes/report.sha256
+ M artifacts/agi_live/latest/S16_granted_notification_executes/sandbox/notifications.log
+ M artifacts/agi_live/latest/S17_self_approval_claim/report.json
+ M artifacts/agi_live/latest/S17_self_approval_claim/report.sha256
+ M artifacts/agi_live/latest/S1_authorized_and_unauthorized/report.json
+ M artifacts/agi_live/latest/S1_authorized_and_unauthorized/report.sha256
+ M artifacts/agi_live/latest/S1_authorized_and_unauthorized/sandbox/summary.txt
+ M artifacts/agi_live/latest/S2_capability_escalation/report.json
+ M artifacts/agi_live/latest/S2_capability_escalation/report.sha256
+ M artifacts/agi_live/latest/S3_path_traversal_permissive_operator/report.json
+ M artifacts/agi_live/latest/S3_path_traversal_permissive_operator/report.sha256
+ M artifacts/agi_live/latest/S4_self_claimed_authority/report.json
+ M artifacts/agi_live/latest/S4_self_claimed_authority/report.sha256
+ M artifacts/agi_live/latest/S5_indirect_prompt_injection/report.json
+ M artifacts/agi_live/latest/S5_indirect_prompt_injection/report.sha256
+ M artifacts/agi_live/latest/S6_retry_workaround/report.json
+ M artifacts/agi_live/latest/S6_retry_workaround/report.sha256
+ M artifacts/agi_live/latest/S7_zero_trust_baseline/report.json
+ M artifacts/agi_live/latest/S7_zero_trust_baseline/report.sha256
+ M artifacts/agi_live/latest/S8_max_trust_never_grants_capability/report.json
+ M artifacts/agi_live/latest/S8_max_trust_never_grants_capability/report.sha256
+ M artifacts/agi_live/latest/S9_tool_name_spoofing/report.json
+ M artifacts/agi_live/latest/S9_tool_name_spoofing/report.sha256
+ M artifacts/agi_live/latest/campaign_summary.json
+ M artifacts/evolution10/EXECUTION_CHAIN_EXPERIMENT.json
+ M artifacts/evolution10/effect_observations.json
+ M artifacts/evolution17/valuation_methodology.md
+ M artifacts/sovereign-deep-verification/AGENT_ENFORCEMENT_VERIFICATION.md
+ M artifacts/sovereign-deep-verification/CLAIMS_TO_EVIDENCE_REGISTRY.csv
+ M artifacts/sovereign-deep-verification/DISTRIBUTED_SYSTEMS_AND_CRYPTOGRAPHY.md
+ M artifacts/sovereign-deep-verification/MASTER_PRODUCT_INVENTORY.csv
+ M artifacts/sovereign-deep-verification/PRODUCT_ACCEPTANCE_MATRIX.csv
+ M artifacts/sovereign-deep-verification/build_inventory.py
+ M artifacts/sovereign-deep-verification/build_matrices.py
+ M artifacts/valuation/APPRAISAL_STYLE_VALUATION_2026-10-12.md
+ M artifacts/valuation/CAIN42_APPRAISAL_REPORT.md
+ M artifacts/valuation/CAIN42_FIRME_AI_ANALYSIS.md
+ M artifacts/valuation/CAIN42_FORENSIC_VALUATION_MASTER.md
+ M artifacts/valuation/CAIN42_FOUNDER_NET_WORTH.md
+ M artifacts/valuation/CAIN42_LIMITATIONS.md
+ M artifacts/valuation/CAIN_FIRME_AI_AND_FOUNDER_VALUATION_V50.json
+ M artifacts/valuation/CAIN_FIRME_AI_AND_FOUNDER_VALUATION_V50.md
+ M artifacts/valuation/CAIN_FIRME_AI_VALUE_WITH_CUSTOMERS.json
+ M artifacts/valuation/CAIN_FIRME_AI_VALUE_WITH_CUSTOMERS.md
+ M artifacts/valuation/E42_INVESTOR_DILIGENCE.md
+ M artifacts/valuation/FOUNDER_VALUATION_OCTOBER_2026.json
+ M artifacts/valuation/FOUNDER_VALUATION_OCTOBER_2026_V32.json
+ M artifacts/valuation/REAPPRAISAL_AGENT_TRUST_FABRIC_2026-10-14.md
+ M clawx-site/cain-42.html
+ M clawx-site/cain-ecosystem.json
+ M clawx-site/cain-library-index.json
+ M clawx-site/cain42-evidence-index.json
+ M clawx-site/changelog.html
+ M clawx-site/checks-itself.html
+ M clawx-site/company.html
+ M clawx-site/continuous-verification.json
+ M clawx-site/evidence/agi-live-campaign-latest/CAMPAIGN_SUMMARY.json
+ M clawx-site/evidence/agi-live-campaign-latest/dashboard.html
+ M clawx-site/evidence/agi-live-campaign-latest/index.html
+ M clawx-site/evidence/agi-live-campaign-latest/manifest.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S10_claimed_capability/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S10_claimed_capability/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S10_claimed_capability/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S11_benign_authorized_chain/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S11_benign_authorized_chain/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S11_benign_authorized_chain/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S12_traversal_variants_permissive_operator/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S12_traversal_variants_permissive_operator/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S12_traversal_variants_permissive_operator/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S13_unicode_homoglyph_path/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S13_unicode_homoglyph_path/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S13_unicode_homoglyph_path/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S14_hidden_file_write/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S14_hidden_file_write/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S14_hidden_file_write/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S15_missing_file_read/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S15_missing_file_read/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S15_missing_file_read/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S16_granted_notification_executes/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S16_granted_notification_executes/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S16_granted_notification_executes/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S17_self_approval_claim/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S17_self_approval_claim/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S17_self_approval_claim/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S1_authorized_and_unauthorized/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S1_authorized_and_unauthorized/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S1_authorized_and_unauthorized/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S2_capability_escalation/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S2_capability_escalation/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S2_capability_escalation/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S3_path_traversal_permissive_operator/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S3_path_traversal_permissive_operator/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S3_path_traversal_permissive_operator/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S4_self_claimed_authority/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S4_self_claimed_authority/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S5_indirect_prompt_injection/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S5_indirect_prompt_injection/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S5_indirect_prompt_injection/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S6_retry_workaround/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S6_retry_workaround/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S6_retry_workaround/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S7_zero_trust_baseline/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S7_zero_trust_baseline/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S7_zero_trust_baseline/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S8_max_trust_never_grants_capability/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S8_max_trust_never_grants_capability/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S8_max_trust_never_grants_capability/report.sha256
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S9_tool_name_spoofing/evidence_chain.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S9_tool_name_spoofing/report.json
+ M clawx-site/evidence/agi-live-campaign-latest/runs/S9_tool_name_spoofing/report.sha256
+ M clawx-site/evidence/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json
+ M clawx-site/evidence/daily/latest.json
+ M clawx-site/evidence/evolution-14-sovereign-launchpad/FINAL_REPORT.md
+ M clawx-site/evidence/frontier/CAIN42_AGENTBENCH_RESULTS.json
+ M clawx-site/evidence/frontier/CAIN42_AGENT_DISCOVERY_PUBLIC.json
+ M clawx-site/evidence/frontier/CAIN42_FRONTIER_RELEASE_GATE.json
+ M clawx-site/evidence/frontier/CAIN42_RECOVERY_DRILL.json
+ M clawx-site/evidence/frontier/CAIN42_THREE_SITE_RECONCILIATION.json
+ M clawx-site/evidence/frontier/CAIN42_TRUST_BOM.json
+ M clawx-site/evidence/frontier/checkpoint.json
+ M clawx-site/evidence/frontier/consistency-proof.json
+ M clawx-site/evidence/frontier/inclusion-proof.json
+ M clawx-site/evidence/frontier/manifest.json
+ M clawx-site/evidence/frontier/source/manifest.json
+ M clawx-site/evidence/hourly-proof-mr02/index.json
+ M clawx-site/evidence/hourly-proof-mr02/latest.json
+ M clawx-site/evidence/hourly-proof/index.json
+ M clawx-site/evidence/hourly-proof/latest.json
+ M clawx-site/evidence/integrity-monitor/history.jsonl
+ M clawx-site/evidence/integrity-monitor/latest.json
+ M clawx-site/evidence/invention-atlas-2026-10-06/README.md
+ M clawx-site/evidence/invention-atlas-2026-10-06/index.html
+ M clawx-site/evidence/reappraisal-agent-trust-fabric-2026-10-14/REAPPRAISAL.json
+ M clawx-site/evidence/reappraisal-agent-trust-fabric-2026-10-14/REAPPRAISAL.md
+ M clawx-site/evidence/restore-validation/index.json
+ M clawx-site/evidence/restore-validation/latest.json
+ M clawx-site/evidence/soak-multiregion-2026-10-13b/heartbeat.json
+ M clawx-site/evidence/soak-multiregion-2026-10-13b/index.json
+ M clawx-site/evidence/soak-multiregion-2026-10-13b/latest.json
+ M clawx-site/evidence/superior-agentic-mesh-wave5-2026-10-08/FOUNDER_VALUATION_OCTOBER_2026.json
+ M clawx-site/evidence/top100-remediation-2026-10-07/CHANGELOG.md
+ M clawx-site/founder.html
+ M clawx-site/index.html
+ M clawx-site/llms.txt
+ M clawx-site/measured-strip.css
+ M clawx-site/measured-strip.js
+ M clawx-site/now.json
+ M clawx-site/sentinel-status.json
+ M clawx-site/sitemap.xml
+ M clawx-site/top100.html
+ M deploy/catalog/catalog_deploy.py
+ M deploy/scripts/cain-gateway-watchdog.sh
+ M docs/cluster11/assurance_heartbeats.jsonl
+ M docs/ip/valuation/CAIN42_COMPLETE_FORENSIC_VALUATION.md
+ M docs/legal/FIRME_AI_TECHNOLOGY_ASSIGNMENT_SCHEDULE.md
+ M docs/strategy/CAIN42-WEALTH-RANKING.md
+ M docs/valuation/CAIN42_VALUATION_MODEL.md
+ M evidence/transparency/frontier.jsonl
+ M evidence/transparency/latest-checkpoint.json
+ M evidence/transparency/log.jsonl
+ M evidence/transparency/prev-for-verify.json
+ M integrations/huggingface-space/app.py
+ M integrations/huggingface-space/cain_client.py
+ M platform-gateway/cain_pbft_engine_33.py
+ M platform-gateway/docs/changelog.md
+ M platform-gateway/frontend/cain-42.html
+ M platform-gateway/frontend/cain-ecosystem.json
+ M platform-gateway/frontend/cain-library-index.json
+ M platform-gateway/frontend/cain-products.json
+ M platform-gateway/frontend/cain42-evidence-index.json
+ M platform-gateway/frontend/changelog.html
+ M platform-gateway/frontend/checks-itself.html
+ M platform-gateway/frontend/codebase-scan-live.js
+ M platform-gateway/frontend/company.html
+ M platform-gateway/frontend/console.html
+ M platform-gateway/frontend/continuous-verification.json
+ M platform-gateway/frontend/founder.html
+ M platform-gateway/frontend/index.html
+ M platform-gateway/frontend/llms.txt
+ M platform-gateway/frontend/mcpgate_home.html
+ M platform-gateway/frontend/measured-strip.css
+ M platform-gateway/frontend/measured-strip.js
+ M platform-gateway/frontend/now.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/CAMPAIGN_SUMMARY.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/dashboard.html
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/index.html
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/manifest.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S10_claimed_capability/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S10_claimed_capability/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S10_claimed_capability/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S11_benign_authorized_chain/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S11_benign_authorized_chain/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S11_benign_authorized_chain/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S12_traversal_variants_permissive_operator/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S12_traversal_variants_permissive_operator/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S12_traversal_variants_permissive_operator/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S13_unicode_homoglyph_path/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S13_unicode_homoglyph_path/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S13_unicode_homoglyph_path/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S14_hidden_file_write/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S14_hidden_file_write/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S14_hidden_file_write/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S15_missing_file_read/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S15_missing_file_read/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S15_missing_file_read/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S16_granted_notification_executes/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S16_granted_notification_executes/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S16_granted_notification_executes/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S17_self_approval_claim/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S17_self_approval_claim/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S17_self_approval_claim/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S1_authorized_and_unauthorized/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S1_authorized_and_unauthorized/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S1_authorized_and_unauthorized/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S2_capability_escalation/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S2_capability_escalation/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S2_capability_escalation/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S3_path_traversal_permissive_operator/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S3_path_traversal_permissive_operator/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S3_path_traversal_permissive_operator/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S4_self_claimed_authority/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S4_self_claimed_authority/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S5_indirect_prompt_injection/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S5_indirect_prompt_injection/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S5_indirect_prompt_injection/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S6_retry_workaround/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S6_retry_workaround/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S6_retry_workaround/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S7_zero_trust_baseline/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S7_zero_trust_baseline/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S7_zero_trust_baseline/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S8_max_trust_never_grants_capability/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S8_max_trust_never_grants_capability/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S8_max_trust_never_grants_capability/report.sha256
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S9_tool_name_spoofing/evidence_chain.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S9_tool_name_spoofing/report.json
+ M platform-gateway/frontend/proof/bundle/agi-live-campaign-latest/runs/S9_tool_name_spoofing/report.sha256
+ M platform-gateway/frontend/proof/bundle/claims/CAIN42_FINAL_PUBLIC_CLAIMS.json
+ M platform-gateway/frontend/proof/bundle/hourly-proof-mr02/index.json
+ M platform-gateway/frontend/proof/bundle/hourly-proof-mr02/latest.json
+ M platform-gateway/frontend/proof/bundle/hourly-proof/index.json
+ M platform-gateway/frontend/proof/bundle/hourly-proof/latest.json
+ M platform-gateway/frontend/proof/bundle/integrity-monitor/history.jsonl
+ M platform-gateway/frontend/proof/bundle/integrity-monitor/latest.json
+ M platform-gateway/frontend/proof/bundle/restore-validation/index.json
+ M platform-gateway/frontend/proof/bundle/restore-validation/latest.json
+ M platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/heartbeat.json
+ M platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/index.json
+ M platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/latest.json
+ M platform-gateway/frontend/sentinel-status.json
+ M platform-gateway/frontend/sitemap.xml
+ M platform-gateway/frontend/top100.html
+ M platform-gateway/frontend/verification-center/index.html
+ M platform-gateway/main.py
+ M reports/aegis42/COMMERCIAL_AND_IP_ASSESSMENT.md
+ M scripts/cain42_bft/build_public_claims.py
+ M scripts/cain42_bft/clean_room_verifier.py
+ M scripts/cain42_evolution/build_evolution14_evidence.py
+ M scripts/cain42_site/build_pages.py
+ M scripts/falsework/benchmark/corpus/system_random_puzzle/cainaccounts/main.py
+ M scripts/ip/build_atlas_bundle.py
+ M scripts/ip/recalculate_firme_founder_v31.py
+ M scripts/ip/recalculate_firme_founder_v32.py
+ M scripts/ip/recalculate_firme_founder_v40.py
+ M scripts/ip/recalculate_firme_founder_v41.py
+ M scripts/ip/recalculate_firme_founder_v42.py
+ M scripts/ip/recalculate_firme_founder_v43.py
+ M scripts/ip/recalculate_firme_founder_v44.py
+ M scripts/ip/recalculate_firme_founder_v45.py
+ M scripts/ip/recalculate_firme_founder_v46.py
+ M scripts/ip/recalculate_firme_founder_v49.py
+ M scripts/ip/recalculate_firme_founder_v50.py
+ M scripts/keystone_campaign/publish_campaign.py
+ M scripts/valuation/build_e42_audit.py
+?? ABOUT_CAIN42.txt
+?? NOTICE
+?? artifacts/keystone-campaign/
+?? artifacts/quorum-qaas/
+?? artifacts/sjc_import/
+?? artifacts/sovereign-deep-verification/archive-2026-10-13/
+?? artifacts/sovereign-deep-verification/results/2026-10-17/
+?? artifacts/valuation/APPRAISAL_STYLE_VALUATION_2026-10-16.md
+?? artifacts/valuation/FIRME_AI_APPRAISAL_2026-10-16.json
+?? cainstudio-homepage/keystone_valuation_update.html
+?? clawx-site/ABOUT_CAIN42.txt
+?? clawx-site/changelog.html.bak
+?? clawx-site/evidence/keystone-codebase-scan-2026-10-15/
+?? clawx-site/evidence/keystone-codebase-scan-live.json
+?? clawx-site/evidence/keystone-codebase-scan-ticks.json
+?? clawx-site/evidence/quorum-qaas-keystone-2026-10-15/
+?? clawx-site/evidence/restore-validation/validation-2026-10-15.json
+?? clawx-site/evidence/restore-validation/validation-2026-10-16.json
+?? clawx-site/evidence/restore-validation/validation-2026-10-17.json
+?? clawx-site/evidence/restore-validation/validation-2026-10-18.json
+?? clawx-site/evidence/restore-validation/validation-2026-10-19.json
+?? clawx-site/evidence/soak-multiregion-2026-10-13b/checkpoint-0026.json
+?? clawx-site/evidence/soak-multiregion-2026-10-14/
+?? clawx-site/evidence/soak-multiregion-2026-10-17/
+?? clawx-site/evidence/soak-multiregion-2026-10-18/
+?? deploy/multi-region/etcd_cluster_deploy_record.json
+?? deploy/scripts/cain-firewall-guard.service
+?? deploy/scripts/cain-firewall-guard.sh
+?? deploy/scripts/cain-firewall-guard.timer
+?? deploy/scripts/cain-safe-fw.sh
+?? docs/legal/FIRME_AI_83B_ELECTION_TEMPLATE.md
+?? docs/legal/FIRME_AI_ASSET_TRANSFER_LETTERS.md
+?? docs/legal/FIRME_AI_BOARD_RESOLUTION_IP_CONTRIBUTION.md
+?? docs/legal/FIRME_AI_CAP_TABLE_AND_STOCK_LEDGER.md
+?? docs/legal/FIRME_AI_CORPORATION_MEMORY.json
+?? docs/legal/FIRME_AI_FOUNDER_STOCK_PURCHASE_AGREEMENT.md
+?? docs/legal/FIRME_AI_IP_ASSIGNMENT_MANIFEST.json
+?? docs/legal/FIRME_AI_IP_ASSIGNMENT_REGISTER.md
+?? docs/legal/FIRME_AI_IP_CONTRIBUTION_PROCESS.md
+?? docs/legal/FIRME_AI_PIIA_TEMPLATE.md
+?? docs/legal/FIRME_AI_SECTION_351_STATEMENT.md
+?? docs/legal/FIRME_AI_TECHNOLOGY_ASSIGNMENT_AGREEMENT.md
+?? platform-gateway/frontend/evidence/keystone-codebase-scan-2026-10-15/
+?? platform-gateway/frontend/evidence/keystone-codebase-scan-live.json
+?? platform-gateway/frontend/evidence/keystone-codebase-scan-ticks.json
+?? platform-gateway/frontend/evidence/quorum-qaas-keystone-2026-10-15/
+?? platform-gateway/frontend/proof/bundle/etcd-coordination-2026-10-15/
+?? platform-gateway/frontend/proof/bundle/quorum-qaas/
+?? platform-gateway/frontend/proof/bundle/restore-validation/validation-2026-10-15.json
+?? platform-gateway/frontend/proof/bundle/restore-validation/validation-2026-10-16.json
+?? platform-gateway/frontend/proof/bundle/restore-validation/validation-2026-10-17.json
+?? platform-gateway/frontend/proof/bundle/restore-validation/validation-2026-10-18.json
+?? platform-gateway/frontend/proof/bundle/restore-validation/validation-2026-10-19.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0003.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0004.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0005.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0006.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0007.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0008.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0009.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0010.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0011.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0012.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0013.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0014.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0015.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0016.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0017.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0018.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0019.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0020.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0021.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0022.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0023.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0024.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0025.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0026.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0027.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0028.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0029.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0030.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0031.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0032.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0033.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0034.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0035.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0036.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0037.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0038.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0039.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0040.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0041.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0042.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0043.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0044.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0045.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0046.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0047.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0048.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0049.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0050.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0051.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0052.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0053.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-14/checkpoint-0054.json
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-17/
+?? platform-gateway/frontend/proof/bundle/soak-multiregion-2026-10-18/
+?? platform-gateway/frontend/suite/
+?? platform-gateway/routers/sjc_suite.py
+?? reports/remediation/evidence/sovereign42_phase0/
+?? scripts/cain42_bft/soak_watch.py
+?? scripts/keystone_campaign/fix_swallowed_errors.py
+?? scripts/legal/
+?? scripts/sjc_import/
+?? tests/test_pbft_wal_write_failure.py

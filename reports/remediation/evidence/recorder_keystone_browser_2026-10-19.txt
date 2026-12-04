@@ -1,0 +1,12 @@
+Headless Chromium against the production recorder (cainstudio.online /api/v1/recorder-keystone), 2026-10-19, section #recorder-keystone from platform-gateway/frontend/index.html
+seal = Sealed · 7 eventsmerkle_root 7ca95e671ad1eb63b065fa85ca88ac7791e7ed26d5406a09228dd0b9c33b9ece
+seal sig    f2JM6UMcK+2x8PGMLcDRN7UR/obIiMvz0sTC9i5CYymP+7pl…
+ledger rec  9fca4d564a3a80e208f09c27bd9d2991e8dad99cbbc749258f9d16e7177ad3cb
+events = 7
+badge = ● LIVE
+verify = Server re-checks the stored recording✓ verifies: 7 events, Merkle root matches, seal signature valid
+tamper = Someone edits the record: DENY becomes ALLOW✗ rejected: first broken event #5#5: content does not match its hash (edited after recording)
+rehash = A forger edits DENY to ALLOW and recomputes every hash in your browser✗ rejectedevents do not reproduce the sealed Merkle rootEvery link now checks out, but the events no longer reproduce the Merkle root that CAIN signed
+redact = Erase the customer's email (event #1)✓ verifies: 7 events, 1 redacted, Merkle root matches, seal signature validThe payload and its salt are deleted; its salted commitment stays, so the chain, the root and the seal still
+prove = Prove only the DENY decision (#5) to an auditor✓ included: the event's hash and the audit path reproduce the signed rootAudit path: 3 hashes for a tree of 7. The auditor sees this one event and the signed root, nothing e
+done = 1

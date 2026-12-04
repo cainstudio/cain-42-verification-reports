@@ -1,0 +1,101 @@
+{
+  "schema": "cain42.ironclad.remediation_matrix.v4",
+  "generated_at_utc": "2026-10-10T16:28:00Z",
+  "git_commit": "a0b9bc53",
+  "git_branch": "ironclad-prompt4",
+  "remediations": [
+    {
+      "id": "REM-01",
+      "gate_id": "GATE-1",
+      "defect_summary": "Absence of automated verification for PBFT Write-Ahead Log (WAL) crash recovery and ByzantineEvidenceLog tamper-detection",
+      "remediation_status": "CLOSED",
+      "implementation": "Implemented tests/test_ironclad_phase2_persistence_recovery.py verifying WAL uncommitted rollback, committed transaction monotonic replay, state checkpoint truncation, and SHA-256 evidence log hash-chaining and tamper detection.",
+      "evidence_files": [
+        "tests/test_ironclad_phase2_persistence_recovery.py"
+      ]
+    },
+    {
+      "id": "REM-02",
+      "gate_id": "GATE-2",
+      "defect_summary": "Multi-region failure domain co-location (Node-2 and Node-3 on vultr-lax-1) and 100% single-provider concentration on Vultr",
+      "remediation_status": "ACTIONABLE_ARTIFACTS_READY_BLOCKED_ON_CREDENTIALS",
+      "implementation": "Engineered multi-cloud IaC in deploy/multi-region/terraform/multicloud_mesh.tf covering AWS us-east-1, GCP europe-west1, Azure centralus, and Vultr sjc with WireGuard mesh. Created validation script deploy/multi-region/validate_multicloud_config.py (passes offline validation). Wrote PROMPT4_FAILURE_DOMAIN_AUDIT.md and PROMPT4_DEPLOYMENT_RUNBOOK.md. Gate remains honestly BLOCKED pending real cloud API provisioning.",
+      "evidence_files": [
+        "deploy/multi-region/terraform/multicloud_mesh.tf",
+        "deploy/multi-region/validate_multicloud_config.py",
+        "verification/ironclad/PROMPT4_FAILURE_DOMAIN_AUDIT.md",
+        "verification/ironclad/PROMPT4_DEPLOYMENT_RUNBOOK.md"
+      ]
+    },
+    {
+      "id": "REM-03",
+      "gate_id": "GATE-3",
+      "defect_summary": "End-to-end downstream physical execution boundary enforcement against bypass and out-of-scope actions",
+      "remediation_status": "CLOSED",
+      "implementation": "Verified execution adapter fail-closed behavior with tests/test_ironclad_phase4_enforcement.py. Unauthorized requests, expired tokens, revoked principals, and tampered signatures produce strictly zero downstream side effects.",
+      "evidence_files": [
+        "tests/test_ironclad_phase4_enforcement.py",
+        "verification/ironclad/PROMPT3_EXECUTION_ENFORCEMENT_RESULTS.json"
+      ]
+    },
+    {
+      "id": "REM-04",
+      "gate_id": "GATE-4",
+      "defect_summary": "Ephemeral action capability token anti-replay and atomic single-use nonce invalidation",
+      "remediation_status": "CLOSED",
+      "implementation": "Verified token consumption invalidates high-entropy UUID nonce atomically; replaying consumed tokens rejected fail-closed with 0 second effect.",
+      "evidence_files": [
+        "tests/test_ironclad_phase4_enforcement.py"
+      ]
+    },
+    {
+      "id": "REM-05",
+      "gate_id": "GATE-5",
+      "defect_summary": "RFC 6962 binary Merkle tree proofs and WORM evidence chain integrity",
+      "remediation_status": "CLOSED",
+      "implementation": "Verified 8/8 RFC 6962 Merkle fixtures pass in standalone verifier; tampered fixtures fail closed. 29/29 standalone verification checks execute in 0.030s.",
+      "evidence_files": [
+        "platform-gateway/frontend/evidence/verify/verify.py",
+        "platform-gateway/frontend/evidence/verify/merkle_fixtures.json"
+      ]
+    },
+    {
+      "id": "REM-06",
+      "gate_id": "GATE-6",
+      "defect_summary": "Absence of external independent third-party clean-room audit and prohibition of self-attestation",
+      "remediation_status": "PACKAGE_READY_BLOCKED_ON_EXTERNAL_REVIEW",
+      "implementation": "Assembled complete external review package in verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/ including README.md, REVIEWER_CHECKLIST.md, ISOLATION_RUNBOOK.md, THREAT_MODEL_AND_SECURITY_BOUNDARIES.md, and REVIEW_ATTESTATION_TEMPLATE.md. Self-attestation strictly forbidden by doctrine. Gate remains honestly BLOCKED pending independent audit firm execution.",
+      "evidence_files": [
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/README.md",
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/REVIEWER_CHECKLIST.md",
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/ISOLATION_RUNBOOK.md",
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/THREAT_MODEL_AND_SECURITY_BOUNDARIES.md",
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/REVIEW_ATTESTATION_TEMPLATE.md",
+        "verification/ironclad/PROMPT4_EXTERNAL_REVIEW_PACKAGE/STATUS_DISCLOSURE.json"
+      ]
+    },
+    {
+      "id": "REM-07",
+      "gate_id": "GATE-7",
+      "defect_summary": "Marketing claim overstatements across public websites (cainstudio.online, mcpgate.online, clawx.click)",
+      "remediation_status": "CLOSED",
+      "implementation": "Audited and categorized all public claims and Top-100 catalog into 64 production software, 24 local integration prototypes, and 12 commercial roadmap plans in PROMPT4_PUBLIC_CLAIM_AUDIT.md. Verified truth layer tests and web route parity.",
+      "evidence_files": [
+        "verification/ironclad/PROMPT4_PUBLIC_CLAIM_AUDIT.md",
+        "tests/test_clawx_site.py",
+        "tests/test_cain42_truth_registry.py"
+      ]
+    },
+    {
+      "id": "REM-08",
+      "gate_id": "GATE-RELEASE-ENGINE",
+      "defect_summary": "Lack of authoritative, automated, fail-closed release gate evaluation engine",
+      "remediation_status": "CLOSED",
+      "implementation": "Built scripts/ironclad/release_gate_engine.py and tests/test_release_gate_engine_adversarial.py. Enforces fail-closed gate evaluation, honesty invariant verification, and strict CLI exit codes.",
+      "evidence_files": [
+        "scripts/ironclad/release_gate_engine.py",
+        "tests/test_release_gate_engine_adversarial.py"
+      ]
+    }
+  ]
+}

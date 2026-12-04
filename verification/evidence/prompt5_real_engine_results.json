@@ -1,0 +1,270 @@
+{
+  "f": 1,
+  "n": 4,
+  "note": "Real HardenedPBFTEngine protocol code, in-process transport. Finite campaign; NOT a proof of Byzantine fault tolerance.",
+  "quorum": 3,
+  "scenarios": {
+    "clean": {
+      "rounds_with_commits": 1,
+      "safety_violations": 0,
+      "sample": {
+        "commit_index": {
+          "node-1": 1,
+          "node-2": 1,
+          "node-3": 1,
+          "node-4": 1
+        },
+        "commits": 4,
+        "committed": {
+          "node-1": {
+            "action": "write",
+            "application_hash": "c96d19d9051fe49b7a6769dfeb00f1c59ee5b593c0bcf1468eceff356ea6e226",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "a9daf13b8e2ae65bb07c08c5907f4fc5ed5c735fb27dec890bb4d705886b2914",
+            "view": 0
+          },
+          "node-2": {
+            "action": "write",
+            "application_hash": "c96d19d9051fe49b7a6769dfeb00f1c59ee5b593c0bcf1468eceff356ea6e226",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "a9daf13b8e2ae65bb07c08c5907f4fc5ed5c735fb27dec890bb4d705886b2914",
+            "view": 0
+          },
+          "node-3": {
+            "action": "write",
+            "application_hash": "c96d19d9051fe49b7a6769dfeb00f1c59ee5b593c0bcf1468eceff356ea6e226",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "a9daf13b8e2ae65bb07c08c5907f4fc5ed5c735fb27dec890bb4d705886b2914",
+            "view": 0
+          },
+          "node-4": {
+            "action": "write",
+            "application_hash": "c96d19d9051fe49b7a6769dfeb00f1c59ee5b593c0bcf1468eceff356ea6e226",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "a9daf13b8e2ae65bb07c08c5907f4fc5ed5c735fb27dec890bb4d705886b2914",
+            "view": 0
+          }
+        },
+        "distinct_committed_values": [
+          "a9daf13b8e2ae65bb07c08c5907f4fc5ed5c735fb27dec890bb4d705886b2914"
+        ],
+        "equivocation_proofs": {},
+        "notes": [],
+        "prepares": 4,
+        "safety_ok": true,
+        "seq": 1
+      },
+      "trials": 1
+    },
+    "drop_one_prepare": {
+      "rounds_with_commits": 1,
+      "safety_violations": 0,
+      "sample": {
+        "commit_index": {
+          "node-1": 1,
+          "node-2": 0,
+          "node-3": 1,
+          "node-4": 1
+        },
+        "commits": 3,
+        "committed": {
+          "node-1": {
+            "action": "write",
+            "application_hash": "67adcb596b1d41e17fad3e72513e951428648a40500833d957e1928e3a860f95",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "1a0ed857b2a6814468aca127adce302da5753c694591a6d24806feacdbbd570b",
+            "view": 0
+          },
+          "node-3": {
+            "action": "write",
+            "application_hash": "67adcb596b1d41e17fad3e72513e951428648a40500833d957e1928e3a860f95",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "1a0ed857b2a6814468aca127adce302da5753c694591a6d24806feacdbbd570b",
+            "view": 0
+          },
+          "node-4": {
+            "action": "write",
+            "application_hash": "67adcb596b1d41e17fad3e72513e951428648a40500833d957e1928e3a860f95",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "1a0ed857b2a6814468aca127adce302da5753c694591a6d24806feacdbbd570b",
+            "view": 0
+          }
+        },
+        "distinct_committed_values": [
+          "1a0ed857b2a6814468aca127adce302da5753c694591a6d24806feacdbbd570b"
+        ],
+        "equivocation_proofs": {},
+        "notes": [],
+        "prepares": 4,
+        "safety_ok": true,
+        "seq": 1
+      },
+      "trials": 1
+    },
+    "one_replica_crash": {
+      "rounds_with_commits": 1,
+      "safety_violations": 0,
+      "sample": {
+        "commit_index": {
+          "node-1": 1,
+          "node-2": 1,
+          "node-3": 1
+        },
+        "commits": 3,
+        "committed": {
+          "node-1": {
+            "action": "write",
+            "application_hash": "fec9accf0eaa2ee1fad006a6dd77f1eaf71dc8d0e9a54ffbc2f55686db0f0738",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "af473e3b6bf6ab05545dafc8a446bd03f9b1d305a3ca769e86193a7de81c59b5",
+            "view": 0
+          },
+          "node-2": {
+            "action": "write",
+            "application_hash": "fec9accf0eaa2ee1fad006a6dd77f1eaf71dc8d0e9a54ffbc2f55686db0f0738",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "af473e3b6bf6ab05545dafc8a446bd03f9b1d305a3ca769e86193a7de81c59b5",
+            "view": 0
+          },
+          "node-3": {
+            "action": "write",
+            "application_hash": "fec9accf0eaa2ee1fad006a6dd77f1eaf71dc8d0e9a54ffbc2f55686db0f0738",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "af473e3b6bf6ab05545dafc8a446bd03f9b1d305a3ca769e86193a7de81c59b5",
+            "view": 0
+          }
+        },
+        "distinct_committed_values": [
+          "af473e3b6bf6ab05545dafc8a446bd03f9b1d305a3ca769e86193a7de81c59b5"
+        ],
+        "equivocation_proofs": {},
+        "notes": [],
+        "prepares": 3,
+        "safety_ok": true,
+        "seq": 1
+      },
+      "trials": 1
+    },
+    "primary_crash": {
+      "rounds_with_commits": 0,
+      "safety_violations": 0,
+      "sample": {
+        "commits": 0,
+        "committed": {},
+        "distinct_committed_values": [],
+        "equivocation_proofs": {},
+        "notes": [
+          "primary absent: no proposal (view change not modeled)"
+        ],
+        "prepares": 0,
+        "safety_ok": true,
+        "seq": 1
+      },
+      "trials": 1
+    },
+    "primary_equivocation": {
+      "rounds_with_commits": 1,
+      "safety_violations": 0,
+      "sample": {
+        "commit_index": {
+          "node-1": 1,
+          "node-2": 1,
+          "node-3": 1,
+          "node-4": 1
+        },
+        "commits": 4,
+        "committed": {
+          "node-1": {
+            "action": "write",
+            "application_hash": "584ef7cbfa06576ae49bf75dfdada7bf48def0223ae494ccd40f587d94662842",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "71aee32c128283901be283fac6e215fba673f2ba21d68bb96efe87dcb5cb1c1b",
+            "view": 0
+          },
+          "node-2": {
+            "action": "write",
+            "application_hash": "584ef7cbfa06576ae49bf75dfdada7bf48def0223ae494ccd40f587d94662842",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "71aee32c128283901be283fac6e215fba673f2ba21d68bb96efe87dcb5cb1c1b",
+            "view": 0
+          },
+          "node-3": {
+            "action": "write",
+            "application_hash": "584ef7cbfa06576ae49bf75dfdada7bf48def0223ae494ccd40f587d94662842",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "71aee32c128283901be283fac6e215fba673f2ba21d68bb96efe87dcb5cb1c1b",
+            "view": 0
+          },
+          "node-4": {
+            "action": "write",
+            "application_hash": "584ef7cbfa06576ae49bf75dfdada7bf48def0223ae494ccd40f587d94662842",
+            "outcome": "STATE_MUTATED",
+            "principal": "anonymous",
+            "sequence": 1,
+            "state_root": "71aee32c128283901be283fac6e215fba673f2ba21d68bb96efe87dcb5cb1c1b",
+            "view": 0
+          }
+        },
+        "distinct_committed_values": [
+          "71aee32c128283901be283fac6e215fba673f2ba21d68bb96efe87dcb5cb1c1b"
+        ],
+        "equivocation_proofs": {
+          "node-1": 1,
+          "node-2": 1,
+          "node-3": 1,
+          "node-4": 1
+        },
+        "notes": [],
+        "prepares": 4,
+        "safety_ok": true,
+        "seq": 1
+      },
+      "trials": 1
+    },
+    "two_replicas_crash": {
+      "rounds_with_commits": 0,
+      "safety_violations": 0,
+      "sample": {
+        "commit_index": {
+          "node-1": 0,
+          "node-2": 0
+        },
+        "commits": 0,
+        "committed": {},
+        "distinct_committed_values": [],
+        "equivocation_proofs": {},
+        "notes": [],
+        "prepares": 2,
+        "safety_ok": true,
+        "seq": 1
+      },
+      "trials": 1
+    }
+  }
+}

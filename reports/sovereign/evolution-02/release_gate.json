@@ -1,0 +1,43 @@
+{
+  "schema": "cain42.sovereign.evo02.release_gate.v1",
+  "evolution": "2 OF 42",
+  "generated_at": 1791780271.8605533,
+  "source_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "environment": {
+    "python": "3.14.4",
+    "os": "Linux-7.0.0-38-generic-x86_64-with-glibc2.43",
+    "rust_enforcer_so": "/root/cain-studio-platform/cain-native-enforcer/target/release/libcain_native_enforcer.so",
+    "rust_enforcer_sha256": "34548020f55e55857496ba690b6eb4003fb102c6dd64011af6f1e84d44b60749"
+  },
+  "verdict": "PASS",
+  "modules": {
+    "M3_crypto_identity": true,
+    "M4_policy_compiler": true,
+    "M5_heap_firewall": true,
+    "M6_failover_daemon": true,
+    "M7_desktop_bridge": true,
+    "cross_module_action_envelope": true
+  },
+  "artifacts": {
+    "cain_containment_pod_yaml": "6cc23b948305945f09a40867a00d95296be6f8c16e7e95f3cea8d82917abe0bc",
+    "schemas_verified": true
+  },
+  "invariants": {
+    "total": 15,
+    "verified": 15,
+    "coverage": "15/15 IMPLEMENTED_AND_TESTED"
+  },
+  "test_results": {
+    "suite": "tests/test_evolution_2_adversarial.py",
+    "exit_code": 0,
+    "summary": "============================= test session starts ==============================\nplatform linux -- Python 3.14.4, pytest-9.0.2, pluggy-1.6.0\nrootdir: /root/cain-studio-platform\nconfigfile: pytest.ini\nplugins: hypothesis-6.169.0, timeout-2.4.0, xdist-3.8.0, anyio-4.11.0, typeguard-4.4.4, asyncio-1.3.0\nasyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function\ncollected 17 items\n\ntests/test_evolution_2_adversarial.py .................                  [100%]\n\n============================== 17 passed in 1.20s ==============================",
+    "passed": 17,
+    "failed": 0
+  },
+  "limitations_acknowledged": [
+    "Local ledger append-only guarantees are software-level without external Byzantine consensus anchor",
+    "Native heap firewall governs observable allocation budgets and deadlines, not internal V8 isolate pointers",
+    "cgroups v2 containment parameters require host kernel delegation and root configuration",
+    "Desktop bridge mediates traffic passing through its interface; raw OS subshell bypasses require container isolation"
+  ]
+}

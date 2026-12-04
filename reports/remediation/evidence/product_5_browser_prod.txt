@@ -1,0 +1,20 @@
+== data-err
+None
+== data-c
+allowed 14 · denied 0 · trips 2
+== data-log
+⛔ TRIPPED (loop): research-bot
+the same call (web.search) 7 times in 30 s (limit 6) · signed receipt d027ee35f70242ad…
+✓ $0.03 web.search
+✓ $0.03 web.search
+▶ research-bot: stuck in a loop
+✓ operator reset research-bot (CAIN-signed, for that trip only)
+receipt 72580dc1a8936015…
+✗ research-bot tries to reset its own breaker: bad_reset
+unexpected alg or key id (only EdDSA with the published kid)
+⛔ TRIPPED (rate): research-bot
+agent research-bot would spend 315.00 cents in 30 s (limit 300.00) · signed receipt cad905aaaf8b052d…
+✓ $0.35 llm.call
+✓ $0.35 llm.call
+▶ research-bot: retry storm
+LIVE 1

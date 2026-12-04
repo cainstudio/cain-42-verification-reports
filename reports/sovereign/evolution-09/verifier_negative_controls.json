@@ -1,0 +1,37 @@
+{
+ "exit_code": 0,
+ "findings": [],
+ "integrity_exit": 0,
+ "meaning": "hashes, sizes, file set, tarball and sample receipts checked; recorded test results are assertions unless --reproduce ran",
+ "mode": "integrity",
+ "negative_controls": {
+  "altered_file": {
+   "detected": true,
+   "expected_exit": 12,
+   "observed_exit": 12
+  },
+  "extra_file": {
+   "detected": true,
+   "expected_exit": 13,
+   "observed_exit": 13
+  },
+  "forged_receipt": {
+   "detected": true,
+   "expected_exit": 15,
+   "observed_exit": 15
+  },
+  "manifest_hash_edited": {
+   "detected": true,
+   "expected_exit": 12,
+   "observed_exit": 12
+  },
+  "missing_file": {
+   "detected": true,
+   "expected_exit": 11,
+   "observed_exit": 11
+  }
+ },
+ "negative_controls_ok": true,
+ "verdict": "PASS",
+ "verifier": "verify_evolution_09.py"
+}

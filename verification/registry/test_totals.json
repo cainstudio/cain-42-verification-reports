@@ -1,0 +1,9 @@
+{
+  "schema": "cain42.verification.test_totals.v1",
+  "note": "Values as published by the operator; not re-executed. Each figure must reconcile internally.",
+  "figures": [
+    {"name": "1963_of_1978", "commit": "068b7983", "collected": 1978, "passed": 1963, "failed": 0, "errors": 0, "skipped": 7, "xfail": 8},
+    {"name": "1857", "commit": "unpublished", "collected": 1857, "passed": 1842, "failed": 0, "errors": 0, "skipped": 7, "xfail": 8},
+    {"name": "870", "commit": "9baead0e", "collected": 870, "passed": 870, "failed": 0, "errors": 0, "skipped": 0, "xfail": 0}
+  ]
+}

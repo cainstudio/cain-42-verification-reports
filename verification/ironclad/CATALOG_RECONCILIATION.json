@@ -1,0 +1,40 @@
+{
+  "schema": "cain42.ironclad.catalog_reconciliation.v1",
+  "source_file": "artifacts/monetization/CAIN42_MEGA_MONETIZATION_CATALOG.json",
+  "source_sha256": "872429046135a0a8828e80b1c73bd6974b0f25b7c2fe925c2c3f1511e339678b",
+  "exact_denominator": 8324,
+  "unique_ids": 8324,
+  "duplicate_ids": [],
+  "missing_ids": 0,
+  "malformed_entries": 0,
+  "orphaned_references": 0,
+  "by_source_type": {
+    "invention": 7018,
+    "product": 525,
+    "hosted-service": 315,
+    "product-line": 216,
+    "catalog-core": 52,
+    "catalog-console": 32,
+    "catalog-gates": 38,
+    "catalog-apps": 42,
+    "catalog-developer": 36,
+    "catalog-channels": 36,
+    "moat": 14
+  },
+  "by_status_class": {
+    "unknown": 8324
+  },
+  "status_totals": {
+    "IMPLEMENTATION_FOUND": 888,
+    "TEST_REFERENCE_FOUND": 6130,
+    "NOT_IMPLEMENTED": 1306
+  },
+  "critical_denominator": 3346,
+  "critical_totals": {
+    "IMPLEMENTATION_FOUND": 468,
+    "TEST_REFERENCE_FOUND": 2878
+  },
+  "arithmetic": "888 + 6130 + 1306 = 8324",
+  "reconciliation_verdict": "VERIFIED_EXACT_MATCH",
+  "analysis": "Catalog contains 8,324 declared ways to monetize/deploy. Only 888 (10.67%) have verified source implementations. 6,130 (73.64%) have test or code references. 1,306 (15.69%) are completely unimplemented business/spec plans. Claim of 7,018 'tested' items is an unverified self-declared field."
+}

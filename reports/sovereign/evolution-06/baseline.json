@@ -1,0 +1,60 @@
+{
+  "schema_version": "cain.sovereign.baseline.v2",
+  "evolution": 6,
+  "mission": "OPERATION ABSOLUTE SOVEREIGN",
+  "timestamp": "2026-10-12T06:23:45Z",
+  "git_environment": {
+    "commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+    "branch": "ironclad-prompt8-qualification",
+    "remotes": [],
+    "working_tree_clean": false,
+    "user_changes_preserved": true
+  },
+  "python_environment": {
+    "version": "3.14.4",
+    "executable": "/usr/bin/python3"
+  },
+  "os_environment": {
+    "system": "Linux",
+    "kernel_release": "6.6.137+rpt-rpi-2712",
+    "landlock_abi": 8,
+    "prctl_no_new_privs": true,
+    "cgroups_v2": true
+  },
+  "baseline_reproduction": {
+    "command": "bash scripts/sovereign/verify_clean_checkout.sh",
+    "exit_code": 0,
+    "checks_executed": 6,
+    "local_tests_passed": 406,
+    "local_tests_failed": 0,
+    "ihvrk_checks_passed": 9,
+    "ihvrk_artifacts_verified": 68
+  },
+  "release_blockers": [
+    {
+      "id": "BLOCKER-01",
+      "dimension": "hosted_ci",
+      "status": "BLOCKED",
+      "reason": "No git remote repository configured in local checkout. External CI cannot run without a remote origin."
+    },
+    {
+      "id": "BLOCKER-02",
+      "dimension": "production_deployment",
+      "status": "BLOCKED",
+      "reason": "Production customer traffic is not proven to traverse the MCPGate / TALOS boundary appliance."
+    },
+    {
+      "id": "BLOCKER-03",
+      "dimension": "kernel_containment",
+      "status": "PARTIAL",
+      "reason": "Hosted in-process gateway tool bodies remain unconfined by Landlock (disposable child processes are confined)."
+    },
+    {
+      "id": "BLOCKER-04",
+      "dimension": "independent_human_review",
+      "status": "BLOCKED",
+      "reason": "IHVRK bundle 8.3.1 requires sign-off from an independent human auditor."
+    }
+  ],
+  "evolution_05_reconciliation_verdict": "VERIFIED_FAIL_CLOSED"
+}

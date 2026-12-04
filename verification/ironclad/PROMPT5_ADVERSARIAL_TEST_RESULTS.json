@@ -1,0 +1,161 @@
+{
+  "schema": "cain42.ironclad.adversarial_test_results.v5",
+  "generated_at_utc": "2026-10-10T16:55:49Z",
+  "target_release_commit": "6085b69b5f0ea302be0728f8b34a72ea1e71afb9",
+  "total_tests": 25,
+  "passed": 25,
+  "failed": 0,
+  "test_suite": "tests/test_human_verification_kit_prompt5_adversarial.py",
+  "results": [
+    {
+      "case_id": "ADV-01",
+      "name": "Valid signed evidence package",
+      "expected": "PASS (Exit 0, BLOCKED overall)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-02",
+      "name": "Modified evidence file",
+      "expected": "FAIL (Exit 1, Hash mismatch)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-03",
+      "name": "Modified manifest",
+      "expected": "FAIL (Exit 1, Signature invalid)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-04",
+      "name": "Invalid manifest signature",
+      "expected": "FAIL (Exit 1, Bad signature)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-05",
+      "name": "Untrusted signing key",
+      "expected": "FAIL (Exit 1, Key substitution rejected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-06",
+      "name": "Revoked signing key",
+      "expected": "FAIL (Exit 1, Revoked key rejected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-07",
+      "name": "Expired manifest",
+      "expected": "FAIL / STALE (Freshness bound exceeded)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-08",
+      "name": "Stale live response",
+      "expected": "FAIL / STALE (Historical timestamp flagged)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-09",
+      "name": "Missing mandatory gate",
+      "expected": "FAIL (Exit 1, Gate completeness violation)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-10",
+      "name": "Missing evidence file",
+      "expected": "FAIL (Exit 1, Missing file detected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-11",
+      "name": "Mismatched source commit",
+      "expected": "FAIL (Exit 1, Digest mismatch on provenance)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-12",
+      "name": "Contradictory gate status",
+      "expected": "FAIL (Exit 1, Invalid status rejected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-13",
+      "name": "Blocked gate paired with attempted overall PASS",
+      "expected": "FAIL (Exit 1 on --strict-production)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-14",
+      "name": "Forged external-audit attestation",
+      "expected": "FAIL (Self-attestation rejected, Gate 6 blocked)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-15",
+      "name": "Invalid external-audit signature",
+      "expected": "BLOCKED (Unverified audit rejected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-16",
+      "name": "Corrupted archive",
+      "expected": "FAIL (BadZipFile detected fail-closed)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-17",
+      "name": "Malformed JSON and unsupported schema version",
+      "expected": "HARNESS ERROR (Exit 3)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-18",
+      "name": "Unavailable live verification endpoint",
+      "expected": "FAIL CLOSED (Network drop rejected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-19",
+      "name": "Timeout during mandatory verification",
+      "expected": "FAIL CLOSED (Timeout enforced)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-20",
+      "name": "Client-side attempt to override displayed status",
+      "expected": "FAIL CLOSED (Strict evaluation rejects override)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-21",
+      "name": "Unsafe manifest URL or redirect",
+      "expected": "FAIL CLOSED (Path traversal rejected)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-22",
+      "name": "Oversized or resource-exhausting evidence package",
+      "expected": "BOUNDED (Files strictly under size limits)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-23",
+      "name": "Offline verification run with network access disabled",
+      "expected": "PASS (Zero network required)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-24",
+      "name": "Cold-start run within target execution budget",
+      "expected": "PASS (0.14s < 42.0s target)",
+      "status": "PASSED"
+    },
+    {
+      "case_id": "ADV-25",
+      "name": "Independent verification run from downloaded package on clean environment",
+      "expected": "PASS (100% clean reproduction)",
+      "status": "PASSED"
+    }
+  ]
+}

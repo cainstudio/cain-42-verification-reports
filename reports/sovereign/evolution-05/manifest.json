@@ -1,0 +1,63 @@
+{
+  "schema": "cain42.sovereign.evo05.manifest.v1",
+  "run_id": "run-evo05-1791785490-d190f159",
+  "generated_at": "2026-10-12T06:11:30Z",
+  "files": {
+    "BASELINE_RECONCILIATION.md": {
+      "sha256": "6d503a500a81f74592a5c29e88d24445b7f2e9df18ef6d51c6ad43e43eeb1fae",
+      "size": 4557
+    },
+    "CAIN_TALOS_PROTOCOL.md": {
+      "sha256": "f43b98d6878e966b2d536c0ce6e83a5ebafc058cabc44a9a349dd6c2c50f87a6",
+      "size": 4638
+    },
+    "ENFORCEMENT_COVERAGE.md": {
+      "sha256": "36229c8bea7ba81895bb371c6d515e63332a77a5acbf6cc8bce4c77e6075c085",
+      "size": 3606
+    },
+    "FINAL_REPORT.md": {
+      "sha256": "b74ed109d300359287741ce9ef8fd9e2cb61f6121ef99c95cb2e1b362a25d3d4",
+      "size": 9684
+    },
+    "FORMAL_VERIFICATION.md": {
+      "sha256": "33e13aa2c13e8eb416694cfc6163ae0d8f829bd09b53f0bf640cd45fb57e6eae",
+      "size": 4571
+    },
+    "RESIDUAL_RISKS.md": {
+      "sha256": "5d90cfd4e89ca6d0ee37aaa5afee11c57bcc3e85df0b6eb04c0dce988974844e",
+      "size": 2823
+    },
+    "baseline.json": {
+      "sha256": "7d2ec70929e40a9f1141ebb7a0e3749b8718ec26f6ba1d6891e9ffd6225ddeca",
+      "size": 2708
+    },
+    "cain-talos-envelope.schema.json": {
+      "sha256": "1efc2eda744ca825ebae42e13e54362a8c160fc729d2c36cb218952c3c2bb77d",
+      "size": 2766
+    },
+    "cross_site_status.json": {
+      "sha256": "fa1c47c0e2f2a4cc8cdc2cb1a92e09ec197f343c92601ea9622b2d4814ca1846",
+      "size": 1545
+    },
+    "evidence_index.json": {
+      "sha256": "953d18ea34ba8a80b94b3fa9b66290ce156ec8e7b66ef567098e32dfb462daf0",
+      "size": 7998
+    },
+    "public_evidence_index.json": {
+      "sha256": "1b857add8edd4d0fe75bedb7f912f6fdff0ae73a518056e9f6e2a8a8ee7048ec",
+      "size": 7945
+    },
+    "release_gate.json": {
+      "sha256": "7e4841224a2f3845e3f1bc263f44c770c564b243e15c9bdb6845aee41f7b813b",
+      "size": 2844
+    },
+    "test_results.json": {
+      "sha256": "9cc10772b1b0f46f76d5b97030daddf0e4c9ad4b93e8571f9d1f2ab23da1c107",
+      "size": 2087
+    },
+    "threat_model.md": {
+      "sha256": "9c21a33b6387a901d65de97c32c2434abc20b6e5b2dc44c18f9ac9079123df39",
+      "size": 5863
+    }
+  }
+}

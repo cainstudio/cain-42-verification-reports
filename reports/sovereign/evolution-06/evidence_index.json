@@ -1,0 +1,239 @@
+{
+  "schema": "cain42.sovereign.evo06.evidence_index.v1",
+  "run_id": "run-evo06-1791788070-d190f159",
+  "generated_at": "2026-10-12T06:54:30Z",
+  "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+  "records": [
+    {
+      "evidence_id": "evo06-evi-01worker",
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evolution": 6,
+      "invariant_id": "INV-16_WORKER_PROCESS_ISOLATION",
+      "claim": "TalosWorkerBoundary moves all untrusted tool execution out of gateway memory into disposable Landlock-confined child processes.",
+      "scope": "OS-level process isolation & Landlock LSM",
+      "provenance": {
+        "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "git_branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "generated_at": "2026-10-12T06:55:03Z",
+        "environment": {
+          "os": "Linux",
+          "kernel": "7.0.0-38-generic",
+          "arch": "x86_64",
+          "landlock_abi": 8,
+          "python_version": "3.14.4",
+          "tool_versions": {
+            "pytest": "9.0.2",
+            "z3": "5.1.0"
+          }
+        }
+      },
+      "evaluation_dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/talos/talos_worker.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "Memory, timeout, Landlock, and network blocking tests passed"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 invariant INV-16 UNSAT"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Requires valid Ed25519 envelope"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Local process mediation"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "No live customer traffic"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/talos/talos_worker.py",
+        "sha256": "ffa8f7ee6ba35b2946a12468a5abb67d7a22325f190bef8048640e4377f46daf",
+        "bytes": 14799,
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Software sandboxing does not protect against local Linux Ring 0 kernel privilege escalation."
+      ]
+    },
+    {
+      "evidence_id": "evo06-evi-02jit",
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evolution": 6,
+      "invariant_id": "INV-05_SCOPE_MONOTONICITY",
+      "claim": "CainJitDecisionEngine evaluates action proposals with monotonic scope attenuation, prompt-injection data separation, and parameter hashing.",
+      "scope": "JIT Authorization & Scope Attenuation",
+      "provenance": {
+        "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "git_branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "generated_at": "2026-10-12T06:55:03Z",
+        "environment": {
+          "os": "Linux",
+          "kernel": "7.0.0-38-generic",
+          "arch": "x86_64",
+          "landlock_abi": 8,
+          "python_version": "3.14.4",
+          "tool_versions": {
+            "pytest": "9.0.2",
+            "z3": "5.1.0"
+          }
+        }
+      },
+      "evaluation_dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "cain/talos/cain_jit_engine.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "Policy conflict, clamping, and prompt injection tests passed"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 invariant INV-05 UNSAT"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Ed25519 signing verified"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Local decision engine"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production routing pending"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "cain/talos/cain_jit_engine.py",
+        "sha256": "6212778295266dd62c9415fd75becd849a76f54959ba0db631b3781a93b1153d",
+        "bytes": 15736,
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Prompt injection defense treats untrusted inputs as data; cannot prevent agent hallucinating nonsensical arguments."
+      ]
+    },
+    {
+      "evidence_id": "evo06-evi-03state",
+      "schema_version": "cain42.sovereign.evidence.v1",
+      "evolution": 6,
+      "invariant_id": "INV-15_FAIL_CLOSED_STATE_MACHINE",
+      "claim": "TALOS verification state machine detects and kills 8/8 deliberate security mutations with zero exceptions converting to ALLOW.",
+      "scope": "State machine verification & mutation sensitivity",
+      "provenance": {
+        "git_commit": "d190f159ae668d9baf970daec3c83b9af981dac2",
+        "git_branch": "ironclad-prompt8-qualification",
+        "working_tree_clean": false,
+        "generated_at": "2026-10-12T06:55:03Z",
+        "environment": {
+          "os": "Linux",
+          "kernel": "7.0.0-38-generic",
+          "arch": "x86_64",
+          "landlock_abi": 8,
+          "python_version": "3.14.4",
+          "tool_versions": {
+            "pytest": "9.0.2",
+            "z3": "5.1.0"
+          }
+        }
+      },
+      "evaluation_dimensions": {
+        "source_verified": {
+          "status": "PASS",
+          "evidence": "verification/sovereign/test_e6_talos_mutations.py"
+        },
+        "local_test_verified": {
+          "status": "PASS",
+          "evidence": "8/8 deliberate security mutations killed"
+        },
+        "formal_model_verified": {
+          "status": "PASS",
+          "evidence": "Z3 invariant INV-15 UNSAT"
+        },
+        "artifact_integrity_verified": {
+          "status": "PASS",
+          "evidence": "SHA-256 digest verified"
+        },
+        "signature_verified": {
+          "status": "PASS",
+          "evidence": "Cryptographic signature validation verified"
+        },
+        "hosted_ci_verified": {
+          "status": "BLOCKED",
+          "evidence": "No Git remote configured"
+        },
+        "live_endpoint_checked": {
+          "status": "NOT_RUN",
+          "evidence": "Local verification harness"
+        },
+        "deployed_revision_verified": {
+          "status": "BLOCKED",
+          "evidence": "Not deployed to production"
+        },
+        "production_traffic_path_verified": {
+          "status": "BLOCKED",
+          "evidence": "Production routing pending"
+        },
+        "independent_human_reviewed": {
+          "status": "NOT_RUN",
+          "evidence": "Developer-implemented"
+        }
+      },
+      "artifact": {
+        "path": "verification/sovereign/test_e6_talos_mutations.py",
+        "sha256": "e0ac550cb0f8d4870c6b2ca0ea774182fd075fc8681c5b007715e6eff1de362f",
+        "bytes": 9911,
+        "content_type": "text/x-python"
+      },
+      "classification": "PUBLIC_SAFE",
+      "limitations": [
+        "Mutation test covers documented states; unknown hardware faults remain outside model."
+      ]
+    }
+  ]
+}

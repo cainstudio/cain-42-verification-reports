@@ -1,0 +1,34 @@
+== data-err
+None
+== data-meter
+APPROVED · 2 of 2 needed (3 approvers)
+== data-log
+✓ Agent uses the approval for a different invoice (INV-10)
+HTTP 200 · DENY · 10 ms
+approval covers a different action
+✓ Agent reuses the same approval for a second credential
+HTTP 200 · DENY · 10 ms
+this approval was already used for a credential
+✗ Agent runs DELETE /invoices/INV-9 with it
+HTTP 501 · 10 ms
+✓ Agent presents the signed approval to get its credential
+HTTP 200 · ALLOW · 10 ms
+approved by cfo+controller
+✓ @controller presses APPROVE
+HTTP 200 · APPROVED · 10 ms
+✓ @cfo clicks Approve a second time
+HTTP 409 · ballot_spent · 10 ms
+this ballot was already used
+✓ @cfo presses APPROVE
+HTTP 200 · PENDING · 10 ms
+✓ Agent edits a ballot to vote as @controller
+HTTP 403 · bad_ballot · 10 ms
+signature does not verify against the published key
+✓ CAIN opens an approval request bound to the action's SHA-256
+HTTP 200 · PENDING · 10 ms
+✓ Billing agent asks for a credential to DELETE /invoices/INV-9
+HTTP 200 · REQUIRE_APPROVAL · 10 ms
+the grant requires a person to approve DELETE /invoices/INV-9
+LIVE 1
+== public DELETE check (the harness proxy has no do_DELETE, so its 501 above came from the proxy)
+public DELETE with the approved credential: 200 {'result': 'DELETE /invoices/INV-9 accepted (demo: nothing is changed)'}

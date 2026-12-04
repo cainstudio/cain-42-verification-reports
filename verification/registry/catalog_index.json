@@ -1,0 +1,102 @@
+{
+  "by_source_type": {
+    "catalog-apps": 42,
+    "catalog-channels": 36,
+    "catalog-console": 32,
+    "catalog-core": 52,
+    "catalog-developer": 36,
+    "catalog-gates": 38,
+    "hosted-service": 315,
+    "invention": 7018,
+    "moat": 14,
+    "product": 525,
+    "product-line": 216
+  },
+  "by_status_class": {
+    "": 164,
+    "ARCHITECTURE / TESTED library (not deployed)": 144,
+    "LIVE": 5,
+    "PRODUCT SPECIFICATION (not deployed, no customers)": 84,
+    "PRODUCTION": 85,
+    "PROPOSED/NOT DEPLOYED": 6,
+    "TECHNICAL FOUNDATION (not a product, not deployed)": 72,
+    "TECHNICAL FOUNDATION (not deployed)": 66,
+    "TESTED library": 60,
+    "UNIT_TESTED": 21,
+    "business plan": 69,
+    "candidate-pre-prior-art": 1490,
+    "canonical-moat": 14,
+    "engineering-innovation": 4364,
+    "hosted": 282,
+    "implementation": 1164,
+    "live": 201,
+    "starter": 33
+  },
+  "duplicate_way_ids": [],
+  "generated_at_utc": "2026-10-09T18:04:13Z",
+  "marked_tested": 7018,
+  "note": "catalog presence is NOT proof of a working product; 'tested' is a self-declared status field.",
+  "partitions": [
+    {
+      "count": 1041,
+      "first_id": "M00001",
+      "last_id": "M01041",
+      "sha256": "e302a52a20851b31e97e97c884c72d4221e61f38a05544010a966aabc5144a14",
+      "shard": 0
+    },
+    {
+      "count": 1041,
+      "first_id": "M01042",
+      "last_id": "M02082",
+      "sha256": "75bb328af89ba6f4f8073ec1a7cff4faacc8fa38f291299e44f843695141b992",
+      "shard": 1
+    },
+    {
+      "count": 1041,
+      "first_id": "M02083",
+      "last_id": "M03123",
+      "sha256": "5b7313d7f8f713bca7ab975e3da695237d7e56f091af1388df713db6575ba028",
+      "shard": 2
+    },
+    {
+      "count": 1041,
+      "first_id": "M03124",
+      "last_id": "M04164",
+      "sha256": "4a7d8dc49df6f622721cc07c6cb770174ac8533760f19d6f2fe300d567f7081a",
+      "shard": 3
+    },
+    {
+      "count": 1041,
+      "first_id": "M04165",
+      "last_id": "M05205",
+      "sha256": "0879b5bcf72bea031f5a786411d4349254bbb370035febb8bd7a43dcf340a77a",
+      "shard": 4
+    },
+    {
+      "count": 1041,
+      "first_id": "M05206",
+      "last_id": "M06246",
+      "sha256": "5197bfbf6f70cd4a7fc7ed1643dc3c8b79f19676637c81e4284144e73ab3b9cd",
+      "shard": 5
+    },
+    {
+      "count": 1041,
+      "first_id": "M06247",
+      "last_id": "M07287",
+      "sha256": "8876241e65b29143e515e9241b5da7c27bbb05073b47119858ef05f2c2f86402",
+      "shard": 6
+    },
+    {
+      "count": 1037,
+      "first_id": "M07288",
+      "last_id": "M08324",
+      "sha256": "e72ee47f3c0035427a2684f05603015a8abfabd79c1305632e09292aa6edadd9",
+      "shard": 7
+    }
+  ],
+  "schema": "cain42.verification.catalog_index.v1",
+  "source": "artifacts/monetization/CAIN42_MEGA_MONETIZATION_CATALOG.json",
+  "source_sha256": "872429046135a0a8828e80b1c73bd6974b0f25b7c2fe925c2c3f1511e339678b",
+  "total_records": 8324,
+  "unique_way_ids": 8324
+}

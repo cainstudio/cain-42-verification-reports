@@ -1,0 +1,33 @@
+{
+  "cluster_id": "socket-probe",
+  "endpoint": "http://127.0.0.1:46519",
+  "results": [
+    {
+      "case": "valid_signed",
+      "server": {
+        "reason": "Valid Ed25519 signature",
+        "verified": true
+      }
+    },
+    {
+      "case": "tampered_signature",
+      "server": {
+        "reason": "Ed25519 signature does not verify against pinned key for sender node-a",
+        "verified": false
+      }
+    },
+    {
+      "case": "wrong_cluster",
+      "server": {
+        "reason": "Cluster ID mismatch: expected socket-probe, got other",
+        "verified": false
+      }
+    }
+  ],
+  "status": "OK",
+  "summary": {
+    "tampered_rejected": true,
+    "valid_accepted": true,
+    "wrong_cluster_rejected": true
+  }
+}

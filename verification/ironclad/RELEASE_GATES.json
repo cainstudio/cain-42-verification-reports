@@ -1,0 +1,78 @@
+{
+  "schema": "cain42.ironclad.release_gates.v1",
+  "generated_at_utc": "2026-10-10T13:56:16Z",
+  "overall_gate_status": "RELEASE_GATE_BLOCKED",
+  "production_ready": false,
+  "gates": [
+    {
+      "id": "GATE-1",
+      "name": "Byzantine Fault Tolerant Consensus Quorum",
+      "status": "BLOCKED",
+      "reason": "cain-mr-01 has node-2 quarantined; live agreement is false.",
+      "blocking_issues": [
+        "REM-002"
+      ],
+      "required_evidence": "verification/evidence/prompt5_real_engine_results.json"
+    },
+    {
+      "id": "GATE-2",
+      "name": "Multi-Region Geographic Isolation",
+      "status": "BLOCKED",
+      "reason": "cain-mr-01 placement shares a host between node-2 and node-3; cain-mr-02 requires fresh live verification.",
+      "blocking_issues": [
+        "REM-002",
+        "REM-003"
+      ],
+      "required_evidence": "deploy/multi-region/pbft_cluster_manifest.json"
+    },
+    {
+      "id": "GATE-3",
+      "name": "Transparent Non-Bypassable Enforcement",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "MCPGate passes all 10 e2e enforcement and 7 e2e bypass tests in isolated tests; requires sandbox integration for full production.",
+      "blocking_issues": [
+        "REM-004"
+      ],
+      "required_evidence": "verification/tests/test_e2e_enforcement.py"
+    },
+    {
+      "id": "GATE-4",
+      "name": "Ephemeral Action Capability Tokens",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "Signed Ed25519 tokens with nonces and short TTL validated in test_e2e_enforcement.py.",
+      "blocking_issues": [],
+      "required_evidence": "cain/jit_capability.py"
+    },
+    {
+      "id": "GATE-5",
+      "name": "RFC 6962 Merkle Proof Integrity & WORM Audit Storage",
+      "status": "PASSED_TESTED_SCOPE",
+      "reason": "8/8 Merkle fixture tests pass, negative inclusion/consistency fixtures fail-closed.",
+      "blocking_issues": [],
+      "required_evidence": "platform-gateway/frontend/evidence/verify/merkle_fixtures.json"
+    },
+    {
+      "id": "GATE-6",
+      "name": "Independent Clean-Room Reproducibility",
+      "status": "BLOCKED",
+      "reason": "reproduce.py flags unexpected release archives; no external third-party report exists.",
+      "blocking_issues": [
+        "REM-001",
+        "REM-007"
+      ],
+      "required_evidence": "verification/reproduce.py"
+    },
+    {
+      "id": "GATE-7",
+      "name": "Public Truth & Documentation Parity",
+      "status": "BLOCKED",
+      "reason": "Discrepancies exist in atlas mechanism counts (1,680 vs 1,686), catalog tiers, and public marketing terms.",
+      "blocking_issues": [
+        "REM-003",
+        "REM-005",
+        "REM-006"
+      ],
+      "required_evidence": "verification/registry/cain42-truth.json"
+    }
+  ]
+}

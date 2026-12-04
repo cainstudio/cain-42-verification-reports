@@ -1,0 +1,30 @@
+{
+ "environment": {
+  "cpus": 6,
+  "euid": 0,
+  "kernel": "7.0.0-38-generic",
+  "machine": "x86_64",
+  "packages": {
+   "cryptography": "46.0.5",
+   "mcp": "2.2.0",
+   "pytest": "9.0.2",
+   "z3": "5.1.0"
+  },
+  "python": "3.14.4",
+  "sqlite": "3.46.1"
+ },
+ "lineage": {
+  "branch": "ironclad-prompt8-qualification",
+  "evolution_7_base": "310cf9920b6127e1e50977a17fdbb2cdc1c992d9",
+  "evolution_7_base_is_ancestor_of_head": true,
+  "evolution_9_base": "d7987bcfbac9c7c8825dd029bf63e677e82c2a69",
+  "evolution_9_files_uncommitted": [],
+  "head": "3e9d1ce811c564d2ddab8ca39c696855bd48170e",
+  "remotes": [],
+  "repository": "/root/cain-studio-platform",
+  "working_tree": {
+   "modified_tracked": 254,
+   "untracked": 131
+  }
+ }
+}

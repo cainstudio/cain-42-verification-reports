@@ -1,0 +1,64 @@
+{
+  "schema": "cain42.ironclad.prompt3_evidence_manifest.v1",
+  "generated_at_utc": "2026-10-10T15:53:30Z",
+  "git_commit": "dd8d92b3",
+  "git_branch": "ironclad-prompt3",
+  "files": {
+    "PROMPT3_INDEPENDENT_REPRODUCTION_REPORT.md": {
+      "sha256": "8a147b7ff3cb74901e68e0b37593b3a54d8ffb4d42b11201f9e8ec1ce6fb6a02",
+      "bytes": 6215
+    },
+    "PROMPT3_TEST_COUNT_RECONCILIATION.json": {
+      "sha256": "ae9de3a557c9c2e2f7b9580f5a3c37987515b60de80363f63db635eea3b64dc0",
+      "bytes": 3844
+    },
+    "PROMPT3_LIVE_CONSENSUS_VALIDATION.json": {
+      "sha256": "0fcc24e7708b180bc81070c629c23f14eaa26e451a52166fd8794100b219e012",
+      "bytes": 4589
+    },
+    "PROMPT3_BYZANTINE_FAULT_MATRIX.json": {
+      "sha256": "374fcbedbaa40b13070feb3c93984743848a41263402263b27c9e6b11b304c14",
+      "bytes": 10954
+    },
+    "PROMPT3_FAULT_TRIAL_RESULTS.json": {
+      "sha256": "3fc0a7e3557d9b9273643b05747c38728b5668a2444185a83b129f5d2a7f1338",
+      "bytes": 6309
+    },
+    "PROMPT3_FAILURE_DOMAIN_MATRIX.json": {
+      "sha256": "daed86f0abc486f3a3d4562a4a73b39c24727189e069fb93bb74a67d4c2fc684",
+      "bytes": 5682
+    },
+    "PROMPT3_EXECUTION_ENFORCEMENT_RESULTS.json": {
+      "sha256": "f6ad713b68480189355b043d1554c09f48939acbd134b93770c01f52fa2448f9",
+      "bytes": 2041
+    },
+    "PROMPT3_HUMAN_REVIEW_PACKAGE/README.md": {
+      "sha256": "bea0fc457a4d46f28c79acd35075b8729583b6231dacb5dfc3f9e91ecf50f7ca",
+      "bytes": 3463
+    },
+    "PROMPT3_HUMAN_REVIEW_PACKAGE/REVIEWER_INVITATION_AND_SCOPE.md": {
+      "sha256": "06902ae75be3740c878dc20f8fbb1ad92a285ff10b04dbffdf454f3d75aa2a1c",
+      "bytes": 2588
+    },
+    "PROMPT3_HUMAN_REVIEW_PACKAGE/REVIEW_ATTESTATION_TEMPLATE.md": {
+      "sha256": "2a853138a026a830c48c81cf0f56337f4b51218a6cfa3db64672d55ec9b572f9",
+      "bytes": 2573
+    },
+    "PROMPT3_HUMAN_REVIEW_PACKAGE/RESIDUAL_RISK_REGISTER.md": {
+      "sha256": "6b8ae9591b9215cb821f956c02298addd4e91b0c948f1e684556bca4d894f6f8",
+      "bytes": 2570
+    },
+    "PROMPT3_HUMAN_REVIEW_PACKAGE/STATUS_DISCLOSURE.json": {
+      "sha256": "200d072efdbfa6ff74b160c444598aa0b9cf8464962acb79f389a44d4862a29c",
+      "bytes": 697
+    },
+    "PROMPT3_RELEASE_GATE_MATRIX.json": {
+      "sha256": "f242f8443d0aba33c08ec64e602064b3860c6cc9fdb352be51391792f3e8f205",
+      "bytes": 5925
+    },
+    "PROMPT3_FINAL_REPORT.md": {
+      "sha256": "bae3f740bcc33fb12133c7d74f59722f9cf345f2155202c79a8659cddfdbff4b",
+      "bytes": 13042
+    }
+  }
+}
